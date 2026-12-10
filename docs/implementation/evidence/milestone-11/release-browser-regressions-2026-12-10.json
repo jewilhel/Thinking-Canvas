@@ -1,0 +1,20 @@
+{
+  "datePacific": "2026-12-10",
+  "failedRun": "https://github.com/jewilhel/Thinking-Canvas/actions/runs/48511433876",
+  "failedHead": "7aeff76d47f1e5551a5868e3e3ea6f39d5f52fe5",
+  "initialBrowserResults": {
+    "passed": 83,
+    "failed": 3
+  },
+  "failureCause": "Existing E2E expectations conflicted with owner-approved prompt-only reset and sticky top alignment defaults",
+  "runtimeChanged": false,
+  "focusedLocalBrowserPassed": 3,
+  "changedTestLint": "pass",
+  "types": "pass",
+  "format": "pass",
+  "files": {
+    "tests/e2e/voice-settings.spec.ts": "762ea299156cadb5a496d497c82eee996a190048cf38cbb164974d663299e106",
+    "tests/e2e/expanded-shapes-icons.spec.ts": "afb62cfe3c7fbf1e5124c968ee7e72a4a1bc13fc456d66ca40702581c15cabf1"
+  },
+  "requiredGate": "Updated exact-head quality CI must pass before merge"
+}

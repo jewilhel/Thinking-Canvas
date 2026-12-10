@@ -664,7 +664,9 @@ test("nests an independent multiselection and groups the children on canvas", as
   ).toBeVisible();
 });
 
-test("keeps inline text vertically aligned while editing", async ({ page }) => {
+test("keeps sticky text top aligned by default and honors vertical center while editing", async ({
+  page,
+}) => {
   await openFreshCanvas(page);
   const surface = page.getByTestId("product-canvas-surface");
   const surfaceBox = await surface.boundingBox();
@@ -684,15 +686,33 @@ test("keeps inline text vertically aligned while editing", async ({ page }) => {
       editor.boundingBox(),
     ]);
   expect(editorBox).not.toBeNull();
-  const expectedTop =
+  // The selected first-class label geometry already includes the sticky inset.
+  const expectedTop = surfaceBox!.y + viewportY + objectY * viewportScale;
+  expect(editorBox!.y).toBeCloseTo(expectedTop, 0);
+  await editor.press("Escape");
+
+  await page.getByRole("button", { name: "Text style", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Align top", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page
+    .getByRole("button", { name: "Align vertical center", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Align vertical center", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Text style", exact: true }).click();
+  await surface.dblclick({ position: { x: 410, y: 370 } });
+  await expect(editor).toBeFocused();
+  const centeredBox = await editor.boundingBox();
+  expect(centeredBox).not.toBeNull();
+  const expectedCenter =
     surfaceBox!.y +
     viewportY +
     (objectY + objectHeight / 2) * viewportScale -
-    editorBox!.height / 2;
-  expect(editorBox!.y).toBeCloseTo(expectedTop, 0);
-  expect(editorBox!.y).toBeGreaterThan(
-    surfaceBox!.y + viewportY + objectY * viewportScale,
-  );
+    centeredBox!.height / 2;
+  expect(centeredBox!.y).toBeCloseTo(expectedCenter, 0);
+  expect(centeredBox!.y).toBeGreaterThan(expectedTop);
   await editor.press("Escape");
 });
 
