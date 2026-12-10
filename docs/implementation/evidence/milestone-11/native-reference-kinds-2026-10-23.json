@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-10-23T21:00:19.024Z",
+  "status": "deployed_preview",
+  "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+  "siteRegion": "us-west-1",
+  "preview": {
+    "id": "6adbcaa3d4aad3ba6f08cc65",
+    "state": "ready",
+    "region": "sfo",
+    "overrides": [],
+    "functions": [
+      {
+        "name": "voice-supervisor-background"
+      },
+      {
+        "name": "___netlify-server-handler"
+      }
+    ],
+    "context": "branch-deploy",
+    "commitRef": null,
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "build": "m11-e56-native-reference-kinds-m11-25-2026-10-23"
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "region": "sfo",
+    "changed": false
+  },
+  "databaseMoved": false,
+  "paidSyntheticChecks": 0,
+  "liveLatencyVerified": false,
+  "verification": {
+    "fullSuitePassed": 920,
+    "skipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "browserVoiceMode": "native",
+    "browserBuild": "m11-e56-native-reference-kinds-m11-25-2026-10-23",
+    "originalTabRefreshed": false,
+    "microphoneStarted": false,
+    "paidSyntheticCalls": 0
+  },
+  "change": "Classify reference wording separately from deterministic selection/history resolution; retain confidence and canonical freshness/permissions."
+}

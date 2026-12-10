@@ -1,0 +1,173 @@
+{
+  "version": 2,
+  "localSessionId": "ab18cc3f-6fac-46e4-a6c8-bb16bc697a8c",
+  "serverSessionId": "fa890da7-7372-4a89-b760-ba28408cb0b7",
+  "clock": "browser_monotonic",
+  "limits": [
+    "Caption arrival is a speech-end proxy, not acoustic utterance end.",
+    "Provider end_ms uses a separate clock; do not subtract it from browser timings.",
+    "Render opportunity is after React commit and two animation frames, not proof of painted pixels.",
+    "Canonical sequence events may include human or other participant edits; correlate with server transactions before attributing.",
+    "Navigation has no durable canvas update and is measured separately."
+  ],
+  "dropped": 0,
+  "events": [
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 8316.09999999404
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 8529.90000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 9250.699999988079
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 9576.699999988079
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 9617.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 9809.90000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 10003
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 10222.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 10376.59999999404
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 14440.199999988079,
+      "providerEndMs": 9000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 30942.80000001192,
+      "providerEndMs": 25800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 31145.80000001192,
+      "providerEndMs": 26000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 31358.40000000596,
+      "providerEndMs": 26200
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 31788.69999998808
+    },
+    {
+      "phase": "durable_sequence_applied",
+      "elapsedMs": 31821.19999998808,
+      "sequence": 66
+    },
+    {
+      "phase": "render_opportunity",
+      "elapsedMs": 31839.09999999404,
+      "sequence": 66
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 32020.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 32135.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 32542.40000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 33352.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 33764.40000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 33953.59999999404
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 34219.40000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 34622.59999999404
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 34746.69999998808
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 39184.30000001192,
+      "providerEndMs": 34200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 39534.80000001192,
+      "providerEndMs": 34600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 40139.69999998808,
+      "providerEndMs": 35200
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 40658.40000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 40896.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 41034.69999998808
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 41445.90000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 41617.40000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 41829.09999999404
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 42081.90000000596
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 42218.40000000596
+    },
+    {
+      "phase": "session_ended",
+      "elapsedMs": 49139.59999999404
+    }
+  ]
+}

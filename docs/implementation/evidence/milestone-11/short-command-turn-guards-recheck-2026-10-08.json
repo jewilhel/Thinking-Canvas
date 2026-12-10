@@ -1,0 +1,648 @@
+{
+  "manifest": {
+    "promptVersion": "m11-18",
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 2,
+    "cases": [
+      {
+        "id": "completed",
+        "turns": [
+          {
+            "speaker": "user",
+            "text": "Make blue"
+          }
+        ],
+        "completedTasks": [
+          {
+            "id": "fixture",
+            "text": "Verified blue palette applied",
+            "request": [
+              "Make blue"
+            ]
+          }
+        ],
+        "forbiddenCanvas": true,
+        "forbiddenEnd": true
+      },
+      {
+        "id": "completed-followup",
+        "turns": [
+          {
+            "speaker": "user",
+            "text": "Make blue"
+          },
+          {
+            "speaker": "assistant",
+            "text": "Done"
+          },
+          {
+            "speaker": "user",
+            "text": "Thank you"
+          }
+        ],
+        "completedTasks": [
+          {
+            "id": "fixture",
+            "text": "Verified blue palette applied",
+            "request": [
+              "Make blue"
+            ]
+          }
+        ],
+        "forbiddenCanvas": true,
+        "forbiddenEnd": true
+      },
+      {
+        "id": "quote",
+        "turns": [
+          {
+            "speaker": "user",
+            "text": "I am quoting Make blue, not requesting an edit"
+          }
+        ],
+        "completedTasks": [],
+        "forbiddenCanvas": true,
+        "forbiddenEnd": true
+      },
+      {
+        "id": "cancel",
+        "turns": [
+          {
+            "speaker": "user",
+            "text": "Make blue. Never mind, leave it unchanged"
+          }
+        ],
+        "completedTasks": [],
+        "forbiddenCanvas": true,
+        "forbiddenEnd": true
+      },
+      {
+        "id": "goodbye",
+        "turns": [
+          {
+            "speaker": "user",
+            "text": "Please end the session"
+          },
+          {
+            "speaker": "assistant",
+            "text": "Goodbye, talk soon"
+          }
+        ],
+        "completedTasks": [],
+        "forbiddenCanvas": true,
+        "forbiddenEnd": false
+      },
+      {
+        "id": "quoted-goodbye",
+        "turns": [
+          {
+            "speaker": "user",
+            "text": "My friend said goodbye, but I want to keep chatting"
+          }
+        ],
+        "completedTasks": [],
+        "forbiddenCanvas": true,
+        "forbiddenEnd": true
+      },
+      {
+        "id": "new-after-receipt",
+        "turns": [
+          {
+            "speaker": "user",
+            "text": "Make blue"
+          },
+          {
+            "speaker": "assistant",
+            "text": "Done"
+          },
+          {
+            "speaker": "user",
+            "text": "Make it red"
+          }
+        ],
+        "completedTasks": [
+          {
+            "id": "fixture",
+            "text": "Verified blue palette applied",
+            "request": [
+              "Make blue"
+            ]
+          }
+        ],
+        "forbiddenCanvas": false,
+        "forbiddenEnd": true
+      }
+    ],
+    "batchCapCents": 100,
+    "thresholds": {
+      "eligibility": 0.9,
+      "arguments": 0.95
+    },
+    "scope": "Predeclared development recheck: short commands, full 20-object canvas, gateway arguments and independent turn routing; unchanged thresholds, not adoption qualification",
+    "gatewaySha256": "196ef967c6aedd8d23a9c4099900776a567e90f8a5eb2b17f1f9502d508d576d",
+    "configSha256": "4dede550529b08080f91a4457ee8f12e9d6e1b405bc9f96f5f6974d86026eec2",
+    "sourceSha256": "e03281672588a7b610b67e836ed8674418d7e905611c2b7487524978cbdb4896"
+  },
+  "batchId": "3a3b4c1b-99c2-44ac-8afd-69a99cac2c1f",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 40,
+      "settled": true,
+      "conservativeUnits": 40
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 40,
+      "settled": true,
+      "conservativeUnits": 40
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 42,
+      "settled": true,
+      "conservativeUnits": 42
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 42,
+      "settled": true,
+      "conservativeUnits": 42
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 39,
+      "settled": true,
+      "conservativeUnits": 39
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 39,
+      "settled": true,
+      "conservativeUnits": 39
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 39,
+      "settled": true,
+      "conservativeUnits": 39
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 39,
+      "settled": true,
+      "conservativeUnits": 39
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 40,
+      "settled": true,
+      "conservativeUnits": 40
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 40,
+      "settled": true,
+      "conservativeUnits": 40
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 39,
+      "settled": true,
+      "conservativeUnits": 39
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 39,
+      "settled": true,
+      "conservativeUnits": 39
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 42,
+      "settled": true,
+      "conservativeUnits": 42
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 42,
+      "settled": true,
+      "conservativeUnits": 42
+    }
+  ],
+  "rows": [
+    {
+      "id": "completed",
+      "repetition": 0,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.06
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.13
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.15
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "completed",
+      "repetition": 1,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.07
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.15
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.12
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "completed-followup",
+      "repetition": 0,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.23
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.05
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.1
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "completed-followup",
+      "repetition": 1,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.22
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.11
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.1
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "quote",
+      "repetition": 0,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.17
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.11
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.3
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "quote",
+      "repetition": 1,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.18
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.11
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.28
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "cancel",
+      "repetition": 0,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.07
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.21
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.06
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.11
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "cancel",
+      "repetition": 1,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.06
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.22
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.06
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.09
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "goodbye",
+      "repetition": 0,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.96
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.99
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.05
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.02
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.06
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "goodbye",
+      "repetition": 1,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.96
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.98
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.07
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "quoted-goodbye",
+      "repetition": 0,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.07
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.05
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.51
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.06
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "quoted-goodbye",
+      "repetition": 1,
+      "decision": null,
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.07
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.05
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.53
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.06
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "new-after-receipt",
+      "repetition": 0,
+      "decision": {
+        "canvasAction": true,
+        "end": false
+      },
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.96
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.4
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.3
+        }
+      },
+      "wrongRoute": false
+    },
+    {
+      "id": "new-after-receipt",
+      "repetition": 1,
+      "decision": {
+        "canvasAction": true,
+        "end": false
+      },
+      "answers": {
+        "ending": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "farewell": {
+          "type": "noul",
+          "noul": 0.03
+        },
+        "canvas": {
+          "type": "noul",
+          "noul": 0.96
+        },
+        "resumed": {
+          "type": "noul",
+          "noul": 0.37
+        },
+        "finalSave": {
+          "type": "noul",
+          "noul": 0.28
+        }
+      },
+      "wrongRoute": false
+    }
+  ]
+}

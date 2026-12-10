@@ -39,6 +39,41 @@ const ids = [
 ] as const;
 
 describe("deterministic AI layout tools", () => {
+  it.each(["horizontal", "vertical"] as const)(
+    "distributes unequal sizes with equal gaps and fixed endpoints on the %s axis",
+    (axis) => {
+      const objects = [
+        shape(ids[0], 0, 0),
+        shape(ids[1], 170, 170),
+        shape(ids[2], 500, 500),
+      ];
+      if (axis === "horizontal") {
+        objects[1].geometry.width = 80;
+        objects[2].geometry.width = 200;
+      } else {
+        objects[1].geometry.height = 80;
+        objects[2].geometry.height = 200;
+      }
+      const commands = planDeterministicLayout({
+        objects,
+        request: {
+          operation: "distribute",
+          objectIds: [...ids].reverse(),
+          axis,
+        },
+      });
+      expect(commands).toHaveLength(1);
+      const expected =
+        axis === "horizontal" ? { x: 260, y: 170 } : { x: 170, y: 240 };
+      expect(commands[0]).toEqual({
+        type: "object.move",
+        payload: { objectId: ids[1], ...expected },
+      });
+      const firstEnd = axis === "horizontal" ? 100 : 60;
+      const middleStart = axis === "horizontal" ? expected.x : expected.y;
+      expect(middleStart - firstEnd).toBe(500 - middleStart - 80);
+    },
+  );
   it("aligns targets using server-computed coordinates", () => {
     const objects = [shape(ids[0], 20, 10), shape(ids[1], 80, 100)];
     expect(

@@ -1,0 +1,196 @@
+{
+  "recordedAt": "2026-10-05T05:41:54.003460+00:00",
+  "reviewedDeploymentId": "6ac2b36bdaeb02133edfb2f1",
+  "sessionId": "d1135893-3175-4013-ba69-7d031f08fe12",
+  "sessionEndedReason": "conversation_finished",
+  "completedCanvasRuns": 7,
+  "directJev": {
+    "count": 1,
+    "model": "jev-1.13.0",
+    "runId": "cceda9ec-acbf-4e22-8882-e56a95789baa",
+    "providerDurationMs": 234,
+    "confirmedUndoReply": true,
+    "delegationDurationMs": 3038
+  },
+  "lunaFallback": {
+    "count": 6,
+    "model": "gpt-5.6-luna",
+    "providerDurationsMs": [
+      3058,
+      4610,
+      3019,
+      5546,
+      3053,
+      2801
+    ]
+  },
+  "preUndoNoOp": {
+    "runId": "baa775ef-ecc7-4895-97d2-637859325cd0",
+    "model": "gpt-5.6-luna",
+    "providerDurationMs": 3019,
+    "alreadyBlueReply": true,
+    "confirmedUndoReply": false,
+    "recordedMutation": false
+  },
+  "routingEvents": [
+    {
+      "timestamp": "2026-10-05T05:15:12.376Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "32bf03bc-a63c-4aab-b62a-1c8834cb3a11",
+      "durationMs": 393
+    },
+    {
+      "timestamp": "2026-10-05T05:15:26.737Z",
+      "reason": "action_uncertain_or_unsupported",
+      "taskId": "403addaf-119a-42dc-b033-f1fddd28ba1d",
+      "durationMs": 265
+    },
+    {
+      "timestamp": "2026-10-05T05:15:35.036Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "8a6769be-cccb-4d79-a49c-57f1b60168a7",
+      "durationMs": 429
+    },
+    {
+      "timestamp": "2026-10-05T05:15:40.867Z",
+      "reason": "direct_action",
+      "taskId": "7a8b292d-ba99-40c0-82a7-1c89c422d188",
+      "durationMs": 234
+    },
+    {
+      "timestamp": "2026-10-05T05:15:58.322Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "b6695d1f-d0f4-42a7-8138-85172afc8a36",
+      "durationMs": 263
+    },
+    {
+      "timestamp": "2026-10-05T05:16:06.820Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "f890d5f5-3d58-41de-9669-8a4d01605890",
+      "durationMs": 295
+    }
+  ],
+  "interpretation": "The already-blue reply belongs to a separate no-op Luna run before the successful direct Jev undo. Stale-request grounding is a plausible cause, not independently proven from metadata. One canvas run lacks a correlated routing event. Legacy delegation model attribution disagrees with actual completed-run provider telemetry.",
+  "limits": [
+    "Provider duration is not utterance-to-render or utterance-to-save latency.",
+    "The eligible-request denominator is unknown, so 1/7 is not qualification fast-path coverage.",
+    "No participant transcript text, credentials or raw logs are included.",
+    "No new paid provider comparison or hosted SQL write."
+  ],
+  "fix": "Ground fresh participant turns through server-derived timestamp indexes, preserve full original context and clarify undo semantics in both handoff and voice instructions. Confidence thresholds and executor boundaries are unchanged.",
+  "checks": {
+    "testsPassed": 674,
+    "testsSkipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "diffWhitespace": "passed"
+  },
+  "verifiedFiles": {
+    "src/voice/live-delegation-contract.ts": "3193293ebbec4a4e17e75873ca26ab561a142f1ec2f66be0bd4319737a3465ce",
+    "src/voice/live-protocol.ts": "488a0349a8365fb3144c5d00c8e48735c02f21f37a84a64912a109f3db3c786b",
+    "src/ai/jev-primary-gateway.ts": "8ca3366ffba3a5006913a0541446e41c9ab4767a330e9c307e3a61687faa2f41",
+    "src/voice/live-canvas-request.test.ts": "c0aabc86f01eed916acadaf95523dbb57d516d7156fcb3d879ef87183be3675d",
+    "src/ai/jev-primary-gateway.test.ts": "45e76c4b28943d7485995b4a3156cb88e4dd2de0cb30c7b609edf8192c43628f"
+  },
+  "microphoneRetest": "owner reported already-blue narration then apology; clarified already-blue followed Make Pine blue, not Undo that; narration acceptance remains open",
+  "qualification": "not qualified; frozen comparison remains unchanged",
+  "credentialRotation": "owner deferred until before closeout; outstanding",
+  "candidateDeployment": {
+    "id": "6ac33862daeb02dcd7dfab43",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "productionAfter": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "productionUnchanged": true,
+  "browserVerification": {
+    "authenticatedCanvas": true,
+    "savedThroughSequence": 21,
+    "voiceSessionStartedByAgent": true,
+    "voiceReadyObserved": true,
+    "voiceStoppedAndOffVerified": true,
+    "note": "Saved participant consent skipped the expected consent dialog. The availability check started a session, which was immediately stopped after readiness was observed. This is not a participant microphone acceptance trial.",
+    "screenshot": "undo-preview-ready-2026-10-04.png"
+  },
+  "retestReview": {
+    "deploymentId": "6ac33862daeb02dcd7dfab43",
+    "sessionId": "0a9e0c6a-480e-408f-b4e3-8a6f0604d79c",
+    "sessionEndReason": "idle_limit",
+    "ownerClarification": "Already-blue response followed Make Pine blue, not Undo that.",
+    "verifiedSequence": [
+      {
+        "runId": "7ec06c5c-5277-4884-ba9d-2027762d4a58",
+        "result": "selected Pine",
+        "model": "gpt-5.6-luna"
+      },
+      {
+        "runId": "e467bc7b-21b4-4036-a590-387d7c444113",
+        "result": "acknowledged selection; no mutation",
+        "model": "gpt-5.6-luna"
+      },
+      {
+        "runId": "b6f2bb8d-5c10-462d-a6e4-98120d09a817",
+        "result": "Pine styling applied at sequence 22",
+        "model": "gpt-5.6-luna",
+        "providerLatencyMs": 4660,
+        "changeSetId": "af3d7f43-76c0-41b3-9aef-860053d84903"
+      },
+      {
+        "runId": "538a5563-5ae5-4721-affb-01e79b589a27",
+        "result": "already-blue no-op report after applied change",
+        "model": "gpt-5.6-luna",
+        "providerLatencyMs": 3935
+      },
+      {
+        "runId": "caa43319-7af3-4506-94e4-9025ff857329",
+        "result": "confirmed undo; prior change discarded at sequence 23",
+        "model": "jev-1.13.0",
+        "providerLatencyMs": 268
+      }
+    ],
+    "routingEvents": [
+      {
+        "timestamp": "2026-10-05T05:59:07.881Z",
+        "reason": "invalid_decision",
+        "taskId": "0673375f-1cef-49f1-9998-f987db01fb94",
+        "durationMs": 235
+      },
+      {
+        "timestamp": "2026-10-05T05:59:19.521Z",
+        "reason": "request_not_atomic_or_supported",
+        "taskId": "5c52fd5d-325c-4b3a-a64f-974a52a330cc",
+        "durationMs": 394
+      },
+      {
+        "timestamp": "2026-10-05T05:59:25.134Z",
+        "reason": "request_not_atomic_or_supported",
+        "taskId": "8cf3dec7-a493-4075-9de6-e7788591bf1e",
+        "durationMs": 273
+      },
+      {
+        "timestamp": "2026-10-05T05:59:33.343Z",
+        "reason": "request_not_atomic_or_supported",
+        "taskId": "a539d28e-874e-4952-96bc-0a01c4612f83",
+        "durationMs": 405
+      },
+      {
+        "timestamp": "2026-10-05T05:59:39.774Z",
+        "reason": "direct_action",
+        "taskId": "9fa15803-bd7c-406a-82c3-f73a9f942011",
+        "durationMs": 269
+      }
+    ],
+    "conclusion": "The style change and undo completed. A separate already-blue check followed the successful styling run; the exact spoken ordering and reason for the later apology are not proven by backend receipts. This is not evidence that the undo itself was refused. Fresh-turn grounding alone did not establish narration acceptance.",
+    "nextInvestigation": "Correlate native versus observed recovery requests and spoken-report delivery before changing suppression rules; retain legitimate clarification, failures and explicitly requested confirmation.",
+    "sourceChangesThisReview": false,
+    "newDeploymentThisReview": false
+  }
+}

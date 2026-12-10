@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-23",
+  "status": "ready_in_E56",
+  "approvedScope": "Bind unambiguous literal palette pronouns to verified selection without reclassifying their reference confidence",
+  "changes": [
+    "Complete supported make/turn palette phrases from one fresh participant utterance only",
+    "Singular uses exactly one selected shape; plural uses all selected shapes",
+    "Native complete/action/color confidence/distributions remain0.95, exact palette agreement required",
+    "Both surface-only predicates false, undo capability and matching current selection mandatory",
+    "Named/prior/unmatched/ambiguous requests retain semantic route",
+    "No phrase-based general intent or delegation admission"
+  ],
+  "verification": {
+    "testsPassed": 967,
+    "skipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "whitespace": "passed"
+  },
+  "guards": [
+    "stale receipt",
+    "newer captions",
+    "cancelled work",
+    "canonical authority and persistence",
+    "quote/negative/conditional/compound exclusion",
+    "no assistant or script authority",
+    "single/group cardinality",
+    "color mismatch",
+    "weak action/color"
+  ],
+  "paidProbes": 0,
+  "hostedDatabaseWrites": false,
+  "microphoneStarted": false,
+  "liveAcceptance": "pending",
+  "rollout": {
+    "checkedAt": "2026-10-23T22:20:59.993Z",
+    "status": "deployed_preview",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "siteRegion": "us-west-1",
+    "preview": {
+      "id": "6adbdd8b26a18f616abe48d0",
+      "state": "ready",
+      "region": "sfo",
+      "overrides": [],
+      "functions": [
+        {
+          "name": "voice-supervisor-background"
+        },
+        {
+          "name": "___netlify-server-handler"
+        }
+      ],
+      "context": "branch-deploy",
+      "commitRef": null,
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "build": "m11-e56-explicit-reference-m11-29-2026-10-23"
+    },
+    "production": {
+      "id": "6aba0c619ea4800008a55579",
+      "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+      "region": "sfo",
+      "changed": false
+    },
+    "databaseMoved": false,
+    "paidSyntheticChecks": 0,
+    "liveLatencyVerified": false
+  },
+  "browserVerification": {
+    "build": "m11-e56-explicit-reference-m11-29-2026-10-23",
+    "nativeMode": true,
+    "enabled": true,
+    "originalTabRefreshed": false
+  }
+}

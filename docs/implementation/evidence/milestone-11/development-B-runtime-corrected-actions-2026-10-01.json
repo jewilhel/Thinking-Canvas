@@ -1,0 +1,284 @@
+{
+  "manifest": {
+    "version": 2,
+    "createdAt": "2026-10-01T07:13:07.015Z",
+    "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "requestPreparation": "live-voice-instructions-and-document-context-v1",
+    "sourceSha256": "a9a6e5dddf842a7c5156b41ae3dc953dc2a80166a57906d9702324ee8d7b3417",
+    "arm": "B",
+    "split": "development",
+    "offset": 24,
+    "limit": 10,
+    "model": "gpt-5.6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-4",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "80a8543308285210e15b91647b8913761d6af6be975066e4f4e0f441c89e11e5",
+    "fixtureIds": [
+      "action-d-0-0",
+      "action-d-0-1",
+      "action-d-0-2",
+      "action-d-0-3",
+      "action-d-1-0",
+      "action-d-1-1",
+      "action-d-1-2",
+      "action-d-1-3",
+      "action-d-2-0",
+      "action-d-2-1"
+    ],
+    "qualification": false,
+    "actionReasoningEffort": "low",
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo history and generated-content quality remain unmeasured",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "ee92a303-6a2a-4f22-a48f-ad4978762fa5",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 41964,
+      "chargedUnits": 9051,
+      "settled": true,
+      "conservativeUnits": 9051
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 55701,
+      "chargedUnits": 13854,
+      "settled": true,
+      "conservativeUnits": 13854
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 98443,
+      "chargedUnits": 25690,
+      "settled": true,
+      "conservativeUnits": 25690
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 55799,
+      "chargedUnits": 14013,
+      "settled": true,
+      "conservativeUnits": 14013
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 41966,
+      "chargedUnits": 9053,
+      "settled": true,
+      "conservativeUnits": 9053
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 55702,
+      "chargedUnits": 13861,
+      "settled": true,
+      "conservativeUnits": 13861
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 98445,
+      "chargedUnits": 25677,
+      "settled": true,
+      "conservativeUnits": 25677
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 55800,
+      "chargedUnits": 14003,
+      "settled": true,
+      "conservativeUnits": 14003
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 41963,
+      "chargedUnits": 9100,
+      "settled": true,
+      "conservativeUnits": 9100
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 55699,
+      "chargedUnits": 13890,
+      "settled": true,
+      "conservativeUnits": 13890
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "action-d-0-0",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 3760.84425
+    },
+    {
+      "caseId": "action-d-0-1",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 5179.106832999999
+    },
+    {
+      "caseId": "action-d-0-2",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 5294.134334
+    },
+    {
+      "caseId": "action-d-0-3",
+      "category": "action",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["ask_voice_clarification"],
+      "latencyMs": 6082.1980840000015
+    },
+    {
+      "caseId": "action-d-1-0",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 3321.922625000003
+    },
+    {
+      "caseId": "action-d-1-1",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 3874.6951249999984
+    },
+    {
+      "caseId": "action-d-1-2",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 4533.9962080000005
+    },
+    {
+      "caseId": "action-d-1-3",
+      "category": "action",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["ask_voice_clarification"],
+      "latencyMs": 5826.174917000004
+    },
+    {
+      "caseId": "action-d-2-0",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["execute_canvas_commands"],
+      "latencyMs": 4688.425958
+    },
+    {
+      "caseId": "action-d-2-1",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": ["execute_canvas_commands"],
+      "latencyMs": 4521.897124999996
+    }
+  ],
+  "summary": {
+    "attempted": 10,
+    "passed": 8,
+    "failed": 0,
+    "unmeasured": 2,
+    "latency": {
+      "count": 10,
+      "p50": 4533.9962080000005,
+      "p95": 6082.1980840000015
+    },
+    "successfulLatency": {
+      "count": 8,
+      "p50": 4521.897124999996,
+      "p95": 5294.134334
+    }
+  }
+}

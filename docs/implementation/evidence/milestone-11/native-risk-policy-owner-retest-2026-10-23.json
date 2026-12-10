@@ -1,0 +1,231 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "04840e9b-7787-4865-9d63-9237372eef0b",
+  "deployId": "6adbdab19147d79d961dc632",
+  "tasks": [
+    {
+      "id": "4a8676c3-68da-48b3-8cfb-8635cf8d4fa8",
+      "route": "native then Responses fallback",
+      "reason": "native_action_uncertain",
+      "backendSeconds": 4.837781,
+      "actionConfidence": 0.89,
+      "actionProbability": 0.92,
+      "referenceConfidence": 0.93,
+      "referenceProbability": 0.94,
+      "colorSupport": 0.98,
+      "supportMean": 0.95,
+      "lowRiskEligible": false
+    },
+    {
+      "id": "49bc4fa2-3bfa-411a-b995-132a81925310",
+      "action": "undo",
+      "route": "native_direct_action",
+      "backendSeconds": 1.116691,
+      "actionConfidence": 1,
+      "actionProbability": 1,
+      "lowRiskBandUsed": false
+    }
+  ],
+  "logs": [
+    {
+      "taskId": "4a8676c3-68da-48b3-8cfb-8635cf8d4fa8",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.9500000000000001,
+        "lowRiskReferenceEligible": false,
+        "selectedCount": 1,
+        "previousTargetCount": 0,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 0.89,
+            "chosenProbability": 0.92,
+            "category": "style",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0.01
+              },
+              {
+                "category": "style",
+                "probability": 0.92
+              },
+              {
+                "category": "undo",
+                "probability": 0
+              },
+              {
+                "category": "none",
+                "probability": 0.07
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.93,
+            "chosenProbability": 0.94,
+            "category": "singular",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.94
+              },
+              {
+                "category": "plural",
+                "probability": 0.04
+              },
+              {
+                "category": "candidate",
+                "probability": 0
+              },
+              {
+                "category": "implicit",
+                "probability": 0.01
+              },
+              {
+                "category": "none",
+                "probability": 0.01
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.53,
+            "chosenProbability": 0.65
+          },
+          {
+            "name": "color",
+            "confidence": 0.98,
+            "chosenProbability": 0.98
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "4a8676c3-68da-48b3-8cfb-8635cf8d4fa8",
+      "stage": "native_responses_fallback"
+    },
+    {
+      "taskId": "4a8676c3-68da-48b3-8cfb-8635cf8d4fa8",
+      "stage": "native_action_uncertain"
+    },
+    {
+      "taskId": "49bc4fa2-3bfa-411a-b995-132a81925310",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.775,
+        "lowRiskReferenceEligible": false,
+        "selectedCount": 1,
+        "previousTargetCount": 1,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 1,
+            "chosenProbability": 1,
+            "category": "undo",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0
+              },
+              {
+                "category": "style",
+                "probability": 0
+              },
+              {
+                "category": "undo",
+                "probability": 1
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.4,
+            "chosenProbability": 0.52,
+            "category": "singular",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.52
+              },
+              {
+                "category": "plural",
+                "probability": 0.03
+              },
+              {
+                "category": "candidate",
+                "probability": 0.04
+              },
+              {
+                "category": "implicit",
+                "probability": 0.25
+              },
+              {
+                "category": "none",
+                "probability": 0.16
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.33,
+            "chosenProbability": 0.5
+          },
+          {
+            "name": "color",
+            "confidence": 0.7,
+            "chosenProbability": 0.71
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "49bc4fa2-3bfa-411a-b995-132a81925310",
+      "stage": "native_direct_action"
+    }
+  ],
+  "conclusion": "Color still rejected because action support below retained0.95 and combined mean below0.96, not only reference. Undo direct. Softer reference band not exercised in this session.",
+  "limits": "Backend times exclude speech recognition, handoff and final render. No policy change, paid provider check or microphone action during read-only review."
+}

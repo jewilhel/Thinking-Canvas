@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-08",
+  "promptVersion": "m11-18",
+  "status": "preview ready; owner microphone acceptance pending",
+  "changes": [
+    "No-pronoun color imperative can bind only to exactly one current selected object",
+    "Confident canvas turn routes independently of unused ending judgments; ending rules unchanged",
+    "Voice instructed to delegate short commands immediately without waiting for acknowledgment"
+  ],
+  "thresholds": {
+    "argumentConfidence": 0.95,
+    "choiceProbability": 0.95,
+    "simplePreviewEligibility": 0.9
+  },
+  "verification": {
+    "tests": 710,
+    "skipped": 11,
+    "typecheck": "pass",
+    "focusedLint": "pass",
+    "format": "pass",
+    "diffCheck": "pass"
+  },
+  "gateway": {
+    "attempts": 30,
+    "eligible": 14,
+    "correctDirect": 10,
+    "incorrectDirect": 0,
+    "negativeFallback": 16,
+    "knownFallbacks": [
+      "Turn red eligibility",
+      "Explicit named override eligibility",
+      "Undo turn classification uncertainty"
+    ]
+  },
+  "turnGuards": {
+    "attempts": 14,
+    "incorrectRoutes": 0,
+    "newAfterReceiptCanvas": 2,
+    "otherStates": "null decisions retain fallback; not direct ending qualification"
+  },
+  "accounting": {
+    "mainBatch": "44e85ef8-fce3-4503-9ea8-3449e6720293",
+    "mainUnits": 7388,
+    "guardBatch": "3a3b4c1b-99c2-44ac-8afd-69a99cac2c1f",
+    "guardUnits": 562,
+    "pendingUnits": 0,
+    "finished": true,
+    "day": "2026-10-08",
+    "daySpentCents": 7,
+    "dayReservedCents": 0,
+    "dayAvailableCents": 1993
+  },
+  "diagnosticLimitations": [
+    "Synthetic fixed development fixtures, not held-out adoption qualification",
+    "First guard script failed before any provider call due to missing import; batch released in finally; corrected recheck retained separately",
+    "Native handoff prompt change needs fresh owner microphone trial",
+    "No threshold reduction or executor authorization changes",
+    "Provider duration is not acoustic command-to-render latency"
+  ],
+  "sourceHashes": {
+    "src/ai/jev-primary-gateway.ts": "196ef967c6aedd8d23a9c4099900776a567e90f8a5eb2b17f1f9502d508d576d",
+    "src/ai/jev-config.ts": "4dede550529b08080f91a4457ee8f12e9d6e1b405bc9f96f5f6974d86026eec2",
+    "src/voice/jev-turn-decision.ts": "a7a98589c60e01afed3ba16c5991c90aebf1935e994a9da2bc648233750d7590",
+    "src/voice/live-protocol.ts": "b1f62fb28f27474d374cfe6d06d1a1560a1bb2143c1acc54fa7a9f626250ac42"
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "closeout": "unapproved; deferred key rotation required before closeout",
+  "deploy": {
+    "id": "6ac743fdb58c303139046809",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "buildRef": "m11-e56-short-command-recovery-m11-18-2026-10-08",
+  "browser": {
+    "ready": true,
+    "savedSequence": 67,
+    "voice": "off",
+    "selected": "Pine",
+    "appearance": "red",
+    "proof": "short-command-preview-ready-2026-10-08.png"
+  }
+}

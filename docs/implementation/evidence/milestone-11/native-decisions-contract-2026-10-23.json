@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-23T19:31:47.795Z",
+  "microphone": false,
+  "participantData": false,
+  "maximumAttempts": 2,
+  "maximumEvaluations": 2,
+  "maximumTransportSeconds": 30,
+  "attempts": [
+    {
+      "attempt": 1,
+      "events": [
+        {
+          "type": "decision.item.created",
+          "clientEventId": "synthetic-context"
+        },
+        {
+          "type": "session.delegation.created",
+          "clientEventId": "synthetic-eval-1",
+          "delegationTarget": "decisions"
+        },
+        {
+          "type": "decision.event",
+          "delegationIdPresent": true,
+          "innerType": "decision.completed",
+          "decision": {
+            "model": "gpt-6-luna",
+            "answers": [
+              {
+                "type": "choice",
+                "name": "color",
+                "choice": "blue",
+                "probabilities": [
+                  {
+                    "value": "blue",
+                    "probability": 1
+                  },
+                  {
+                    "value": "red",
+                    "probability": 0
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0
+                  }
+                ],
+                "confidence": 1
+              }
+            ],
+            "usage": {
+              "input_tokens": 135,
+              "input_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 135
+            }
+          }
+        }
+      ],
+      "result": "decision_completed",
+      "evaluationsRequested": 1,
+      "creationStatus": 201,
+      "contextAcknowledged": true,
+      "hangupStatus": 200,
+      "providerCloseConfirmed": true,
+      "transportWallSeconds": 1.128
+    },
+    {
+      "attempt": 2,
+      "events": [
+        {
+          "type": "session.updated",
+          "clientEventId": "synthetic-update"
+        },
+        {
+          "type": "decision.item.created",
+          "clientEventId": "synthetic-context"
+        },
+        {
+          "type": "session.delegation.created",
+          "clientEventId": "synthetic-eval-2",
+          "delegationTarget": "decisions"
+        },
+        {
+          "type": "decision.event",
+          "delegationIdPresent": true,
+          "innerType": "decision.completed",
+          "decision": {
+            "model": "gpt-6-luna",
+            "answers": [
+              {
+                "type": "choice",
+                "name": "color",
+                "choice": "red",
+                "probabilities": [
+                  {
+                    "value": "blue",
+                    "probability": 0
+                  },
+                  {
+                    "value": "red",
+                    "probability": 1
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0
+                  }
+                ],
+                "confidence": 1
+              }
+            ],
+            "usage": {
+              "input_tokens": 135,
+              "input_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 135
+            }
+          }
+        }
+      ],
+      "result": "decision_completed",
+      "evaluationsRequested": 1,
+      "creationStatus": 201,
+      "contextUpdateAcknowledged": true,
+      "contextAcknowledged": true,
+      "hangupStatus": 200,
+      "providerCloseConfirmed": true,
+      "transportWallSeconds": 1.018
+    }
+  ],
+  "result": "two_checks_passed"
+}

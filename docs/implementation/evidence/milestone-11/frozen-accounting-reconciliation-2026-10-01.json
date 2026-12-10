@@ -1,0 +1,42 @@
+{
+  "verifiedAt": "2026-10-01T10:48:57.902321+00:00",
+  "project": {
+    "name": "thinking-canvas-preview",
+    "ref": "ffkwgtxboqievjnizfjg"
+  },
+  "days": [
+    {
+      "day": "2026-09-30",
+      "spent_cents": 77,
+      "reserved_cents": 0
+    },
+    {
+      "day": "2026-10-01",
+      "spent_cents": 1533,
+      "reserved_cents": 0
+    }
+  ],
+  "batchTotals": [
+    {
+      "day": "2026-09-30",
+      "batches": 23,
+      "charged_units": 751760,
+      "pending_units": 0,
+      "unfinished_batches": 0
+    },
+    {
+      "day": "2026-10-01",
+      "batches": 292,
+      "charged_units": 16387055,
+      "pending_units": 0,
+      "unfinished_batches": 0
+    }
+  ],
+  "scope": "Shared ledger includes earlier diagnostic batches; amounts include conservative usage and cent rounding, not verified invoices.",
+  "frozenStudy": {
+    "batches": 280,
+    "attempts": 4200,
+    "knownUsageUsd": 6.789689166666666,
+    "conservativeAccountingUsd": 12.666590833333334
+  }
+}

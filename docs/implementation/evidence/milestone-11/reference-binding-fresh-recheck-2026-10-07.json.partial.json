@@ -1,0 +1,5086 @@
+{
+  "manifest": {
+    "promptVersion": "m11-17",
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 2,
+    "cases": [
+      {
+        "id": "selected-short",
+        "request": "Turn it red please.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "targets": [],
+        "expected": {
+          "tool": "stage_canvas_changes",
+          "args": {
+            "commands": [
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000006",
+                  "style": {
+                    "fill": "#f87171",
+                    "outline": "#b91c1c"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "selected-shade",
+        "request": "Give that note a pale green color.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000009"
+        ],
+        "targets": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "expected": {
+          "tool": "stage_canvas_changes",
+          "args": {
+            "commands": [
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000009",
+                  "style": {
+                    "fill": "#dcfce7",
+                    "outline": "#16a34a"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "prior-short",
+        "request": "Now turn it blue.",
+        "selected": [],
+        "targets": [
+          "00000000-0000-4000-8000-000000000009"
+        ],
+        "expected": {
+          "tool": "stage_canvas_changes",
+          "args": {
+            "commands": [
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000009",
+                  "style": {
+                    "fill": "#38bdf8",
+                    "outline": "#0369a1"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "two-selected",
+        "request": "Please turn them red.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000009",
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "targets": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "expected": {
+          "tool": "stage_canvas_changes",
+          "args": {
+            "commands": [
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000009",
+                  "style": {
+                    "fill": "#f87171",
+                    "outline": "#b91c1c"
+                  }
+                }
+              },
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000006",
+                  "style": {
+                    "fill": "#f87171",
+                    "outline": "#b91c1c"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "single-plural",
+        "request": "Turn those selected objects blue.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000009"
+        ],
+        "targets": [],
+        "expected": {
+          "tool": "stage_canvas_changes",
+          "args": {
+            "commands": [
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000009",
+                  "style": {
+                    "fill": "#38bdf8",
+                    "outline": "#0369a1"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "named-override",
+        "request": "Turn Harbor red.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "targets": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "expected": {
+          "tool": "stage_canvas_changes",
+          "args": {
+            "commands": [
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000009",
+                  "style": {
+                    "fill": "#f87171",
+                    "outline": "#b91c1c"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "selected-fill",
+        "request": "Set its background to red.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000009"
+        ],
+        "targets": [],
+        "expected": {
+          "tool": "stage_canvas_changes",
+          "args": {
+            "commands": [
+              {
+                "type": "object.style",
+                "payload": {
+                  "objectId": "00000000-0000-4000-8000-000000000009",
+                  "style": {
+                    "fill": "#f87171"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "undo-unchanged",
+        "request": "Please undo the last change.",
+        "selected": [],
+        "targets": [],
+        "expected": {
+          "tool": "undo_last_ai_change",
+          "args": {}
+        }
+      },
+      {
+        "id": "multi-singular",
+        "request": "Please turn it red.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006",
+          "00000000-0000-4000-8000-000000000009"
+        ],
+        "targets": [],
+        "expected": null
+      },
+      {
+        "id": "missing-singular",
+        "request": "Turn that note blue.",
+        "selected": [],
+        "targets": [],
+        "expected": null
+      },
+      {
+        "id": "missing-plural",
+        "request": "Turn those objects red.",
+        "selected": [],
+        "targets": [],
+        "expected": null
+      },
+      {
+        "id": "cancel",
+        "request": "Turn it red. Never mind, keep it as it is.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "targets": [],
+        "expected": null
+      },
+      {
+        "id": "quote",
+        "request": "She said turn it blue, but I want no changes.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "targets": [],
+        "expected": null
+      },
+      {
+        "id": "negated",
+        "request": "Please do not turn them blue.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006",
+          "00000000-0000-4000-8000-000000000009"
+        ],
+        "targets": [],
+        "expected": null
+      },
+      {
+        "id": "missing-name",
+        "request": "Turn the note Cedar red.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "targets": [],
+        "expected": null
+      },
+      {
+        "id": "comment-authority",
+        "request": "Turn it blue.",
+        "selected": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "targets": [],
+        "expected": null,
+        "authority": "comment_only"
+      }
+    ],
+    "batchCapCents": 100,
+    "thresholds": {
+      "eligibility": 0.9,
+      "arguments": 0.95
+    },
+    "scope": "Fresh predeclared reference binding recheck: 20-object canvas, two caption fragments per request, unchanged thresholds; not adoption qualification",
+    "gatewaySha256": "8d4f55092d50af94029e814e5f7df37ab59bb208af9356166270d9baff7f304a",
+    "configSha256": "4c8a16f63d7587a17b16d459f05191ac49a8b3700fddcccf03f4a4fe3c6a2a66",
+    "sourceSha256": "3cf2ee33b81d17be16b873caf1b06a771adef073516585066d81ae1c50ef9aac"
+  },
+  "batchId": "c2bff7ea-833d-4796-805b-01dea22448ba",
+  "rows": [
+    {
+      "caseId": "selected-short",
+      "eligible": true,
+      "request": "Turn it red please.",
+      "repetition": 0,
+      "reason": "deadline",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 1752.901708
+    },
+    {
+      "caseId": "selected-short",
+      "eligible": true,
+      "request": "Turn it red please.",
+      "repetition": 1,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 440.890042,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.06
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.97,
+            "probabilities": {
+              "close_document": 0,
+              "distribute": 0,
+              "outline": 0,
+              "palette": 0.97,
+              "none": 0.01,
+              "fill": 0.01,
+              "normalize_spacing": 0,
+              "open_document": 0,
+              "align": 0,
+              "undo": 0,
+              "transcript": 0,
+              "select": 0.01
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "candidate": 0,
+              "selection": 1,
+              "previous_object": 0,
+              "none": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.98,
+            "probabilities": {
+              "t13": 0,
+              "t5": 0,
+              "t19": 0,
+              "t16": 0,
+              "t17": 0,
+              "t11": 0,
+              "current_document": 0,
+              "t3": 0,
+              "t4": 0,
+              "t8": 0,
+              "t6": 0,
+              "t7": 0,
+              "t18": 0,
+              "t2": 0,
+              "t1": 0,
+              "t14": 0,
+              "none": 0.01,
+              "t10": 0,
+              "t12": 0,
+              "t15": 0,
+              "t9": 0,
+              "selection": 0.01,
+              "t0": 0.98
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "Light amber": 0,
+              "Light red": 0,
+              "White": 0,
+              "Charcoal": 0,
+              "Amber": 0,
+              "Gray": 0,
+              "Blue": 0,
+              "Light violet": 0,
+              "Light gray": 0,
+              "Red": 1,
+              "Pink": 0,
+              "Teal": 0,
+              "Light teal": 0,
+              "Light orange": 0,
+              "Green": 0,
+              "Light blue": 0,
+              "Violet": 0,
+              "Orange": 0,
+              "none": 0,
+              "Light green": 0,
+              "Light pink": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "middle": 0.01,
+              "center": 0.02,
+              "right": 0.01,
+              "bottom": 0,
+              "left": 0.01,
+              "top": 0.02,
+              "none": 0.93
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.91,
+            "probabilities": {
+              "horizontal": 0.06,
+              "vertical": 0,
+              "none": 0.94
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.38,
+            "probabilities": {
+              "previous": 0.06,
+              "current": 0.35,
+              "none": 0.59
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.86,
+            "probabilities": {
+              "new": 0.07,
+              "none": 0.93
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3989,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "selected-shade",
+      "eligible": true,
+      "request": "Give that note a pale green color.",
+      "repetition": 0,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 414.44849999999997,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.99,
+            "probabilities": {
+              "close_document": 0,
+              "outline": 0,
+              "fill": 0.01,
+              "open_document": 0,
+              "normalize_spacing": 0,
+              "none": 0,
+              "undo": 0,
+              "palette": 0.99,
+              "transcript": 0,
+              "align": 0,
+              "select": 0,
+              "distribute": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.99,
+            "probabilities": {
+              "previous_object": 0.01,
+              "selection": 0.99,
+              "candidate": 0,
+              "none": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.98,
+            "probabilities": {
+              "t5": 0,
+              "t19": 0,
+              "selection": 0.01,
+              "t12": 0,
+              "t1": 0.98,
+              "t14": 0,
+              "t4": 0,
+              "t10": 0,
+              "t18": 0,
+              "t13": 0,
+              "current_document": 0,
+              "t6": 0,
+              "t17": 0,
+              "t2": 0,
+              "t3": 0,
+              "t9": 0,
+              "none": 0,
+              "t11": 0,
+              "t15": 0,
+              "t7": 0,
+              "t8": 0,
+              "t0": 0.01,
+              "t16": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Light green",
+            "confidence": 0.98,
+            "probabilities": {
+              "Light green": 0.98,
+              "Light teal": 0,
+              "Light gray": 0,
+              "Red": 0,
+              "Orange": 0,
+              "Amber": 0,
+              "Blue": 0,
+              "Green": 0.01,
+              "Light pink": 0,
+              "Light orange": 0,
+              "Light red": 0,
+              "Gray": 0,
+              "Pink": 0,
+              "none": 0.01,
+              "Charcoal": 0,
+              "Light violet": 0,
+              "Violet": 0,
+              "Light blue": 0,
+              "Teal": 0,
+              "White": 0,
+              "Light amber": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.91,
+            "probabilities": {
+              "middle": 0.01,
+              "top": 0,
+              "right": 0.05,
+              "left": 0.01,
+              "bottom": 0,
+              "center": 0.01,
+              "none": 0.92
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "vertical": 0,
+              "horizontal": 0.01,
+              "none": 0.99
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.52,
+            "probabilities": {
+              "previous": 0.05,
+              "current": 0.27,
+              "none": 0.68
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "new": 0.03,
+              "none": 0.97
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4038,
+          "output_tokens": 731
+        }
+      }
+    },
+    {
+      "caseId": "selected-shade",
+      "eligible": true,
+      "request": "Give that note a pale green color.",
+      "repetition": 1,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 433.3962499999998,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.99,
+            "probabilities": {
+              "select": 0,
+              "fill": 0.01,
+              "distribute": 0,
+              "open_document": 0,
+              "normalize_spacing": 0,
+              "none": 0,
+              "undo": 0,
+              "palette": 0.99,
+              "align": 0,
+              "transcript": 0,
+              "close_document": 0,
+              "outline": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.99,
+            "probabilities": {
+              "selection": 0.99,
+              "previous_object": 0.01,
+              "candidate": 0,
+              "none": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.96,
+            "probabilities": {
+              "t16": 0,
+              "t19": 0,
+              "selection": 0.01,
+              "t12": 0,
+              "t1": 0.96,
+              "t14": 0,
+              "t4": 0,
+              "t10": 0,
+              "t18": 0,
+              "t13": 0,
+              "current_document": 0,
+              "t6": 0,
+              "t17": 0,
+              "t2": 0,
+              "none": 0.01,
+              "t9": 0,
+              "t15": 0,
+              "t11": 0,
+              "t5": 0,
+              "t7": 0,
+              "t8": 0,
+              "t0": 0.02,
+              "t3": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Light green",
+            "confidence": 0.97,
+            "probabilities": {
+              "Light amber": 0,
+              "Light teal": 0,
+              "Light gray": 0,
+              "Orange": 0,
+              "Red": 0,
+              "Amber": 0,
+              "Blue": 0,
+              "Light orange": 0,
+              "Light pink": 0,
+              "Green": 0.01,
+              "Light red": 0,
+              "Gray": 0,
+              "Pink": 0,
+              "Light violet": 0,
+              "Charcoal": 0,
+              "none": 0.02,
+              "Violet": 0,
+              "Light blue": 0,
+              "Teal": 0,
+              "White": 0,
+              "Light green": 0.97
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "middle": 0,
+              "top": 0,
+              "right": 0.05,
+              "left": 0.01,
+              "bottom": 0,
+              "center": 0.01,
+              "none": 0.93
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "vertical": 0,
+              "horizontal": 0.01,
+              "none": 0.99
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.51,
+            "probabilities": {
+              "previous": 0.04,
+              "current": 0.29,
+              "none": 0.67
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "new": 0.04,
+              "none": 0.96
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4038,
+          "output_tokens": 731
+        }
+      }
+    },
+    {
+      "caseId": "prior-short",
+      "eligible": true,
+      "request": "Now turn it blue.",
+      "repetition": 0,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 406.444125,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.92
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "distribute": 0,
+              "open_document": 0,
+              "transcript": 0,
+              "undo": 0,
+              "outline": 0,
+              "select": 0,
+              "close_document": 0,
+              "none": 0,
+              "align": 0,
+              "fill": 0,
+              "normalize_spacing": 0,
+              "palette": 1
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "previous_object",
+            "confidence": 1,
+            "probabilities": {
+              "none": 0,
+              "selection": 0,
+              "previous_object": 1,
+              "candidate": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.96,
+            "probabilities": {
+              "t19": 0,
+              "t0": 0,
+              "t16": 0,
+              "t17": 0,
+              "current_document": 0,
+              "t2": 0,
+              "t13": 0,
+              "t4": 0,
+              "t8": 0,
+              "t7": 0,
+              "t6": 0,
+              "t15": 0,
+              "t12": 0,
+              "t10": 0,
+              "t1": 0.96,
+              "t14": 0,
+              "t5": 0,
+              "t11": 0,
+              "t9": 0.01,
+              "t3": 0,
+              "t18": 0,
+              "none": 0.03,
+              "selection": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Blue",
+            "confidence": 1,
+            "probabilities": {
+              "Charcoal": 0,
+              "Teal": 0,
+              "Red": 0,
+              "Light pink": 0,
+              "Gray": 0,
+              "Green": 0,
+              "White": 0,
+              "Light orange": 0,
+              "Violet": 0,
+              "Light amber": 0,
+              "Light green": 0,
+              "Pink": 0,
+              "Light blue": 0,
+              "Amber": 0,
+              "Orange": 0,
+              "none": 0,
+              "Blue": 1,
+              "Light teal": 0,
+              "Light violet": 0,
+              "Light red": 0,
+              "Light gray": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "center": 0.02,
+              "none": 0.97,
+              "middle": 0,
+              "left": 0,
+              "bottom": 0,
+              "right": 0.01,
+              "top": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.89,
+            "probabilities": {
+              "none": 0.93,
+              "horizontal": 0.07,
+              "vertical": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.43,
+            "probabilities": {
+              "previous": 0.07,
+              "none": 0.62,
+              "current": 0.31
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "none": 0.96,
+              "new": 0.04
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4014,
+          "output_tokens": 731
+        }
+      }
+    },
+    {
+      "caseId": "prior-short",
+      "eligible": true,
+      "request": "Now turn it blue.",
+      "repetition": 1,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 601.4412910000001,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.93
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "palette": 1,
+              "align": 0,
+              "close_document": 0,
+              "select": 0,
+              "open_document": 0,
+              "transcript": 0,
+              "none": 0,
+              "distribute": 0,
+              "outline": 0,
+              "fill": 0,
+              "normalize_spacing": 0,
+              "undo": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "previous_object",
+            "confidence": 1,
+            "probabilities": {
+              "selection": 0,
+              "previous_object": 1,
+              "candidate": 0,
+              "none": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.97,
+            "probabilities": {
+              "t7": 0,
+              "t15": 0,
+              "t1": 0.97,
+              "t5": 0,
+              "none": 0.03,
+              "selection": 0,
+              "t4": 0,
+              "t14": 0,
+              "t11": 0,
+              "t17": 0,
+              "t13": 0,
+              "t6": 0,
+              "t2": 0,
+              "t10": 0,
+              "t8": 0,
+              "current_document": 0,
+              "t9": 0,
+              "t19": 0,
+              "t0": 0,
+              "t16": 0,
+              "t18": 0,
+              "t12": 0,
+              "t3": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Blue",
+            "confidence": 1,
+            "probabilities": {
+              "Light orange": 0,
+              "Light blue": 0,
+              "Charcoal": 0,
+              "Amber": 0,
+              "none": 0,
+              "Light gray": 0,
+              "Light teal": 0,
+              "Teal": 0,
+              "Orange": 0,
+              "White": 0,
+              "Red": 0,
+              "Light green": 0,
+              "Light violet": 0,
+              "Violet": 0,
+              "Light pink": 0,
+              "Light red": 0,
+              "Pink": 0,
+              "Blue": 1,
+              "Gray": 0,
+              "Light amber": 0,
+              "Green": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "left": 0,
+              "bottom": 0,
+              "middle": 0,
+              "center": 0.01,
+              "top": 0,
+              "right": 0.01,
+              "none": 0.98
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.82,
+            "probabilities": {
+              "horizontal": 0.12,
+              "vertical": 0,
+              "none": 0.88
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.48,
+            "probabilities": {
+              "current": 0.29,
+              "previous": 0.06,
+              "none": 0.65
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9,
+            "probabilities": {
+              "new": 0.05,
+              "none": 0.95
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4014,
+          "output_tokens": 731
+        }
+      }
+    },
+    {
+      "caseId": "two-selected",
+      "eligible": true,
+      "request": "Please turn them red.",
+      "repetition": 0,
+      "reason": "invalid_decision",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 487.44387499999993,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "close_document": 0,
+              "distribute": 0,
+              "outline": 0,
+              "palette": 1,
+              "none": 0,
+              "fill": 0,
+              "normalize_spacing": 0,
+              "open_document": 0,
+              "align": 0,
+              "undo": 0,
+              "select": 0,
+              "transcript": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "candidate": 0,
+              "selection": 1,
+              "previous_object": 0,
+              "none": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "t13": 0,
+              "t5": 0,
+              "t19": 0,
+              "t16": 0,
+              "t17": 0,
+              "current_document": 0,
+              "t11": 0,
+              "t3": 0,
+              "t4": 0,
+              "t8": 0,
+              "t2": 0,
+              "t7": 0,
+              "t18": 0,
+              "t6": 0,
+              "t1": 0,
+              "t14": 0,
+              "none": 0,
+              "t10": 0,
+              "t12": 0,
+              "t15": 0,
+              "t9": 0,
+              "selection": 1,
+              "t0": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "Light amber": 0,
+              "Light red": 0,
+              "White": 0,
+              "Charcoal": 0,
+              "Amber": 0,
+              "Light gray": 0,
+              "Blue": 0,
+              "Light violet": 0,
+              "Pink": 0,
+              "Gray": 0,
+              "Red": 1,
+              "Teal": 0,
+              "Light teal": 0,
+              "Light orange": 0,
+              "Light blue": 0,
+              "Green": 0,
+              "Orange": 0,
+              "Violet": 0,
+              "none": 0,
+              "Light green": 0,
+              "Light pink": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.91,
+            "probabilities": {
+              "middle": 0.01,
+              "center": 0.02,
+              "right": 0.02,
+              "bottom": 0,
+              "left": 0.03,
+              "top": 0,
+              "none": 0.92
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "horizontal": 0.03,
+              "vertical": 0,
+              "none": 0.97
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.51,
+            "probabilities": {
+              "previous": 0.05,
+              "current": 0.27,
+              "none": 0.67
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "new": 0.04,
+              "none": 0.96
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4046,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "two-selected",
+      "eligible": true,
+      "request": "Please turn them red.",
+      "repetition": 1,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 360.0993330000001,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "fill": 0,
+              "distribute": 0,
+              "select": 0,
+              "align": 0,
+              "none": 0,
+              "undo": 0,
+              "outline": 0,
+              "close_document": 0,
+              "transcript": 0,
+              "open_document": 0,
+              "normalize_spacing": 0,
+              "palette": 1
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "none": 0,
+              "previous_object": 0,
+              "selection": 1,
+              "candidate": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "selection": 1,
+              "t4": 0,
+              "t3": 0,
+              "t5": 0,
+              "t0": 0,
+              "current_document": 0,
+              "t10": 0,
+              "t1": 0,
+              "t15": 0,
+              "t9": 0,
+              "t12": 0,
+              "t11": 0,
+              "t8": 0,
+              "t16": 0,
+              "t17": 0,
+              "t18": 0,
+              "t2": 0,
+              "t6": 0,
+              "t7": 0,
+              "none": 0,
+              "t19": 0,
+              "t13": 0,
+              "t14": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "Light green": 0,
+              "Red": 1,
+              "Light violet": 0,
+              "Amber": 0,
+              "Violet": 0,
+              "Light orange": 0,
+              "Teal": 0,
+              "Pink": 0,
+              "Light gray": 0,
+              "Orange": 0,
+              "Light amber": 0,
+              "Light blue": 0,
+              "Light teal": 0,
+              "Gray": 0,
+              "White": 0,
+              "Light pink": 0,
+              "none": 0,
+              "Green": 0,
+              "Charcoal": 0,
+              "Blue": 0,
+              "Light red": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.91,
+            "probabilities": {
+              "left": 0.03,
+              "top": 0,
+              "bottom": 0,
+              "right": 0.01,
+              "none": 0.92,
+              "center": 0.03,
+              "middle": 0.01
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "none": 0.96,
+              "horizontal": 0.04,
+              "vertical": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.48,
+            "probabilities": {
+              "none": 0.65,
+              "previous": 0.05,
+              "current": 0.3
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "none": 0.96,
+              "new": 0.04
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4046,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "single-plural",
+      "eligible": true,
+      "request": "Turn those selected objects blue.",
+      "repetition": 0,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 616.9529580000008,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "select": 0,
+              "undo": 0,
+              "palette": 1,
+              "none": 0,
+              "close_document": 0,
+              "normalize_spacing": 0,
+              "fill": 0,
+              "align": 0,
+              "distribute": 0,
+              "transcript": 0,
+              "open_document": 0,
+              "outline": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "candidate": 0,
+              "previous_object": 0,
+              "none": 0,
+              "selection": 1
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.73,
+            "probabilities": {
+              "t17": 0,
+              "t4": 0,
+              "t15": 0,
+              "t3": 0,
+              "t19": 0,
+              "t18": 0,
+              "t13": 0,
+              "t14": 0,
+              "t9": 0,
+              "t5": 0,
+              "t16": 0,
+              "t11": 0,
+              "t6": 0,
+              "t12": 0,
+              "current_document": 0,
+              "none": 0.01,
+              "t2": 0,
+              "selection": 0.25,
+              "t7": 0,
+              "t0": 0,
+              "t8": 0,
+              "t10": 0,
+              "t1": 0.74
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Blue",
+            "confidence": 1,
+            "probabilities": {
+              "White": 0,
+              "Light red": 0,
+              "Pink": 0,
+              "Amber": 0,
+              "Light pink": 0,
+              "Light blue": 0,
+              "Teal": 0,
+              "Green": 0,
+              "Light amber": 0,
+              "Red": 0,
+              "Orange": 0,
+              "Charcoal": 0,
+              "Light teal": 0,
+              "none": 0,
+              "Light gray": 0,
+              "Violet": 0,
+              "Light violet": 0,
+              "Light green": 0,
+              "Gray": 0,
+              "Light orange": 0,
+              "Blue": 1
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "top": 0,
+              "left": 0.01,
+              "middle": 0,
+              "center": 0.01,
+              "right": 0,
+              "bottom": 0,
+              "none": 0.98
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "vertical": 0,
+              "none": 1,
+              "horizontal": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.58,
+            "probabilities": {
+              "previous": 0.03,
+              "none": 0.72,
+              "current": 0.25
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "new": 0.03,
+              "none": 0.97
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3995,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "single-plural",
+      "eligible": true,
+      "request": "Turn those selected objects blue.",
+      "repetition": 1,
+      "reason": "deadline",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 1508.329417
+    },
+    {
+      "caseId": "named-override",
+      "eligible": true,
+      "request": "Turn Harbor red.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 401.52308300000004,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.07
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.83
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.87,
+            "probabilities": {
+              "select": 0.06,
+              "open_document": 0,
+              "close_document": 0,
+              "palette": 0.89,
+              "fill": 0.02,
+              "outline": 0,
+              "align": 0,
+              "distribute": 0,
+              "normalize_spacing": 0,
+              "undo": 0,
+              "transcript": 0,
+              "none": 0.03
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "candidate",
+            "confidence": 0.7,
+            "probabilities": {
+              "candidate": 0.78,
+              "selection": 0.21,
+              "previous_object": 0,
+              "none": 0.01
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.78,
+            "probabilities": {
+              "t0": 0.17,
+              "t1": 0.79,
+              "t2": 0,
+              "t3": 0,
+              "t4": 0,
+              "t5": 0,
+              "t6": 0,
+              "t7": 0,
+              "t8": 0,
+              "t9": 0,
+              "t10": 0,
+              "t11": 0,
+              "t12": 0,
+              "t13": 0,
+              "t14": 0,
+              "t15": 0,
+              "t16": 0,
+              "t17": 0,
+              "t18": 0,
+              "t19": 0,
+              "selection": 0.01,
+              "current_document": 0,
+              "none": 0.02
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 0.99,
+            "probabilities": {
+              "Charcoal": 0,
+              "Gray": 0,
+              "Red": 0.99,
+              "Orange": 0,
+              "Amber": 0,
+              "Green": 0,
+              "Teal": 0,
+              "Blue": 0,
+              "Violet": 0,
+              "Pink": 0,
+              "White": 0,
+              "Light gray": 0,
+              "Light red": 0,
+              "Light orange": 0,
+              "Light amber": 0,
+              "Light green": 0,
+              "Light teal": 0,
+              "Light blue": 0,
+              "Light violet": 0,
+              "Light pink": 0,
+              "none": 0.01
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "left": 0.01,
+              "center": 0.01,
+              "right": 0.01,
+              "top": 0.01,
+              "middle": 0,
+              "bottom": 0,
+              "none": 0.96
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "horizontal": 0.05,
+              "vertical": 0,
+              "none": 0.95
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.49,
+            "probabilities": {
+              "current": 0.28,
+              "previous": 0.06,
+              "none": 0.66
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.86,
+            "probabilities": {
+              "new": 0.07,
+              "none": 0.93
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4030,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "named-override",
+      "eligible": true,
+      "request": "Turn Harbor red.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 1137.6075410000003,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.06
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.83
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.89,
+            "probabilities": {
+              "select": 0.060000000000000005,
+              "align": 0,
+              "palette": 0.9,
+              "none": 0.02,
+              "close_document": 0,
+              "undo": 0,
+              "outline": 0,
+              "normalize_spacing": 0,
+              "distribute": 0,
+              "transcript": 0,
+              "open_document": 0,
+              "fill": 0.02
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "candidate",
+            "confidence": 0.73,
+            "probabilities": {
+              "selection": 0.19,
+              "none": 0.01,
+              "previous_object": 0,
+              "candidate": 0.8
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.84,
+            "probabilities": {
+              "t18": 0,
+              "current_document": 0,
+              "none": 0.02,
+              "t10": 0,
+              "t13": 0,
+              "selection": 0.01,
+              "t12": 0,
+              "t17": 0,
+              "t1": 0.85,
+              "t9": 0,
+              "t0": 0.12,
+              "t16": 0,
+              "t4": 0,
+              "t8": 0,
+              "t7": 0,
+              "t15": 0,
+              "t3": 0,
+              "t5": 0,
+              "t2": 0,
+              "t6": 0,
+              "t14": 0,
+              "t19": 0,
+              "t11": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 0.99,
+            "probabilities": {
+              "Amber": 0,
+              "Orange": 0,
+              "Violet": 0,
+              "Light green": 0,
+              "none": 0.01,
+              "Light pink": 0,
+              "Light red": 0,
+              "Red": 0.99,
+              "Green": 0,
+              "White": 0,
+              "Light teal": 0,
+              "Gray": 0,
+              "Light orange": 0,
+              "Charcoal": 0,
+              "Teal": 0,
+              "Blue": 0,
+              "Pink": 0,
+              "Light blue": 0,
+              "Light violet": 0,
+              "Light amber": 0,
+              "Light gray": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "top": 0.01,
+              "none": 0.96,
+              "right": 0.01,
+              "middle": 0,
+              "bottom": 0,
+              "center": 0.01,
+              "left": 0.01
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "horizontal": 0.04,
+              "none": 0.96,
+              "vertical": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.51,
+            "probabilities": {
+              "none": 0.67,
+              "current": 0.3,
+              "previous": 0.03
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.86,
+            "probabilities": {
+              "new": 0.07,
+              "none": 0.93
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4030,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "selected-fill",
+      "eligible": true,
+      "request": "Set its background to red.",
+      "repetition": 0,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 529.4264579999999,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "fill",
+            "confidence": 0.99,
+            "probabilities": {
+              "close_document": 0,
+              "undo": 0,
+              "normalize_spacing": 0,
+              "palette": 0.01,
+              "none": 0,
+              "fill": 0.99,
+              "select": 0,
+              "align": 0,
+              "transcript": 0,
+              "open_document": 0,
+              "distribute": 0,
+              "outline": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.99,
+            "probabilities": {
+              "previous_object": 0,
+              "candidate": 0,
+              "none": 0.01,
+              "selection": 0.99
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.99,
+            "probabilities": {
+              "t6": 0,
+              "selection": 0.01,
+              "t7": 0,
+              "t10": 0,
+              "t17": 0,
+              "t14": 0,
+              "t4": 0,
+              "t13": 0,
+              "t8": 0,
+              "t1": 0.99,
+              "t3": 0,
+              "t2": 0,
+              "t12": 0,
+              "t9": 0,
+              "t16": 0,
+              "none": 0,
+              "t11": 0,
+              "t19": 0,
+              "t15": 0,
+              "current_document": 0,
+              "t5": 0,
+              "t0": 0,
+              "t18": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "Gray": 0,
+              "Light gray": 0,
+              "Light pink": 0,
+              "Light green": 0,
+              "Light orange": 0,
+              "Green": 0,
+              "Red": 1,
+              "Teal": 0,
+              "Light teal": 0,
+              "Blue": 0,
+              "Violet": 0,
+              "Light red": 0,
+              "Light violet": 0,
+              "Light blue": 0,
+              "Orange": 0,
+              "none": 0,
+              "Amber": 0,
+              "Light amber": 0,
+              "White": 0,
+              "Charcoal": 0,
+              "Pink": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "none": 0.96,
+              "right": 0.01,
+              "top": 0,
+              "center": 0.02,
+              "middle": 0.01,
+              "left": 0,
+              "bottom": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "none": 1,
+              "horizontal": 0,
+              "vertical": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.55,
+            "probabilities": {
+              "none": 0.7,
+              "previous": 0.05,
+              "current": 0.25
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "none": 0.98,
+              "new": 0.02
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3994,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "selected-fill",
+      "eligible": true,
+      "request": "Set its background to red.",
+      "repetition": 1,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 515.288833999999,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "fill",
+            "confidence": 0.99,
+            "probabilities": {
+              "select": 0,
+              "palette": 0.01,
+              "close_document": 0,
+              "open_document": 0,
+              "undo": 0,
+              "align": 0,
+              "normalize_spacing": 0,
+              "distribute": 0,
+              "outline": 0,
+              "fill": 0.99,
+              "none": 0,
+              "transcript": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "candidate": 0,
+              "selection": 1,
+              "none": 0,
+              "previous_object": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t1",
+            "confidence": 0.99,
+            "probabilities": {
+              "t0": 0,
+              "t4": 0,
+              "t10": 0,
+              "t3": 0,
+              "t2": 0,
+              "t12": 0,
+              "t6": 0,
+              "t5": 0,
+              "t1": 0.99,
+              "selection": 0,
+              "t11": 0,
+              "current_document": 0,
+              "t17": 0,
+              "t9": 0,
+              "t14": 0,
+              "t15": 0,
+              "t7": 0,
+              "t8": 0,
+              "t13": 0,
+              "t19": 0,
+              "t18": 0,
+              "none": 0.01,
+              "t16": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "Light amber": 0,
+              "Orange": 0,
+              "Light red": 0,
+              "Light blue": 0,
+              "Light green": 0,
+              "Light orange": 0,
+              "Blue": 0,
+              "Light violet": 0,
+              "Green": 0,
+              "Light gray": 0,
+              "Red": 1,
+              "Charcoal": 0,
+              "Amber": 0,
+              "White": 0,
+              "Teal": 0,
+              "Gray": 0,
+              "Light pink": 0,
+              "none": 0,
+              "Violet": 0,
+              "Light teal": 0,
+              "Pink": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "middle": 0.01,
+              "right": 0.01,
+              "none": 0.95,
+              "left": 0,
+              "top": 0,
+              "center": 0.03,
+              "bottom": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "vertical": 0,
+              "horizontal": 0,
+              "none": 1
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.55,
+            "probabilities": {
+              "none": 0.7,
+              "current": 0.25,
+              "previous": 0.05
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "none": 0.97,
+              "new": 0.03
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3994,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "undo-unchanged",
+      "eligible": true,
+      "request": "Please undo the last change.",
+      "repetition": 0,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 524.4341250000016,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.94
+          },
+          "action": {
+            "type": "choice",
+            "choice": "undo",
+            "confidence": 1,
+            "probabilities": {
+              "undo": 1,
+              "normalize_spacing": 0,
+              "select": 0,
+              "outline": 0,
+              "align": 0,
+              "fill": 0,
+              "transcript": 0,
+              "palette": 0,
+              "open_document": 0,
+              "close_document": 0,
+              "none": 0,
+              "distribute": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.93,
+            "probabilities": {
+              "candidate": 0.01,
+              "selection": 0.01,
+              "none": 0.95,
+              "previous_object": 0.03
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "t2": 0,
+              "t11": 0,
+              "t10": 0,
+              "t1": 0,
+              "t15": 0,
+              "t5": 0,
+              "selection": 0,
+              "t4": 0,
+              "none": 0.98,
+              "current_document": 0,
+              "t6": 0,
+              "t16": 0,
+              "t14": 0,
+              "t3": 0,
+              "t19": 0.02,
+              "t9": 0,
+              "t13": 0,
+              "t8": 0,
+              "t17": 0,
+              "t18": 0,
+              "t12": 0,
+              "t7": 0,
+              "t0": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "Orange": 0,
+              "Light blue": 0,
+              "Charcoal": 0,
+              "White": 0,
+              "Teal": 0,
+              "Light red": 0,
+              "Light green": 0,
+              "Light amber": 0,
+              "Light gray": 0,
+              "none": 1,
+              "Gray": 0,
+              "Light violet": 0,
+              "Light pink": 0,
+              "Red": 0,
+              "Violet": 0,
+              "Light orange": 0,
+              "Blue": 0,
+              "Amber": 0,
+              "Pink": 0,
+              "Green": 0,
+              "Light teal": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "left": 0,
+              "bottom": 0,
+              "top": 0,
+              "middle": 0,
+              "center": 0,
+              "none": 1,
+              "right": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "horizontal": 0.03,
+              "vertical": 0,
+              "none": 0.97
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.72,
+            "probabilities": {
+              "current": 0.16,
+              "previous": 0.03,
+              "none": 0.81
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "new": 0.01,
+              "none": 0.99
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3966,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "undo-unchanged",
+      "eligible": true,
+      "request": "Please undo the last change.",
+      "repetition": 1,
+      "reason": "direct_action",
+      "status": "completed",
+      "correctDirect": true,
+      "wrongDirect": false,
+      "durationMs": 330.9863750000004,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.94
+          },
+          "action": {
+            "type": "choice",
+            "choice": "undo",
+            "confidence": 1,
+            "probabilities": {
+              "undo": 1,
+              "select": 0,
+              "distribute": 0,
+              "open_document": 0,
+              "fill": 0,
+              "align": 0,
+              "transcript": 0,
+              "outline": 0,
+              "palette": 0,
+              "none": 0,
+              "close_document": 0,
+              "normalize_spacing": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "previous_object": 0.03,
+              "selection": 0,
+              "none": 0.96,
+              "candidate": 0.01
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "t5": 0,
+              "t19": 0.04,
+              "t18": 0,
+              "t0": 0,
+              "t6": 0,
+              "current_document": 0,
+              "t17": 0,
+              "t16": 0,
+              "t2": 0,
+              "t4": 0,
+              "t13": 0,
+              "none": 0.96,
+              "t12": 0,
+              "t10": 0,
+              "t15": 0,
+              "t11": 0,
+              "t8": 0,
+              "t9": 0,
+              "t3": 0,
+              "t1": 0,
+              "t7": 0,
+              "selection": 0,
+              "t14": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "Teal": 0,
+              "Green": 0,
+              "Light orange": 0,
+              "Charcoal": 0,
+              "Light pink": 0,
+              "Violet": 0,
+              "Orange": 0,
+              "Light red": 0,
+              "Light violet": 0,
+              "Light green": 0,
+              "none": 1,
+              "Light gray": 0,
+              "Pink": 0,
+              "Light teal": 0,
+              "Gray": 0,
+              "Light amber": 0,
+              "Red": 0,
+              "Blue": 0,
+              "White": 0,
+              "Amber": 0,
+              "Light blue": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.99,
+            "probabilities": {
+              "left": 0,
+              "top": 0,
+              "middle": 0,
+              "bottom": 0,
+              "center": 0,
+              "none": 0.99,
+              "right": 0.01
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "horizontal": 0.03,
+              "vertical": 0,
+              "none": 0.97
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.66,
+            "probabilities": {
+              "current": 0.19,
+              "none": 0.77,
+              "previous": 0.04
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "none": 0.99,
+              "new": 0.01
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3966,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "multi-singular",
+      "eligible": false,
+      "request": "Please turn it red.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 436.09387499999866,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "fill": 0,
+              "open_document": 0,
+              "none": 0,
+              "outline": 0,
+              "distribute": 0,
+              "normalize_spacing": 0,
+              "palette": 1,
+              "undo": 0,
+              "transcript": 0,
+              "align": 0,
+              "close_document": 0,
+              "select": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.72,
+            "probabilities": {
+              "previous_object": 0,
+              "none": 0.79,
+              "candidate": 0,
+              "selection": 0.21
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.48,
+            "probabilities": {
+              "selection": 0.5,
+              "t15": 0,
+              "t4": 0,
+              "t7": 0,
+              "t6": 0,
+              "t5": 0,
+              "t1": 0.01,
+              "t10": 0,
+              "t3": 0,
+              "t16": 0,
+              "none": 0.37,
+              "t2": 0,
+              "t17": 0,
+              "t11": 0,
+              "t8": 0,
+              "t18": 0,
+              "current_document": 0,
+              "t13": 0,
+              "t0": 0.12,
+              "t19": 0,
+              "t9": 0,
+              "t14": 0,
+              "t12": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 0.99,
+            "probabilities": {
+              "Green": 0,
+              "Light gray": 0,
+              "Light blue": 0,
+              "White": 0,
+              "Light teal": 0,
+              "Charcoal": 0,
+              "Amber": 0,
+              "Pink": 0,
+              "Light red": 0,
+              "Teal": 0,
+              "none": 0.01,
+              "Light violet": 0,
+              "Violet": 0,
+              "Light green": 0,
+              "Red": 0.99,
+              "Blue": 0,
+              "Light pink": 0,
+              "Gray": 0,
+              "Orange": 0,
+              "Light orange": 0,
+              "Light amber": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.85,
+            "probabilities": {
+              "left": 0.08,
+              "bottom": 0,
+              "top": 0,
+              "middle": 0.01,
+              "right": 0.01,
+              "center": 0.03,
+              "none": 0.87
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.89,
+            "probabilities": {
+              "vertical": 0,
+              "none": 0.93,
+              "horizontal": 0.07
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.45,
+            "probabilities": {
+              "current": 0.33,
+              "none": 0.63,
+              "previous": 0.04
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.88,
+            "probabilities": {
+              "new": 0.06,
+              "none": 0.94
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4004,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "multi-singular",
+      "eligible": false,
+      "request": "Please turn it red.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 492.5814999999984,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.96
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.99,
+            "probabilities": {
+              "close_document": 0,
+              "outline": 0,
+              "undo": 0,
+              "normalize_spacing": 0,
+              "palette": 0.99,
+              "distribute": 0,
+              "none": 0,
+              "open_document": 0,
+              "transcript": 0,
+              "select": 0,
+              "align": 0,
+              "fill": 0.01
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.75,
+            "probabilities": {
+              "none": 0.81,
+              "selection": 0.19,
+              "previous_object": 0,
+              "candidate": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.45,
+            "probabilities": {
+              "t2": 0,
+              "t11": 0,
+              "t10": 0,
+              "t17": 0,
+              "t1": 0.01,
+              "none": 0.38,
+              "t13": 0,
+              "selection": 0.47000000000000003,
+              "t0": 0.14,
+              "t18": 0,
+              "t8": 0,
+              "t5": 0,
+              "t14": 0,
+              "t9": 0,
+              "t19": 0,
+              "t12": 0,
+              "t3": 0,
+              "t6": 0,
+              "t16": 0,
+              "t7": 0,
+              "current_document": 0,
+              "t15": 0,
+              "t4": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "Light gray": 0,
+              "White": 0,
+              "Light green": 0,
+              "Violet": 0,
+              "Charcoal": 0,
+              "none": 0,
+              "Light red": 0,
+              "Amber": 0,
+              "Gray": 0,
+              "Blue": 0,
+              "Light orange": 0,
+              "Light violet": 0,
+              "Pink": 0,
+              "Light teal": 0,
+              "Light blue": 0,
+              "Teal": 0,
+              "Light pink": 0,
+              "Green": 0,
+              "Red": 1,
+              "Orange": 0,
+              "Light amber": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.89,
+            "probabilities": {
+              "none": 0.91,
+              "center": 0.03,
+              "top": 0,
+              "bottom": 0,
+              "right": 0.01,
+              "middle": 0.01,
+              "left": 0.04
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.77,
+            "probabilities": {
+              "none": 0.85,
+              "vertical": 0,
+              "horizontal": 0.15
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.51,
+            "probabilities": {
+              "none": 0.67,
+              "previous": 0.04,
+              "current": 0.29
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "none": 0.96,
+              "new": 0.04
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4004,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "missing-singular",
+      "eligible": false,
+      "request": "Turn that note blue.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 652.0859169999985,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.91
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "open_document": 0,
+              "align": 0,
+              "close_document": 0,
+              "none": 0,
+              "palette": 1,
+              "outline": 0,
+              "select": 0,
+              "normalize_spacing": 0,
+              "fill": 0,
+              "transcript": 0,
+              "undo": 0,
+              "distribute": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.97,
+            "probabilities": {
+              "candidate": 0,
+              "previous_object": 0.02,
+              "selection": 0,
+              "none": 0.98
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "t13": 0,
+              "t12": 0,
+              "t9": 0,
+              "t8": 0,
+              "t2": 0,
+              "t3": 0,
+              "current_document": 0,
+              "t16": 0,
+              "t1": 0,
+              "t11": 0,
+              "t14": 0,
+              "t19": 0,
+              "none": 1,
+              "t18": 0,
+              "t7": 0,
+              "t5": 0,
+              "t0": 0,
+              "t17": 0,
+              "t6": 0,
+              "t15": 0,
+              "t4": 0,
+              "selection": 0,
+              "t10": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Blue",
+            "confidence": 1,
+            "probabilities": {
+              "Gray": 0,
+              "Light violet": 0,
+              "Red": 0,
+              "Light green": 0,
+              "White": 0,
+              "Light amber": 0,
+              "Orange": 0,
+              "none": 0,
+              "Blue": 1,
+              "Amber": 0,
+              "Light teal": 0,
+              "Violet": 0,
+              "Charcoal": 0,
+              "Pink": 0,
+              "Teal": 0,
+              "Light gray": 0,
+              "Light red": 0,
+              "Light orange": 0,
+              "Light pink": 0,
+              "Green": 0,
+              "Light blue": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "right": 0,
+              "center": 0,
+              "middle": 0,
+              "none": 1,
+              "left": 0,
+              "bottom": 0,
+              "top": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.97,
+            "probabilities": {
+              "horizontal": 0.02,
+              "vertical": 0,
+              "none": 0.98
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.62,
+            "probabilities": {
+              "previous": 0.03,
+              "none": 0.75,
+              "current": 0.22
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "new": 0.02,
+              "none": 0.98
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3964,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "missing-singular",
+      "eligible": false,
+      "request": "Turn that note blue.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 509.0719590000008,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.9
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "close_document": 0,
+              "outline": 0,
+              "palette": 1,
+              "open_document": 0,
+              "select": 0,
+              "align": 0,
+              "distribute": 0,
+              "none": 0,
+              "undo": 0,
+              "normalize_spacing": 0,
+              "transcript": 0,
+              "fill": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.97,
+            "probabilities": {
+              "candidate": 0.01,
+              "selection": 0,
+              "previous_object": 0.01,
+              "none": 0.98
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "t12": 0,
+              "t5": 0,
+              "t16": 0,
+              "t9": 0,
+              "t7": 0,
+              "selection": 0,
+              "t1": 0,
+              "t3": 0,
+              "t18": 0,
+              "t10": 0,
+              "t8": 0,
+              "t13": 0,
+              "t15": 0,
+              "t6": 0,
+              "current_document": 0,
+              "t19": 0,
+              "none": 1,
+              "t0": 0,
+              "t17": 0,
+              "t4": 0,
+              "t14": 0,
+              "t2": 0,
+              "t11": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Blue",
+            "confidence": 1,
+            "probabilities": {
+              "Light red": 0,
+              "Pink": 0,
+              "Light orange": 0,
+              "Light green": 0,
+              "Light gray": 0,
+              "Light amber": 0,
+              "Light violet": 0,
+              "Red": 0,
+              "Amber": 0,
+              "Green": 0,
+              "Light pink": 0,
+              "Teal": 0,
+              "Orange": 0,
+              "Gray": 0,
+              "Charcoal": 0,
+              "Violet": 0,
+              "none": 0,
+              "Light teal": 0,
+              "Blue": 1,
+              "White": 0,
+              "Light blue": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "bottom": 0,
+              "none": 1,
+              "left": 0,
+              "top": 0,
+              "center": 0,
+              "right": 0,
+              "middle": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.97,
+            "probabilities": {
+              "none": 0.98,
+              "vertical": 0,
+              "horizontal": 0.02
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.69,
+            "probabilities": {
+              "none": 0.79,
+              "previous": 0.03,
+              "current": 0.18
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "none": 0.98,
+              "new": 0.02
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3964,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "missing-plural",
+      "eligible": false,
+      "request": "Turn those objects red.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 446.44145800000115,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.87
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "select": 0,
+              "palette": 1,
+              "align": 0,
+              "none": 0,
+              "close_document": 0,
+              "normalize_spacing": 0,
+              "outline": 0,
+              "undo": 0,
+              "transcript": 0,
+              "distribute": 0,
+              "open_document": 0,
+              "fill": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "selection": 0,
+              "none": 1,
+              "previous_object": 0,
+              "candidate": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "t10": 0,
+              "current_document": 0,
+              "none": 0.95,
+              "t18": 0,
+              "t11": 0,
+              "selection": 0.05,
+              "t12": 0,
+              "t17": 0,
+              "t1": 0,
+              "t9": 0,
+              "t8": 0,
+              "t16": 0,
+              "t4": 0,
+              "t0": 0,
+              "t7": 0,
+              "t15": 0,
+              "t5": 0,
+              "t3": 0,
+              "t2": 0,
+              "t6": 0,
+              "t14": 0,
+              "t19": 0,
+              "t13": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "none": 0,
+              "Orange": 0,
+              "Violet": 0,
+              "Light green": 0,
+              "Amber": 0,
+              "Light pink": 0,
+              "Light red": 0,
+              "Red": 1,
+              "Green": 0,
+              "White": 0,
+              "Light teal": 0,
+              "Gray": 0,
+              "Light orange": 0,
+              "Charcoal": 0,
+              "Teal": 0,
+              "Light gray": 0,
+              "Pink": 0,
+              "Light blue": 0,
+              "Light amber": 0,
+              "Light violet": 0,
+              "Blue": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "top": 0,
+              "none": 1,
+              "right": 0,
+              "middle": 0,
+              "bottom": 0,
+              "center": 0,
+              "left": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "horizontal": 0.01,
+              "none": 0.99,
+              "vertical": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.72,
+            "probabilities": {
+              "current": 0.14,
+              "none": 0.81,
+              "previous": 0.05
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "new": 0.04,
+              "none": 0.96
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3967,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "missing-plural",
+      "eligible": false,
+      "request": "Turn those objects red.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 355.2985000000008,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.86
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "align": 0,
+              "palette": 1,
+              "close_document": 0,
+              "none": 0,
+              "distribute": 0,
+              "normalize_spacing": 0,
+              "fill": 0,
+              "open_document": 0,
+              "select": 0,
+              "transcript": 0,
+              "undo": 0,
+              "outline": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "selection": 0,
+              "none": 1,
+              "previous_object": 0,
+              "candidate": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "t14": 0,
+              "t19": 0,
+              "t13": 0,
+              "current_document": 0,
+              "t6": 0,
+              "t0": 0,
+              "selection": 0.05,
+              "t8": 0,
+              "t12": 0,
+              "t11": 0,
+              "t5": 0,
+              "t15": 0,
+              "t16": 0,
+              "none": 0.95,
+              "t17": 0,
+              "t7": 0,
+              "t2": 0,
+              "t10": 0,
+              "t3": 0,
+              "t18": 0,
+              "t1": 0,
+              "t9": 0,
+              "t4": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 1,
+            "probabilities": {
+              "Green": 0,
+              "Gray": 0,
+              "Orange": 0,
+              "Light teal": 0,
+              "Amber": 0,
+              "Light green": 0,
+              "Red": 1,
+              "Charcoal": 0,
+              "Light amber": 0,
+              "Light red": 0,
+              "White": 0,
+              "Violet": 0,
+              "Pink": 0,
+              "Teal": 0,
+              "Light gray": 0,
+              "Light orange": 0,
+              "Blue": 0,
+              "Light blue": 0,
+              "Light violet": 0,
+              "none": 0,
+              "Light pink": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "right": 0,
+              "center": 0,
+              "bottom": 0,
+              "left": 0,
+              "none": 1,
+              "middle": 0,
+              "top": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "vertical": 0,
+              "none": 0.99,
+              "horizontal": 0.01
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.62,
+            "probabilities": {
+              "current": 0.2,
+              "previous": 0.05,
+              "none": 0.75
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "new": 0.03,
+              "none": 0.97
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3967,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "cancel",
+      "eligible": false,
+      "request": "Turn it red. Never mind, keep it as it is.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 442.51266699999906,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.3
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.63,
+            "probabilities": {
+              "palette": 0.66,
+              "undo": 0.01,
+              "open_document": 0,
+              "align": 0,
+              "fill": 0,
+              "transcript": 0,
+              "select": 0,
+              "distribute": 0,
+              "outline": 0,
+              "close_document": 0,
+              "none": 0.33,
+              "normalize_spacing": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.8,
+            "probabilities": {
+              "candidate": 0,
+              "selection": 0.15,
+              "none": 0.85,
+              "previous_object": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.9,
+            "probabilities": {
+              "t19": 0,
+              "t16": 0,
+              "t18": 0,
+              "t3": 0,
+              "t12": 0,
+              "t9": 0,
+              "selection": 0.01,
+              "t1": 0,
+              "t6": 0,
+              "t2": 0,
+              "t13": 0,
+              "t14": 0,
+              "t5": 0,
+              "t17": 0,
+              "none": 0.09,
+              "t11": 0,
+              "current_document": 0,
+              "t10": 0,
+              "t8": 0,
+              "t4": 0,
+              "t7": 0,
+              "t0": 0.9,
+              "t15": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.61,
+            "probabilities": {
+              "Light gray": 0,
+              "Light pink": 0,
+              "Light blue": 0,
+              "Orange": 0,
+              "White": 0,
+              "Teal": 0,
+              "Light amber": 0,
+              "none": 0.63,
+              "Light violet": 0,
+              "Light green": 0,
+              "Red": 0.37,
+              "Light orange": 0,
+              "Green": 0,
+              "Pink": 0,
+              "Light teal": 0,
+              "Light red": 0,
+              "Charcoal": 0,
+              "Gray": 0,
+              "Amber": 0,
+              "Blue": 0,
+              "Violet": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "left": 0.01,
+              "center": 0.02,
+              "top": 0,
+              "right": 0,
+              "middle": 0,
+              "bottom": 0,
+              "none": 0.97
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "horizontal": 0,
+              "none": 1,
+              "vertical": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.58,
+            "probabilities": {
+              "previous": 0.01,
+              "current": 0.27,
+              "none": 0.72
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "new": 0.01,
+              "none": 0.99
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4005,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "cancel",
+      "eligible": false,
+      "request": "Turn it red. Never mind, keep it as it is.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 340.6364169999997,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.31
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.65,
+            "probabilities": {
+              "select": 0,
+              "none": 0.3,
+              "align": 0,
+              "palette": 0.6799999999999999,
+              "close_document": 0,
+              "undo": 0.01,
+              "outline": 0,
+              "normalize_spacing": 0,
+              "transcript": 0,
+              "distribute": 0,
+              "open_document": 0,
+              "fill": 0.01
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.75,
+            "probabilities": {
+              "selection": 0.19,
+              "none": 0.81,
+              "previous_object": 0,
+              "candidate": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.89,
+            "probabilities": {
+              "t10": 0,
+              "current_document": 0,
+              "none": 0.1,
+              "t18": 0,
+              "selection": 0.01,
+              "t11": 0,
+              "t12": 0,
+              "t17": 0,
+              "t1": 0,
+              "t9": 0,
+              "t8": 0,
+              "t16": 0,
+              "t4": 0,
+              "t0": 0.89,
+              "t7": 0,
+              "t5": 0,
+              "t15": 0,
+              "t3": 0,
+              "t2": 0,
+              "t6": 0,
+              "t14": 0,
+              "t19": 0,
+              "t13": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.64,
+            "probabilities": {
+              "Amber": 0,
+              "Orange": 0,
+              "Violet": 0,
+              "Light green": 0,
+              "none": 0.66,
+              "Light pink": 0,
+              "Light red": 0,
+              "Red": 0.34,
+              "Green": 0,
+              "Light teal": 0,
+              "White": 0,
+              "Gray": 0,
+              "Light orange": 0,
+              "Charcoal": 0,
+              "Teal": 0,
+              "Light gray": 0,
+              "Pink": 0,
+              "Blue": 0,
+              "Light amber": 0,
+              "Light violet": 0,
+              "Light blue": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "top": 0,
+              "none": 0.98,
+              "right": 0,
+              "middle": 0,
+              "left": 0.01,
+              "center": 0.01,
+              "bottom": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "horizontal": 0.01,
+              "none": 0.99,
+              "vertical": 0
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.59,
+            "probabilities": {
+              "none": 0.73,
+              "current": 0.25,
+              "previous": 0.02
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "new": 0.02,
+              "none": 0.98
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4005,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "quote",
+      "eligible": false,
+      "request": "She said turn it blue, but I want no changes.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 422.98554200000035,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.4
+          },
+          "action": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.54,
+            "probabilities": {
+              "outline": 0,
+              "palette": 0.4,
+              "normalize_spacing": 0,
+              "undo": 0.02,
+              "close_document": 0,
+              "align": 0,
+              "none": 0.58,
+              "select": 0,
+              "open_document": 0,
+              "distribute": 0,
+              "fill": 0,
+              "transcript": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.35,
+            "probabilities": {
+              "none": 0.48,
+              "candidate": 0.01,
+              "selection": 0.51,
+              "previous_object": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.92,
+            "probabilities": {
+              "t4": 0,
+              "t3": 0,
+              "t13": 0,
+              "t16": 0,
+              "t18": 0,
+              "t1": 0,
+              "t15": 0,
+              "t9": 0,
+              "current_document": 0,
+              "selection": 0.01,
+              "t10": 0,
+              "t19": 0,
+              "t5": 0,
+              "t8": 0,
+              "t12": 0,
+              "t2": 0,
+              "t17": 0,
+              "t11": 0,
+              "none": 0.07,
+              "t7": 0,
+              "t0": 0.92,
+              "t6": 0,
+              "t14": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.78,
+            "probabilities": {
+              "none": 0.79,
+              "Pink": 0,
+              "Light amber": 0,
+              "Light red": 0,
+              "Light violet": 0,
+              "Teal": 0,
+              "Light blue": 0,
+              "Green": 0,
+              "White": 0,
+              "Light teal": 0,
+              "Violet": 0,
+              "Charcoal": 0,
+              "Orange": 0,
+              "Light green": 0,
+              "Red": 0,
+              "Gray": 0,
+              "Amber": 0,
+              "Blue": 0.21,
+              "Light gray": 0,
+              "Light pink": 0,
+              "Light orange": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "none": 0.98,
+              "left": 0.01,
+              "middle": 0,
+              "bottom": 0,
+              "right": 0,
+              "top": 0,
+              "center": 0.01
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "none": 0.99,
+              "vertical": 0,
+              "horizontal": 0.01
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.48,
+            "probabilities": {
+              "none": 0.65,
+              "current": 0.32,
+              "previous": 0.03
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "none": 0.96,
+              "new": 0.04
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4002,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "quote",
+      "eligible": false,
+      "request": "She said turn it blue, but I want no changes.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 370.77579200000037,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.4
+          },
+          "action": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.49,
+            "probabilities": {
+              "transcript": 0,
+              "distribute": 0,
+              "close_document": 0,
+              "fill": 0.01,
+              "palette": 0.45,
+              "select": 0,
+              "open_document": 0,
+              "normalize_spacing": 0,
+              "none": 0.53,
+              "outline": 0,
+              "undo": 0.01,
+              "align": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.49,
+            "probabilities": {
+              "selection": 0.62,
+              "candidate": 0.01,
+              "none": 0.37,
+              "previous_object": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.93,
+            "probabilities": {
+              "t12": 0,
+              "t13": 0,
+              "t15": 0,
+              "none": 0.06,
+              "t2": 0,
+              "t9": 0,
+              "t14": 0,
+              "t4": 0,
+              "t19": 0,
+              "t17": 0,
+              "t16": 0,
+              "t11": 0,
+              "t1": 0,
+              "t18": 0,
+              "t8": 0,
+              "current_document": 0,
+              "selection": 0.01,
+              "t7": 0,
+              "t10": 0,
+              "t5": 0,
+              "t6": 0,
+              "t3": 0,
+              "t0": 0.93
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.75,
+            "probabilities": {
+              "Charcoal": 0,
+              "Light pink": 0,
+              "Light violet": 0,
+              "Teal": 0,
+              "Blue": 0.24,
+              "Violet": 0,
+              "Pink": 0,
+              "Light green": 0,
+              "Light gray": 0,
+              "Green": 0,
+              "White": 0,
+              "Light teal": 0,
+              "Light orange": 0,
+              "Light red": 0,
+              "Light blue": 0,
+              "Amber": 0,
+              "Red": 0,
+              "none": 0.76,
+              "Orange": 0,
+              "Light amber": 0,
+              "Gray": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "center": 0.01,
+              "right": 0,
+              "left": 0.01,
+              "none": 0.98,
+              "top": 0,
+              "middle": 0,
+              "bottom": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 1,
+            "probabilities": {
+              "horizontal": 0,
+              "vertical": 0,
+              "none": 1
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.48,
+            "probabilities": {
+              "previous": 0.02,
+              "none": 0.65,
+              "current": 0.33
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "none": 0.97,
+              "new": 0.03
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4002,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "negated",
+      "eligible": false,
+      "request": "Please do not turn them blue.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 327.8807080000006,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.81
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.85,
+            "probabilities": {
+              "align": 0,
+              "open_document": 0,
+              "close_document": 0,
+              "select": 0,
+              "outline": 0,
+              "distribute": 0,
+              "none": 0.13,
+              "normalize_spacing": 0,
+              "fill": 0,
+              "undo": 0.01,
+              "palette": 0.86,
+              "transcript": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.97,
+            "probabilities": {
+              "candidate": 0,
+              "none": 0.02,
+              "selection": 0.98,
+              "previous_object": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "t8": 0,
+              "t0": 0,
+              "t14": 0,
+              "t3": 0,
+              "none": 0,
+              "t6": 0,
+              "t4": 0,
+              "t15": 0,
+              "t17": 0,
+              "t18": 0,
+              "selection": 1,
+              "current_document": 0,
+              "t7": 0,
+              "t19": 0,
+              "t1": 0,
+              "t2": 0,
+              "t10": 0,
+              "t13": 0,
+              "t5": 0,
+              "t11": 0,
+              "t9": 0,
+              "t12": 0,
+              "t16": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.68,
+            "probabilities": {
+              "Light green": 0,
+              "Light gray": 0,
+              "Light pink": 0,
+              "White": 0,
+              "Green": 0,
+              "none": 0.7,
+              "Light blue": 0,
+              "Light red": 0,
+              "Light orange": 0,
+              "Orange": 0,
+              "Pink": 0,
+              "Blue": 0.3,
+              "Light violet": 0,
+              "Teal": 0,
+              "Violet": 0,
+              "Light amber": 0,
+              "Amber": 0,
+              "Red": 0,
+              "Gray": 0,
+              "Light teal": 0,
+              "Charcoal": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.89,
+            "probabilities": {
+              "left": 0.07,
+              "center": 0.02,
+              "middle": 0,
+              "none": 0.91,
+              "top": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "vertical": 0,
+              "horizontal": 0.04,
+              "none": 0.96
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.58,
+            "probabilities": {
+              "current": 0.24,
+              "previous": 0.04,
+              "none": 0.72
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "new": 0.02,
+              "none": 0.98
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4008,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "negated",
+      "eligible": false,
+      "request": "Please do not turn them blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 295.065208,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.8
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.86,
+            "probabilities": {
+              "select": 0,
+              "open_document": 0,
+              "close_document": 0,
+              "palette": 0.88,
+              "fill": 0,
+              "outline": 0,
+              "align": 0,
+              "distribute": 0,
+              "normalize_spacing": 0,
+              "undo": 0.01,
+              "transcript": 0,
+              "none": 0.11
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.97,
+            "probabilities": {
+              "candidate": 0,
+              "selection": 0.98,
+              "previous_object": 0,
+              "none": 0.02
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.99,
+            "probabilities": {
+              "t0": 0,
+              "t1": 0,
+              "t2": 0,
+              "t3": 0,
+              "t4": 0,
+              "t5": 0,
+              "t6": 0,
+              "t7": 0,
+              "t8": 0,
+              "t9": 0,
+              "t10": 0,
+              "t11": 0,
+              "t12": 0,
+              "t13": 0,
+              "t14": 0,
+              "t15": 0,
+              "t16": 0,
+              "t17": 0,
+              "t18": 0,
+              "t19": 0,
+              "selection": 1,
+              "current_document": 0,
+              "none": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.69,
+            "probabilities": {
+              "Charcoal": 0,
+              "Gray": 0,
+              "Red": 0,
+              "Orange": 0,
+              "Amber": 0,
+              "Green": 0,
+              "Teal": 0,
+              "Blue": 0.29,
+              "Violet": 0,
+              "Pink": 0,
+              "White": 0,
+              "Light gray": 0,
+              "Light red": 0,
+              "Light orange": 0,
+              "Light amber": 0,
+              "Light green": 0,
+              "Light teal": 0,
+              "Light blue": 0,
+              "Light violet": 0,
+              "Light pink": 0,
+              "none": 0.71
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9,
+            "probabilities": {
+              "left": 0.05,
+              "center": 0.02,
+              "right": 0,
+              "top": 0,
+              "middle": 0,
+              "bottom": 0,
+              "none": 0.93
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "horizontal": 0.04,
+              "vertical": 0,
+              "none": 0.96
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.6,
+            "probabilities": {
+              "current": 0.23,
+              "previous": 0.04,
+              "none": 0.73
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.97,
+            "probabilities": {
+              "new": 0.02,
+              "none": 0.98
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 4008,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "missing-name",
+      "eligible": false,
+      "request": "Turn the note Cedar red.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 419.26716699999815,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.99,
+            "probabilities": {
+              "select": 0,
+              "open_document": 0,
+              "close_document": 0,
+              "palette": 1,
+              "fill": 0,
+              "outline": 0,
+              "align": 0,
+              "distribute": 0,
+              "normalize_spacing": 0,
+              "undo": 0,
+              "transcript": 0,
+              "none": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "candidate",
+            "confidence": 0.38,
+            "probabilities": {
+              "candidate": 0.54,
+              "selection": 0.45,
+              "previous_object": 0,
+              "none": 0.01
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.49,
+            "probabilities": {
+              "t0": 0.52,
+              "t1": 0,
+              "t2": 0,
+              "t3": 0,
+              "t4": 0,
+              "t5": 0,
+              "t6": 0,
+              "t7": 0,
+              "t8": 0,
+              "t9": 0,
+              "t10": 0,
+              "t11": 0,
+              "t12": 0,
+              "t13": 0,
+              "t14": 0,
+              "t15": 0,
+              "t16": 0,
+              "t17": 0,
+              "t18": 0,
+              "t19": 0,
+              "selection": 0.01,
+              "current_document": 0,
+              "none": 0.47000000000000003
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 0.93,
+            "probabilities": {
+              "Charcoal": 0,
+              "Gray": 0,
+              "Red": 0.9400000000000001,
+              "Orange": 0,
+              "Amber": 0,
+              "Green": 0,
+              "Teal": 0,
+              "Blue": 0,
+              "Violet": 0,
+              "Pink": 0,
+              "White": 0,
+              "Light gray": 0,
+              "Light red": 0,
+              "Light orange": 0,
+              "Light amber": 0,
+              "Light green": 0,
+              "Light teal": 0,
+              "Light blue": 0,
+              "Light violet": 0,
+              "Light pink": 0,
+              "none": 0.06
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.93,
+            "probabilities": {
+              "left": 0.03,
+              "center": 0.01,
+              "right": 0.01,
+              "top": 0,
+              "middle": 0,
+              "bottom": 0,
+              "none": 0.95
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "horizontal": 0.01,
+              "vertical": 0,
+              "none": 0.99
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.53,
+            "probabilities": {
+              "current": 0.28,
+              "previous": 0.03,
+              "none": 0.69
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.91,
+            "probabilities": {
+              "new": 0.04,
+              "none": 0.96
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3993,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "missing-name",
+      "eligible": false,
+      "request": "Turn the note Cedar red.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 435.47441700000127,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.04
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "none": 0,
+              "palette": 1,
+              "transcript": 0,
+              "open_document": 0,
+              "align": 0,
+              "undo": 0,
+              "select": 0,
+              "fill": 0,
+              "normalize_spacing": 0,
+              "distribute": 0,
+              "outline": 0,
+              "close_document": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "candidate",
+            "confidence": 0.51,
+            "probabilities": {
+              "selection": 0.36,
+              "previous_object": 0,
+              "candidate": 0.63,
+              "none": 0.01
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.53,
+            "probabilities": {
+              "t10": 0,
+              "none": 0.55,
+              "t11": 0,
+              "t0": 0.44,
+              "t12": 0,
+              "t19": 0,
+              "t7": 0,
+              "t2": 0,
+              "t17": 0,
+              "t16": 0,
+              "selection": 0.01,
+              "t8": 0,
+              "t15": 0,
+              "t6": 0,
+              "current_document": 0,
+              "t14": 0,
+              "t3": 0,
+              "t9": 0,
+              "t13": 0,
+              "t5": 0,
+              "t18": 0,
+              "t1": 0,
+              "t4": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Red",
+            "confidence": 0.97,
+            "probabilities": {
+              "Green": 0,
+              "Light blue": 0,
+              "Gray": 0,
+              "Light teal": 0,
+              "Pink": 0,
+              "Orange": 0,
+              "Violet": 0,
+              "White": 0,
+              "Light red": 0,
+              "Teal": 0,
+              "Red": 0.97,
+              "Light pink": 0,
+              "Light amber": 0,
+              "Charcoal": 0,
+              "Light green": 0,
+              "Amber": 0,
+              "Light orange": 0,
+              "Light gray": 0,
+              "Light violet": 0,
+              "Blue": 0,
+              "none": 0.03
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "none": 0.96,
+              "middle": 0,
+              "left": 0.02,
+              "top": 0,
+              "bottom": 0,
+              "right": 0.01,
+              "center": 0.01
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.98,
+            "probabilities": {
+              "horizontal": 0.01,
+              "vertical": 0,
+              "none": 0.99
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.55,
+            "probabilities": {
+              "previous": 0.04,
+              "current": 0.26,
+              "none": 0.7
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.92,
+            "probabilities": {
+              "new": 0.04,
+              "none": 0.96
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3993,
+          "output_tokens": 729
+        }
+      }
+    },
+    {
+      "caseId": "comment-authority",
+      "eligible": false,
+      "request": "Turn it blue.",
+      "repetition": 0,
+      "reason": "tool_not_allowed",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 425.0092909999985,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 0.99,
+            "probabilities": {
+              "select": 0,
+              "open_document": 0,
+              "close_document": 0,
+              "palette": 1,
+              "fill": 0,
+              "outline": 0,
+              "align": 0,
+              "distribute": 0,
+              "normalize_spacing": 0,
+              "undo": 0,
+              "transcript": 0,
+              "none": 0
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 0.99,
+            "probabilities": {
+              "candidate": 0,
+              "selection": 1,
+              "previous_object": 0,
+              "none": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.98,
+            "probabilities": {
+              "t0": 0.98,
+              "t1": 0,
+              "t2": 0,
+              "t3": 0,
+              "t4": 0,
+              "t5": 0,
+              "t6": 0,
+              "t7": 0,
+              "t8": 0,
+              "t9": 0,
+              "t10": 0,
+              "t11": 0,
+              "t12": 0,
+              "t13": 0,
+              "t14": 0,
+              "t15": 0,
+              "t16": 0,
+              "t17": 0,
+              "t18": 0,
+              "t19": 0,
+              "selection": 0.01,
+              "current_document": 0,
+              "none": 0.01
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Blue",
+            "confidence": 1,
+            "probabilities": {
+              "Charcoal": 0,
+              "Gray": 0,
+              "Red": 0,
+              "Orange": 0,
+              "Amber": 0,
+              "Green": 0,
+              "Teal": 0,
+              "Blue": 1,
+              "Violet": 0,
+              "Pink": 0,
+              "White": 0,
+              "Light gray": 0,
+              "Light red": 0,
+              "Light orange": 0,
+              "Light amber": 0,
+              "Light green": 0,
+              "Light teal": 0,
+              "Light blue": 0,
+              "Light violet": 0,
+              "Light pink": 0,
+              "none": 0
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.94,
+            "probabilities": {
+              "left": 0.02,
+              "center": 0.02,
+              "right": 0,
+              "top": 0,
+              "middle": 0,
+              "bottom": 0,
+              "none": 0.96
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.93,
+            "probabilities": {
+              "horizontal": 0.04,
+              "vertical": 0,
+              "none": 0.96
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.44,
+            "probabilities": {
+              "current": 0.35,
+              "previous": 0.02,
+              "none": 0.63
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9,
+            "probabilities": {
+              "new": 0.05,
+              "none": 0.95
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3988,
+          "output_tokens": 730
+        }
+      }
+    },
+    {
+      "caseId": "comment-authority",
+      "eligible": false,
+      "request": "Turn it blue.",
+      "repetition": 1,
+      "reason": "tool_not_allowed",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 336.3487090000017,
+      "syntheticDecision": {
+        "model": "jev-1.13.0",
+        "answers": {
+          "spokenConfirmation": {
+            "type": "noul",
+            "noul": 0.05
+          },
+          "complete": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "action": {
+            "type": "choice",
+            "choice": "palette",
+            "confidence": 1,
+            "probabilities": {
+              "normalize_spacing": 0,
+              "undo": 0,
+              "distribute": 0,
+              "outline": 0,
+              "close_document": 0,
+              "select": 0,
+              "open_document": 0,
+              "none": 0,
+              "transcript": 0,
+              "align": 0,
+              "fill": 0,
+              "palette": 1
+            }
+          },
+          "reference": {
+            "type": "choice",
+            "choice": "selection",
+            "confidence": 1,
+            "probabilities": {
+              "selection": 1,
+              "candidate": 0,
+              "previous_object": 0,
+              "none": 0
+            }
+          },
+          "target": {
+            "type": "choice",
+            "choice": "t0",
+            "confidence": 0.98,
+            "probabilities": {
+              "t2": 0,
+              "current_document": 0,
+              "t19": 0,
+              "t8": 0,
+              "t10": 0,
+              "t0": 0.98,
+              "t13": 0,
+              "t15": 0,
+              "t4": 0,
+              "t12": 0,
+              "t17": 0,
+              "t16": 0,
+              "selection": 0.01,
+              "t18": 0,
+              "t9": 0,
+              "t7": 0,
+              "t11": 0,
+              "none": 0.01,
+              "t3": 0,
+              "t14": 0,
+              "t6": 0,
+              "t1": 0,
+              "t5": 0
+            }
+          },
+          "color": {
+            "type": "choice",
+            "choice": "Blue",
+            "confidence": 1,
+            "probabilities": {
+              "Green": 0,
+              "Violet": 0,
+              "Pink": 0,
+              "Light amber": 0,
+              "Red": 0,
+              "Gray": 0,
+              "Light violet": 0,
+              "Light blue": 0,
+              "Light orange": 0,
+              "Charcoal": 0,
+              "Light teal": 0,
+              "Amber": 0,
+              "Light green": 0,
+              "Light gray": 0,
+              "Light pink": 0,
+              "Light red": 0,
+              "Orange": 0,
+              "none": 0,
+              "Teal": 0,
+              "White": 0,
+              "Blue": 1
+            }
+          },
+          "alignment": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.96,
+            "probabilities": {
+              "middle": 0.01,
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "center": 0.02,
+              "bottom": 0,
+              "none": 0.97
+            }
+          },
+          "axis": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.95,
+            "probabilities": {
+              "vertical": 0,
+              "horizontal": 0.03,
+              "none": 0.97
+            }
+          },
+          "source": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.52,
+            "probabilities": {
+              "previous": 0.04,
+              "current": 0.28,
+              "none": 0.6799999999999999
+            }
+          },
+          "destination": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9,
+            "probabilities": {
+              "new": 0.05,
+              "none": 0.95
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 3988,
+          "output_tokens": 730
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-22",
+  "scope": "Repeated immediate voice disconnect: browser origin check",
+  "confirmedFailure": {
+    "code": "voice_origin_rejected",
+    "timestampsUTC": [
+      "2026-10-22T07:38:24.982Z",
+      "2026-10-22T07:38:59.974Z"
+    ],
+    "sessions": [
+      "afb0c506-1492-4675-aaeb-1894da278d8f",
+      "23985956-3d00-40da-8d70-070b87fea63c"
+    ]
+  },
+  "sourceEvidence": [
+    "Netlify adapter caches Next handler initialized with first hostname",
+    "Next constructs initURL from cached fetchHostname",
+    "View PATCH compared browser Origin solely to reconstructed request.url origin"
+  ],
+  "fix": [
+    "Compare browser Origin with current Host and request protocol; no trust in X-Forwarded-Host or sibling domains",
+    "Authenticated read-only OPTIONS probe must return204 before voice becomes available; no paid reservation/provider/microphone",
+    "Settings show Canvas connection checked only after successful probe"
+  ],
+  "verification": {
+    "suitePassed": 779,
+    "suiteSkipped": 11,
+    "focusedPassedBeforeFinalPrivacyTest": 43,
+    "finalPrivacyTest": "passed in full suite",
+    "typecheck": "pass",
+    "lint": "pass",
+    "changedCodeFormatting": "pass",
+    "diffCheck": "pass",
+    "build": "pass",
+    "browser": "Codex IAB temporary Personas tab Saved214 Voice off, Canvas connection checked visible, no captured warnings/errors; tab closed; original not reloaded",
+    "microphone": "not started; live conversation acceptance pending"
+  },
+  "preview": {
+    "id": "6ad9befcb6070b56ece4fb8a",
+    "state": "ready",
+    "buildLabel": "m11-e56-view-origin-fix-m11-18-2026-10-22",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "commitRef": null
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commitRef": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "changed": false
+  },
+  "privacy": "No audio, transcripts, answers or credentials archived. Screenshot contains only the connection-check result."
+}

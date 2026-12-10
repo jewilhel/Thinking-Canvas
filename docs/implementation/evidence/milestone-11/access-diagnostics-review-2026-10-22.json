@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-22",
+  "scope": "Repeated ordinary-conversation disconnect investigation",
+  "project": "ffkwgtxboqievjnizfjg",
+  "canvas": "daa5e127-d007-41e1-8cf3-016dfb971eb6",
+  "latestSession": "82ab0f11-b9bb-4767-bfc2-54831f3ece29",
+  "observed": {
+    "lastSessionSeconds": 31,
+    "completedEndingChecks": 3,
+    "cancelledEndingChecks": 1,
+    "recordedEndReason": "provider_closed",
+    "latestFailureHop": "not established by historical logs"
+  },
+  "changes": [
+    "Separate invalid update 400, denied access/origin 403, owned ended session 410 and unavailable session check 503",
+    "Do not label a completed-session race as lost authorization",
+    "Log controlled rejection codes, validated session IDs and backend phase/status/content-type plus first supervisor stop reason"
+  ],
+  "verification": {
+    "focusedTests": 20,
+    "suitePassed": 764,
+    "suiteSkipped": 11,
+    "typecheck": "pass",
+    "lint": "pass",
+    "formatChangedCode": "pass",
+    "diffCheck": "pass",
+    "netlifyBuild": "pass",
+    "browser": "Personas Saved214 Voice off, no captured console warning/errors; temporary tab closed; original captions retained",
+    "liveMicrophone": "not run; disconnect root cause and live acceptance pending"
+  },
+  "preview": {
+    "id": "6ad9bc4ef99fc53bdf92425d",
+    "state": "ready",
+    "build": "m11-e56-access-diagnostics-m11-18-2026-10-22",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "commitRef": null
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commitRef": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "changed": false
+  },
+  "privacy": "No transcript, audio, participant answers or credentials archived. Screenshot contains header/control area only."
+}

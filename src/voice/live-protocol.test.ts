@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildLiveSession,
+  LIVE_GREETING_READY_MARKER,
   DEFAULT_LIVE_SETTINGS,
   liveUsageUnits,
   liveSettingsSchema,
@@ -8,6 +9,23 @@ import {
 } from "./live-protocol";
 
 describe("Live contract and accounting", () => {
+  it("holds an immediate greeting or script until the application's playback-ready marker", () => {
+    const session = buildLiveSession({
+      ...DEFAULT_LIVE_SETTINGS,
+      greeting: "Start speaking immediately.",
+    });
+    expect(session.instructions).toContain(
+      "Remain silent until a trusted application session-wide commentary contains " +
+        LIVE_GREETING_READY_MARKER,
+    );
+    expect(session.instructions).toContain(
+      "Those preferences apply after the marker",
+    );
+    expect(session.instructions).toContain("never words to say aloud");
+    expect(session.instructions).toContain(
+      "Do not repeat the greeting on later updates or worker renewal",
+    );
+  });
   it("combines greeting, conversation and goodbye while preserving old presets", () => {
     const legacy = {
       voice: "marin",
@@ -45,6 +63,19 @@ describe("Live contract and accounting", () => {
     expect(() =>
       buildLiveSession({ ...DEFAULT_LIVE_SETTINGS, store: true } as never),
     ).toThrow();
+  });
+  it("uses the documented model-specific handoff signal for canvas work without speaking it", () => {
+    const session = buildLiveSession(DEFAULT_LIVE_SETTINGS);
+    expect(session.instructions).toContain("Generate <|SpawnThinking|> when:");
+    expect(session.instructions).toContain(
+      "Do not generate <|SpawnThinking|> when:",
+    );
+    expect(session.instructions).toContain("never say its name aloud");
+    expect(session.instructions).toContain(
+      "never substitute spoken acknowledgment for this signal",
+    );
+    expect(session.instructions).toContain("selection, color change, or undo");
+    expect(session.delegation).toEqual({ type: "client" });
   });
   it("credits startup and preserves fractional cents until settlement", () => {
     expect(liveUsageUnits(0)).toBe(15000);

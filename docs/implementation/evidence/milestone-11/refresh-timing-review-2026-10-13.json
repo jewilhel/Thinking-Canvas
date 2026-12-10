@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-13",
+  "status": "preview ready; live microphone refresh acceptance pending",
+  "request": "Retain detailed browser timing through refresh",
+  "storage": {
+    "kind": "sessionStorage",
+    "scope": "one latest trial per tab, verified account and canvas matching on read",
+    "expiresAfterHours": 24,
+    "retainedFields": "closed phase enum, elapsed milliseconds, optional sequence/provider offsets, UUID session identities, scoped account/canvas IDs, dropped count, save time",
+    "excluded": "audio, captions, prompts, raw delegation IDs, arbitrary strings, application content",
+    "maximumEvents": 256,
+    "maximumStoredReadChars": 65536,
+    "strictSchema": true,
+    "unavailable": "memory-only diagnostics and visible download-before-refresh guidance; voice/execution continue"
+  },
+  "reloadBehavior": "Restore for review only; never rehydrate an active monotonic clock. Interrupted records explicitly marked. Completed records remain ended. New trial replaces prior record; inactive Clear timing removes only matching scoped record.",
+  "version": 4,
+  "checks": {
+    "fullTestsPassed": 715,
+    "skipped": 11,
+    "focusedTestsPassed": 16,
+    "typecheck": "pass",
+    "focusedLint": "pass",
+    "diffCheck": "pass",
+    "finalComponentTestsPassed": 10,
+    "finalComponentTest": "Saved record offered on mount; interrupted label; clear removes stored timing without starting voice"
+  },
+  "sourceHashes": {
+    "src/voice/voice-timing.ts": "a849807dd2b101fccbbbddb999cbeae5842205fd3a39eecdbd919c060a3c8a52",
+    "src/voice/voice-timing.test.ts": "9d576ddfc4c6727a7b3588cb48de9f2feed04f8e5340c89dd30853951a592d51",
+    "src/components/voice/live-conversation.tsx": "e2920aae172255d333f1c3d40e173532d0d71d3f7772b8b7a34e411a5adaf218",
+    "src/components/voice/live-conversation.test.tsx": "98f7c99db72f83b9c6562f5812a1103ac74e554dd3bff43ea14fab8abebb1bc4"
+  },
+  "limits": [
+    "Cannot recover the prior trial already cleared by refresh",
+    "Browser phases and provider offsets retain separate clocks",
+    "Backend load/validation/persistence trace remains separate server evidence; this does not add hosted trace storage or claim exact per-phase attribution",
+    "Storage expiry enforced at read; no recording after reload until a new session",
+    "Browser round-trip validation and fresh microphone acceptance pending"
+  ],
+  "unchanged": "Jev prompts/model/thresholds, execution authority, data permissions, server schema and provider flags; no paid evaluation or hosted write",
+  "closeout": "No merge/adoption/production/closure; deferred key rotation due before closeout",
+  "deploy": {
+    "id": "6acdd9dcf648eb558ca9f891",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "buildRef": "m11-e56-refresh-safe-timing-m11-18-2026-10-13",
+  "browser": {
+    "savedSequence": 77,
+    "voice": "off",
+    "timingControls": "Visible retention notice and Clear timing; timing controls disabled correctly until a fresh trial",
+    "proof": "refresh-timing-preview-ready-2026-10-13.png",
+    "noAgentMicrophone": true,
+    "selection": "Pine restored after controls verification"
+  }
+}

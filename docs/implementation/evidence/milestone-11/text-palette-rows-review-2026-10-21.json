@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-21",
+  "change": "Keep list controls together on a second text palette row",
+  "preview": {
+    "id": "6ad93996bfcefe036ef8ea9f",
+    "state": "ready",
+    "context": "branch-deploy",
+    "commit_ref": null,
+    "deploy_ssl_url": "https://m11-followup-e56--thinking-canvas.netlify.app"
+  },
+  "buildRef": "m11-e56-text-palette-m11-18-2026-10-21",
+  "productionUnchanged": true,
+  "checks": {
+    "focusedPanelTests": "2 passed",
+    "lint": "passed",
+    "types": "passed",
+    "formatting": "passed",
+    "diffCheck": "passed",
+    "build": "passed"
+  },
+  "browser": {
+    "surface": "Separate temporary Codex in-app browser tab; original active edit untouched",
+    "sequence": 109,
+    "alignmentButtonTop": 364,
+    "bulletedListButtonTop": 404,
+    "numberedListButtonTop": 404,
+    "screenshot": "text-palette-rows-2026-10-21.png",
+    "cleanup": "Temporary verification tab closed; original user tab retained"
+  },
+  "noApplicationDataChanges": true,
+  "limits": [
+    "Dirty local preview, no commit_ref",
+    "No production deployment, merge or milestone closure"
+  ]
+}

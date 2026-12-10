@@ -1,6 +1,7 @@
 export function scheduleVoiceGoodbye(options: {
   expiresAt: number;
   wrapUpAt?: number;
+  conversationMinutes?: number;
   say: (content: string) => void;
   end: () => void;
 }) {
@@ -19,7 +20,7 @@ export function scheduleVoiceGoodbye(options: {
   if (options.wrapUpAt !== undefined) {
     at(options.wrapUpAt, () =>
       say(
-        "Our ten-minute conversation time is up. Begin a natural, warm wind-down now: explain briefly that you need to wrap up and have up to two minutes for closing thoughts and goodbyes. Sound like a considerate participant ending a meeting, not a system alert. Do not invent another appointment or personal obligation. Let the participant finish and exchange salutations. Avoid opening new topics; suggest picking up in a new session. Do not save or change anything unless requested.",
+        `Our ${options.conversationMinutes === undefined ? "ten-minute" : `${options.conversationMinutes}-minute`} conversation time is up. Begin a natural, warm wind-down now: explain briefly that you need to wrap up and have up to two minutes for closing thoughts and goodbyes. Sound like a considerate participant ending a meeting, not a system alert. Do not invent another appointment or personal obligation. Let the participant finish and exchange salutations. Avoid opening new topics; suggest picking up in a new session. Do not save or change anything unless requested.`,
       ),
     );
     at(options.wrapUpAt + 60_000, () =>

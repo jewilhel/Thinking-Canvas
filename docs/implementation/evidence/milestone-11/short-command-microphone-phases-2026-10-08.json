@@ -1,0 +1,134 @@
+{
+  "exitCode": 0,
+  "entryCount": 42,
+  "eventFields": [
+    "source",
+    "name",
+    "timestamp",
+    "level",
+    "message"
+  ],
+  "routing": [
+    {
+      "timestamp": "2026-10-08T07:35:25.832Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 551.7728590000188
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 673.3231199999573
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 1139.3872559999581
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-08T07:35:28.297Z",
+      "reason": "direct_action",
+      "taskId": "ebe33173-3668-4720-8f84-e4aaefa8c218",
+      "eligibilityProbability": 0.93,
+      "eligibilityThreshold": 0.9,
+      "selectedCount": 1,
+      "referenceConfidence": 1,
+      "referenceProbability": 1,
+      "targetConfidence": 0.93,
+      "durationMs": 418
+    },
+    {
+      "timestamp": "2026-10-08T07:35:29.873Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 404.55556599993724
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 1036.0477719999617
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 1126.1667139999336
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 1367.7878499999642
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 1632.0078029999277
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1772.9906319999136
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 1952.0034720000112
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 2370.3989319999237
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 2370.926114999922
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 3746.5675579999806
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-08T07:35:33.087Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 364.034956999938
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 454.76792099990416
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 2989.6018119999208
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-08T07:35:38.947Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 353.4871559999883
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 444.98889899998903
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3303.977939000004
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-08T07:35:40.953Z",
+      "reason": "direct_action",
+      "taskId": "2bb787cc-c2b9-40c0-8b8b-da767758c7f0",
+      "eligibilityProbability": 0.93,
+      "eligibilityThreshold": 0.9,
+      "selectedCount": 1,
+      "referenceConfidence": 0.49,
+      "referenceProbability": 0.62,
+      "targetConfidence": 0.98,
+      "durationMs": 236
+    }
+  ],
+  "accessLimited": false
+}

@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-10-02T05:15:07.748Z",
+  "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+  "url": "https://thinking-canvas.netlify.app",
+  "publishedDeploy": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit_ref": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "published_at": "2026-09-28T06:43:24.563Z",
+    "state": "ready"
+  },
+  "unchanged": true
+}

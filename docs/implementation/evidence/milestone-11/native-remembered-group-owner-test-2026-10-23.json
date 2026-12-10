@@ -1,0 +1,342 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "3b729e5d-b8c1-48ec-b1a5-6c47ca40735e",
+  "ownerReport": "Selected group blue felt faster than unselected group red; overall snappy",
+  "tasks": [
+    {
+      "id": "8e4c66e0-0a0a-49a6-85da-03ed23d8d6a3",
+      "ownerSequenceAction": "selected group blue",
+      "backendSeconds": 1.928028,
+      "responsesGeneration": false,
+      "detailedRouteLog": "not returned in queried windows"
+    },
+    {
+      "id": "b3d88319-794a-4225-8a24-12b61637dcae",
+      "ownerSequenceAction": "remembered group red",
+      "backendSeconds": 5.368591,
+      "route": "native then Responses fallback",
+      "reason": "native_color_uncertain",
+      "selectedCount": 0,
+      "previousTargetCount": 2,
+      "referenceConfidence": 0.96,
+      "referenceProbability": 0.97,
+      "actionConfidence": 1,
+      "colorConfidence": 0.87,
+      "colorProbability": 0.88
+    },
+    {
+      "id": "ca53dcd9-04c2-4c36-aa99-ba87d7674dd1",
+      "action": "undo",
+      "backendSeconds": 1.672915,
+      "route": "native_direct_action"
+    },
+    {
+      "id": "00fbbdc6-2a34-4b17-ab31-f00fa0baff8d",
+      "action": "undo",
+      "backendSeconds": 1.597264,
+      "route": "native_direct_action"
+    }
+  ],
+  "logs": [
+    {
+      "taskId": "b3d88319-794a-4225-8a24-12b61637dcae",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.9575,
+        "lowRiskReferenceEligible": false,
+        "literalReferenceEligible": false,
+        "selectedCount": 0,
+        "previousTargetCount": 2,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 1,
+            "chosenProbability": 1,
+            "category": "style",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0
+              },
+              {
+                "category": "style",
+                "probability": 1
+              },
+              {
+                "category": "undo",
+                "probability": 0
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.96,
+            "chosenProbability": 0.97,
+            "category": "plural",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.02
+              },
+              {
+                "category": "plural",
+                "probability": 0.97
+              },
+              {
+                "category": "candidate",
+                "probability": 0
+              },
+              {
+                "category": "implicit",
+                "probability": 0.01
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.57,
+            "chosenProbability": 0.68
+          },
+          {
+            "name": "color",
+            "confidence": 0.87,
+            "chosenProbability": 0.88
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "b3d88319-794a-4225-8a24-12b61637dcae",
+      "stage": "native_responses_fallback"
+    },
+    {
+      "taskId": "b3d88319-794a-4225-8a24-12b61637dcae",
+      "stage": "native_color_uncertain"
+    },
+    {
+      "taskId": "ca53dcd9-04c2-4c36-aa99-ba87d7674dd1",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.69,
+        "lowRiskReferenceEligible": false,
+        "literalReferenceEligible": false,
+        "selectedCount": 0,
+        "previousTargetCount": 2,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 1,
+            "chosenProbability": 1,
+            "category": "undo",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0
+              },
+              {
+                "category": "style",
+                "probability": 0
+              },
+              {
+                "category": "undo",
+                "probability": 1
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.24,
+            "chosenProbability": 0.39,
+            "category": "implicit",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.31
+              },
+              {
+                "category": "plural",
+                "probability": 0.04
+              },
+              {
+                "category": "candidate",
+                "probability": 0.06
+              },
+              {
+                "category": "implicit",
+                "probability": 0.39
+              },
+              {
+                "category": "none",
+                "probability": 0.2
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.68,
+            "chosenProbability": 0.76
+          },
+          {
+            "name": "color",
+            "confidence": 0.52,
+            "chosenProbability": 0.54
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "ca53dcd9-04c2-4c36-aa99-ba87d7674dd1",
+      "stage": "native_direct_action"
+    },
+    {
+      "taskId": "00fbbdc6-2a34-4b17-ab31-f00fa0baff8d",
+      "stage": "native_direct_action"
+    },
+    {
+      "taskId": "00fbbdc6-2a34-4b17-ab31-f00fa0baff8d",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.7325,
+        "lowRiskReferenceEligible": false,
+        "literalReferenceEligible": false,
+        "selectedCount": 0,
+        "previousTargetCount": 0,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 1,
+            "chosenProbability": 1,
+            "category": "undo",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0
+              },
+              {
+                "category": "style",
+                "probability": 0
+              },
+              {
+                "category": "undo",
+                "probability": 1
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.45,
+            "chosenProbability": 0.56,
+            "category": "singular",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.56
+              },
+              {
+                "category": "plural",
+                "probability": 0.2
+              },
+              {
+                "category": "candidate",
+                "probability": 0.01
+              },
+              {
+                "category": "implicit",
+                "probability": 0.11
+              },
+              {
+                "category": "none",
+                "probability": 0.12
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.85,
+            "chosenProbability": 0.89
+          },
+          {
+            "name": "color",
+            "confidence": 0.48,
+            "chosenProbability": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "conclusion": "Remembered plural group resolves, but direct remembered color gate remains unaccepted because color confidence caused fallback. Three actions have no Responses generation; owner accepts overall snappy perception.",
+  "limits": "Backend windows exclude speech/handoff/render. No threshold changed during inspection."
+}

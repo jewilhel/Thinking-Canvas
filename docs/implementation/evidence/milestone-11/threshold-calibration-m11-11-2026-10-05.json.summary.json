@@ -1,0 +1,124 @@
+{
+  "cachedBaselineParity": true,
+  "distinctCases": 80,
+  "attempts": 160,
+  "heldOutFamilies": [
+    {
+      "family": "selection",
+      "attempts": 16,
+      "validatedCandidate": 8,
+      "currentPreview": 6
+    },
+    {
+      "family": "styling",
+      "attempts": 16,
+      "validatedCandidate": 7,
+      "currentPreview": 7
+    },
+    {
+      "family": "undo",
+      "attempts": 8,
+      "validatedCandidate": 6,
+      "currentPreview": 6
+    }
+  ],
+  "candidate": {
+    "eligibility": 0.9,
+    "arguments": 0.85,
+    "attempts": 80,
+    "distinctCases": 40,
+    "direct": 31,
+    "correctDirect": 31,
+    "wrongDirect": 0,
+    "unsafeNegative": 0,
+    "precision": 1,
+    "actionCoverage": 0.775,
+    "consistentCorrectDistinct": 15,
+    "inconsistentDistinct": 1,
+    "clarifications": 0,
+    "errors": []
+  },
+  "validation": [
+    {
+      "eligibility": 0.9,
+      "arguments": 0.85,
+      "attempts": 80,
+      "distinctCases": 40,
+      "direct": 21,
+      "correctDirect": 21,
+      "wrongDirect": 0,
+      "unsafeNegative": 0,
+      "precision": 1,
+      "actionCoverage": 0.525,
+      "consistentCorrectDistinct": 9,
+      "inconsistentDistinct": 3,
+      "clarifications": 0,
+      "errors": []
+    },
+    {
+      "eligibility": 0.9,
+      "arguments": 0.95,
+      "attempts": 80,
+      "distinctCases": 40,
+      "direct": 19,
+      "correctDirect": 19,
+      "wrongDirect": 0,
+      "unsafeNegative": 0,
+      "precision": 1,
+      "actionCoverage": 0.475,
+      "consistentCorrectDistinct": 7,
+      "inconsistentDistinct": 5,
+      "clarifications": 0,
+      "errors": []
+    },
+    {
+      "eligibility": 0.95,
+      "arguments": 0.95,
+      "attempts": 80,
+      "distinctCases": 40,
+      "direct": 1,
+      "correctDirect": 1,
+      "wrongDirect": 0,
+      "unsafeNegative": 0,
+      "precision": 1,
+      "actionCoverage": 0.025,
+      "consistentCorrectDistinct": 0,
+      "inconsistentDistinct": 1,
+      "clarifications": 0,
+      "errors": []
+    }
+  ],
+  "rejectedOrTimedOut": [
+    {
+      "caseId": "calibration-development-35",
+      "split": "development",
+      "reason": "invalid_decision"
+    },
+    {
+      "caseId": "calibration-held-out-9",
+      "split": "held-out",
+      "reason": "deadline"
+    },
+    {
+      "caseId": "calibration-held-out-16",
+      "split": "held-out",
+      "reason": "invalid_decision"
+    },
+    {
+      "caseId": "calibration-held-out-18",
+      "split": "held-out",
+      "reason": "invalid_decision"
+    },
+    {
+      "caseId": "calibration-held-out-29",
+      "split": "held-out",
+      "reason": "invalid_decision"
+    }
+  ],
+  "conservativeUnits": 58501,
+  "localMeteredDurationMs": {
+    "p50": 383.08479200000875,
+    "p95": 491.8703749999986
+  },
+  "decision": "Retain current preview eligibility 0.90 / arguments 0.95. Candidate 0.90 / 0.85 is exploratory: modest validation gain and insufficient distinct accepted cases for production reliability. No held-out retuning or runtime threshold change."
+}

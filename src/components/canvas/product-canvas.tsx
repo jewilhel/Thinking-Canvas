@@ -1,7 +1,13 @@
 "use client";
 
 import { dragPreviewPositionsForSelection } from "@/canvas/drag-preview";
+import {
+  CANVAS_TEXT_LINE_HEIGHT,
+  inlineTextEditorLayout as getInlineTextEditorLayout,
+  measureInlineTextHeight,
+} from "@/canvas/inline-text-layout";
 
+import { markVoiceTiming } from "@/voice/voice-timing";
 import { LiveVoice } from "@/components/voice/live-conversation";
 import type Konva from "konva";
 import { flushSync } from "react-dom";
@@ -114,7 +120,6 @@ import {
   isObjectParent,
   parentFirstObjectOrder,
   parentRelativeGeometry,
-  rotatePoint,
   rotateGeometryAroundCenter,
   rotationHandleWorldPoint,
   shapeLabelChildLayout,
@@ -364,7 +369,11 @@ function baseStyle(type: CanvasObjectV2["type"]) {
     fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
     fontSize: 16,
     fontWeight: "normal" as const,
-    textAlign: type === "shape" ? ("center" as const) : ("left" as const),
+    verticalAlign: "middle" as const,
+    textAlign:
+      type === "shape" || type === "text"
+        ? ("center" as const)
+        : ("left" as const),
     listStyle: "none" as const,
     linkUrl: null,
     textColor: "#18181b",
@@ -623,6 +632,21 @@ function ProductCanvasWorkspace({
     supabaseUrl,
     userId,
   });
+  useEffect(() => {
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        if (window.document.visibilityState === "visible")
+          markVoiceTiming(canvasId, "render_opportunity", {
+            sequence: lastSequence,
+          });
+      });
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [canvasId, lastSequence]);
   const instrumentationEnabled = process.env.NODE_ENV !== "production";
   const canMutateCanvas = canvasRole === "owner" || canvasRole === "editor";
   const objectsById = useMemo(
@@ -1064,6 +1088,7 @@ function ProductCanvasWorkspace({
             ? {
                 ...baseStyle("shape"),
                 fill: "#fef3c7",
+                verticalAlign: "top" as const,
                 outline: "#f59e0b",
               }
             : baseStyle(
@@ -1097,6 +1122,7 @@ function ProductCanvasWorkspace({
             : {
                 ...shared,
                 type: "shape",
+                purpose: activeTool === "sticky" ? "sticky-note" : "shape",
                 shape: activeTool === "sticky" ? "rectangle" : activeTool,
                 text: "",
               };
@@ -1126,6 +1152,7 @@ function ProductCanvasWorkspace({
               geometry: labelGeometry,
               style: {
                 ...baseStyle("text"),
+                verticalAlign: object.style.verticalAlign ?? "middle",
                 textAlign: "center",
               },
             },
@@ -1436,8 +1463,9 @@ function ProductCanvasWorkspace({
   function commonStyleValue<K extends keyof CanvasObjectV2["style"]>(
     targets: CanvasObjectV2[],
     field: K,
+    fallback?: CanvasObjectV2["style"][K],
   ) {
-    const values = targets.map((object) => object.style[field]);
+    const values = targets.map((object) => object.style[field] ?? fallback);
     const first = values[0];
     return values.every((value) => value === first) ? first : undefined;
   }
@@ -4156,9 +4184,10 @@ function ProductCanvasWorkspace({
               fill={object.style.textColor ?? "#18181b"}
               fontFamily={object.style.fontFamily}
               fontSize={object.style.fontSize}
+              lineHeight={CANVAS_TEXT_LINE_HEIGHT}
               fontStyle={object.style.fontWeight === "bold" ? "bold" : "normal"}
               align={object.style.textAlign ?? "left"}
-              verticalAlign="middle"
+              verticalAlign={object.style.verticalAlign ?? "middle"}
             />
           )),
         )}
@@ -4489,9 +4518,10 @@ function ProductCanvasWorkspace({
                   text={formatListText(object.text, object.style.listStyle)}
                   fill={object.style.textColor ?? "#18181b"}
                   align={object.style.textAlign ?? "center"}
-                  verticalAlign="middle"
+                  verticalAlign={object.style.verticalAlign ?? "middle"}
                   fontFamily={object.style.fontFamily}
                   fontSize={object.style.fontSize}
+                  lineHeight={CANVAS_TEXT_LINE_HEIGHT}
                   fontStyle={
                     object.style.fontWeight === "bold" ? "bold" : "normal"
                   }
@@ -4511,12 +4541,13 @@ function ProductCanvasWorkspace({
                 fill={object.style.textColor ?? "#18181b"}
                 fontFamily={object.style.fontFamily}
                 fontSize={object.style.fontSize}
+                lineHeight={CANVAS_TEXT_LINE_HEIGHT}
                 fontStyle={
                   object.style.fontWeight === "bold" ? "bold" : "normal"
                 }
                 align={object.style.textAlign ?? "left"}
                 textDecoration={object.style.linkUrl ? "underline" : ""}
-                verticalAlign="middle"
+                verticalAlign={object.style.verticalAlign ?? "middle"}
                 opacity={inlineTextEditor?.objectId === object.id ? 0 : 1}
               />
             ) : object.type === "table" ? (
@@ -4647,55 +4678,12 @@ function ProductCanvasWorkspace({
     : undefined;
   const inlineEditorLayout =
     inlineEditorObject?.type === "shape" || inlineEditorObject?.type === "text"
-      ? (() => {
-          const inset = inlineEditorObject.type === "shape" ? 12 : 0;
-          const contentWidth = inlineEditorObject.geometry.width - inset * 2;
-          const contentHeight = inlineEditorObject.geometry.height - inset * 2;
-          const lineHeight = inlineEditorObject.style.fontSize * 1.25;
-          const estimatedHeight = Math.min(
-            contentHeight * viewport.scale,
-            Math.max(
-              lineHeight * viewport.scale,
-              (inlineTextEditor?.draft.split("\n").length ?? 1) *
-                lineHeight *
-                viewport.scale,
-            ),
-          );
-          const editorHeight = Math.min(
-            contentHeight * viewport.scale,
-            inlineEditorMeasuredHeight ?? estimatedHeight,
-          );
-          const verticalOffset =
-            inset +
-            Math.max(0, (contentHeight - editorHeight / viewport.scale) / 2);
-          const rotatedOffset = rotatePoint(
-            inset,
-            verticalOffset,
-            inlineEditorObject.geometry.rotation,
-          );
-          return {
-            left:
-              viewport.x +
-              (inlineEditorObject.geometry.x + rotatedOffset.x) *
-                viewport.scale,
-            top:
-              viewport.y +
-              (inlineEditorObject.geometry.y + rotatedOffset.y) *
-                viewport.scale,
-            width: contentWidth * viewport.scale,
-            height: editorHeight,
-            transform: `rotate(${inlineEditorObject.geometry.rotation}deg)`,
-            transformOrigin: "top left" as const,
-            fontFamily: inlineEditorObject.style.fontFamily,
-            fontSize: inlineEditorObject.style.fontSize * viewport.scale,
-            lineHeight: `${lineHeight * viewport.scale}px`,
-            fontWeight: inlineEditorObject.style.fontWeight ?? "normal",
-            color: inlineEditorObject.style.textColor ?? "#18181b",
-            textAlign:
-              inlineEditorObject.style.textAlign ??
-              (inlineEditorObject.type === "shape" ? "center" : "left"),
-          };
-        })()
+      ? getInlineTextEditorLayout(
+          inlineEditorObject,
+          viewport,
+          inlineEditorMeasuredHeight,
+          inlineTextEditor?.draft ?? "",
+        )
       : null;
 
   useLayoutEffect(() => {
@@ -4709,20 +4697,20 @@ function ProductCanvasWorkspace({
       return;
     }
     const inset = inlineEditorObject.type === "shape" ? 12 : 0;
-    const maxHeight =
-      (inlineEditorObject.geometry.height - inset * 2) * viewport.scale;
-    const minHeight = inlineEditorObject.style.fontSize * 1.25 * viewport.scale;
-    const previousHeight = editor.style.height;
-    editor.style.height = "1px";
+    const maxHeight = Math.max(
+      1,
+      inlineEditorObject.geometry.height - inset * 2,
+    );
+    const minHeight =
+      inlineEditorObject.style.fontSize * CANVAS_TEXT_LINE_HEIGHT;
     const measuredHeight = Math.min(
       maxHeight,
-      Math.max(minHeight, editor.scrollHeight),
+      Math.max(minHeight, measureInlineTextHeight(editor)),
     );
-    editor.style.height = previousHeight;
     setInlineEditorMeasuredHeight((current) =>
       current === measuredHeight ? current : measuredHeight,
     );
-  }, [inlineEditorObject, inlineTextEditor, viewport.scale]);
+  }, [inlineEditorObject, inlineTextEditor]);
 
   return (
     <section
@@ -5193,6 +5181,15 @@ function ProductCanvasWorkspace({
 
       {voiceAvailable ? (
         <LiveVoice
+          selectedObjectIds={selectedIds}
+          canvasView={{
+            x: -viewport.x / viewport.scale,
+            y: -viewport.y / viewport.scale,
+            width: size.width / viewport.scale,
+            height: size.height / viewport.scale,
+            sceneId: activeSceneId,
+          }}
+          canvasSequence={lastSequence}
           canvasId={canvasId}
           userId={userId}
           controlTarget={voiceControlTarget}
@@ -5554,6 +5551,13 @@ function ProductCanvasWorkspace({
                       "fontWeight",
                     )}
                     textAlign={commonStyleValue(textStyleObjects, "textAlign")}
+                    verticalAlign={
+                      commonStyleValue(
+                        textStyleObjects,
+                        "verticalAlign",
+                        "middle",
+                      ) ?? null
+                    }
                     listStyle={commonStyleValue(textStyleObjects, "listStyle")}
                     linkUrl={commonStyleValue(textStyleObjects, "linkUrl")}
                     textColor={commonStyleValue(textStyleObjects, "textColor")}
@@ -6468,7 +6472,7 @@ function ProductCanvasWorkspace({
                 }
               }}
               style={inlineEditorLayout}
-              className="absolute z-20 resize-none overflow-hidden border-0 bg-transparent p-0 leading-tight text-zinc-900 outline-2 outline-offset-4 outline-violet-500 focus:outline"
+              className="absolute z-20 resize-none overflow-x-hidden border-0 bg-transparent p-0 text-zinc-900 outline-2 outline-offset-4 outline-violet-500 focus:outline"
             />
           ) : null}
           {objects.length === 0 ? (

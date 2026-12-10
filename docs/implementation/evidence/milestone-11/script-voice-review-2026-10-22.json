@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-22",
+  "scope": "Per-session explicit Agent Script voice header",
+  "selection": {
+    "field": "Voice: Cedar",
+    "sources": "complete fully visible shape notes titled Agent Script, optionally with a subtitle",
+    "supported": "existing ten built-in voices; shared validation schema",
+    "fallback": "saved Voice setting",
+    "noSettingsMutation": true,
+    "midSessionVoiceChange": false,
+    "extraModelCalls": 0
+  },
+  "validation": {
+    "fullTestsPassed": 761,
+    "fullSkipped": 11,
+    "finalClientTestsPassed": 14,
+    "typecheck": "passed",
+    "lint": "final full passed",
+    "format": "changed files passed",
+    "diffCheck": "passed",
+    "build": "Netlify build/deploy passed",
+    "route": "conflicting configuration rejected before budget/service/provider admission",
+    "actualAudio": "pending participant microphone trial"
+  },
+  "browser": {
+    "canvas": "Personas",
+    "sourceSequence": 208,
+    "voice": "off",
+    "defaultVoice": "marin",
+    "scriptVoiceHelpVisible": true,
+    "proactivePreviewExpiryNotice": "observed; no renewal or microphone started",
+    "consoleWarningsErrors": [],
+    "originalTab": "retained without reload or script changes",
+    "temporaryTab": "closed"
+  },
+  "deploy": {
+    "id": "6ad9b81eeb851f3a8179bbe2",
+    "state": "ready",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "context": "branch-deploy",
+    "commitRef": null,
+    "buildRef": "m11-e56-script-voice-m11-18-2026-10-22"
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "unchanged": true
+  },
+  "limits": [
+    "Explicit fields only; ordinary prose is not semantically classified",
+    "Only complete current scoped references can select a voice; no offscreen-source startup lookup added",
+    "No hosted schema or administrative settings write",
+    "No production deployment, paid synthetic evaluation or milestone closure",
+    "Key rotation remains due before milestone closeout"
+  ]
+}

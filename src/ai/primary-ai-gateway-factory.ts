@@ -1,4 +1,5 @@
 import "server-only";
+import { parseVoiceExecutionEnvironment } from "@/voice/execution-config";
 
 import { z } from "zod";
 
@@ -12,7 +13,7 @@ const providerEnvironmentSchema = z.object({
   OPENAI_API_KEY: z.string().min(1).optional(),
   OPENAI_BASE_URL: z.url().optional(),
   OPENAI_RESPONSES_MODEL: z
-    .enum(["gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna"])
+    .enum(["gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna"])
     .default("gpt-5.6-luna"),
   OPENAI_RESPONSES_TIMEOUT_MS: z.coerce
     .number()
@@ -47,6 +48,13 @@ export function createPrimaryAiGateway(
   }
   if (!config.OPENAI_API_KEY) throw new OpenAiConfigurationError();
   return new OpenAiPrimaryAiGateway({
+    compactProjection:
+      parseVoiceExecutionEnvironment(environment)
+        .THINKING_CANVAS_AI_OPTIMIZED_EXECUTION,
+    reasoningEffort: parseVoiceExecutionEnvironment(environment)
+      .THINKING_CANVAS_AI_OPTIMIZED_EXECUTION
+      ? "low"
+      : undefined,
     apiKey: config.OPENAI_API_KEY,
     baseURL: config.OPENAI_BASE_URL,
     model: config.OPENAI_RESPONSES_MODEL,

@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-22",
+  "transport": "webrtc",
+  "attempt": 1,
+  "microphone": false,
+  "participantData": false,
+  "events": [
+    {
+      "role": "primary",
+      "type": "session.started"
+    },
+    {
+      "role": "old",
+      "type": "socket_open"
+    },
+    {
+      "role": "old",
+      "type": "session.started"
+    },
+    {
+      "role": "replacement",
+      "type": "socket_open"
+    },
+    {
+      "role": "replacement",
+      "type": "session.started"
+    },
+    {
+      "role": "old",
+      "type": "error",
+      "errorCode": "context_injection_incomplete"
+    },
+    {
+      "role": "replacement",
+      "type": "error",
+      "errorCode": "context_injection_incomplete"
+    },
+    {
+      "role": "old",
+      "type": "session.closed"
+    },
+    {
+      "role": "replacement",
+      "type": "session.closed"
+    }
+  ],
+  "result": "not_confirmed",
+  "creationStatus": 201,
+  "failureStage": "shared_boundary",
+  "failureCode": "missing_ack",
+  "hangupStatus": 200,
+  "finalAudioSeconds": 15,
+  "providerCloseConfirmed": true
+}

@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-22",
+  "status": "Local implementation verified; hosted migration/preview enablement pending",
+  "migrations": [
+    {
+      "path": "supabase/migrations/20261022231710_owner_managed_voice_usage.sql",
+      "sha256": "cc42c4c2bde984b03cada46cd2b37076303c5f772d8c2ac6c4b27d28fe79f0f0"
+    },
+    {
+      "path": "supabase/migrations/20261022231714_renewable_voice_workers.sql",
+      "sha256": "3c1dd57293a677840eb1239ef19fc52f9693a8bbd68b4bfd9021a24299a3561c"
+    }
+  ],
+  "verification": {
+    "unit_component_passed": 850,
+    "skipped": 11,
+    "database": {
+      "renewal": 32,
+      "spending": 18,
+      "custom_voice_regression": 14
+    },
+    "typecheck": true,
+    "build": true,
+    "lint": true,
+    "format": true,
+    "diff": true,
+    "local_private_checkpoint_and_receipt": true
+  },
+  "provider_feasibility": {
+    "approved_sessions": 3,
+    "sessions_run": 3,
+    "microphone": false,
+    "participant_content": false,
+    "successful_transport_sessions": 2,
+    "last_transport_boundaries": 2,
+    "reported_audio_seconds": [
+      15,
+      15,
+      15
+    ],
+    "all_hangups_confirmed": true,
+    "last_observed_remaining_seconds": 7196,
+    "qualification": "Transport only; not full application rollover or perceived audio continuity"
+  },
+  "hosted_inspection": {
+    "project": "thinking-canvas-preview",
+    "ref": "ffkwgtxboqievjnizfjg",
+    "region": "us-west-1",
+    "mode": "read-only",
+    "financial_rpc_absent": true,
+    "renewal_rpc_absent": true,
+    "baseline_definition_hashes_match": true
+  },
+  "hosted_written": false,
+  "preview_changed": false,
+  "production_changed": false,
+  "owner_25_minute_trial_completed": false,
+  "native_decisions_enabled": false
+}

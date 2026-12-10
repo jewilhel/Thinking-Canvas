@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-22",
+  "transport": "webrtc",
+  "attempt": 3,
+  "microphone": false,
+  "participantData": false,
+  "syntheticSilentMedia": true,
+  "events": [
+    {
+      "role": "primary",
+      "type": "session.started"
+    },
+    {
+      "role": "old",
+      "type": "socket_open"
+    },
+    {
+      "role": "old",
+      "type": "session.started"
+    },
+    {
+      "role": "replacement",
+      "type": "socket_open"
+    },
+    {
+      "role": "replacement",
+      "type": "session.started"
+    },
+    {
+      "role": "old",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-boundary"
+    },
+    {
+      "role": "replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-boundary"
+    },
+    {
+      "role": "primary",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-boundary"
+    },
+    {
+      "role": "old",
+      "type": "socket_closed",
+      "code": 1005
+    },
+    {
+      "role": "replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-successor"
+    },
+    {
+      "role": "primary",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-successor"
+    },
+    {
+      "role": "second-replacement",
+      "type": "socket_open"
+    },
+    {
+      "role": "second-replacement",
+      "type": "session.started"
+    },
+    {
+      "role": "second-replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-boundary"
+    },
+    {
+      "role": "second-replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-successor"
+    },
+    {
+      "role": "primary",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-second-boundary"
+    },
+    {
+      "role": "second-replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-second-boundary"
+    },
+    {
+      "role": "replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-second-boundary"
+    },
+    {
+      "role": "replacement",
+      "type": "socket_closed",
+      "code": 1005
+    },
+    {
+      "role": "primary",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-second-successor"
+    },
+    {
+      "role": "second-replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-second-successor"
+    },
+    {
+      "role": "second-replacement",
+      "type": "session.closed"
+    }
+  ],
+  "result": "overlap_and_detach_confirmed",
+  "creationStatus": 201,
+  "providerRemainingSeconds": 7196,
+  "renewalTransportBoundaries": 2,
+  "finalAudioSeconds": 15,
+  "hangupStatus": 200,
+  "providerCloseConfirmed": true
+}

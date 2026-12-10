@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "f72da96d-70bd-4fa1-968f-a372b2c43e6a",
+  "deployId": "6adbcaa3d4aad3ba6f08cc65",
+  "ownerReport": "Color still feels like fallback; undo feels quick.",
+  "nativeIntervalsIncludingAccountingMs": [
+    161.449,
+    191.698
+  ],
+  "tasks": [
+    {
+      "id": "bd4572e9-78be-4943-95ad-d4feb3b848b3",
+      "path": "native then Responses fallback",
+      "reason": "native_reference_uncertain",
+      "ledgerSeconds": 4.271271,
+      "generationLatencyMs": 3243,
+      "mutationPhasePresent": false
+    },
+    {
+      "id": "b3a6f04c-c528-40cc-b389-bdab998d25f7",
+      "path": "observer recovery then Responses",
+      "ledgerSeconds": 4.258334,
+      "generationLatencyMs": 2995,
+      "mutationPhasePresent": false
+    },
+    {
+      "id": "e33c82d5-011f-4c8e-b663-d2dcddfd697b",
+      "path": "native then Responses fallback",
+      "reason": "native_reference_uncertain",
+      "ledgerSeconds": 5.652867,
+      "generationLatencyMs": 4335,
+      "mutationPhasePresent": true
+    }
+  ],
+  "conclusion": "Reference wording revision did not eliminate fallback. No native-direct canvas action recorded in latest session; do not equate perceived snappy undo with confirmed direct routing.",
+  "limitations": [
+    "Logs do not contain actual native confidence/distribution values.",
+    "The reference check precedes action validation, so reference_uncertain alone does not prove other answer gates passed.",
+    "Task semantic identities not read from participant content; do not label each task as color/undo without correlation."
+  ],
+  "method": "Read-only verified Supabase preview ledger and Netlify historical server-handler logs",
+  "codeChanged": false,
+  "paidProviderCalls": 0
+}

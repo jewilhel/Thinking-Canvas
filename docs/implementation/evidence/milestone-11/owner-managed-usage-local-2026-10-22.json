@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-22",
+  "status": "Locally verified; hosted migration and preview rollout pending",
+  "migration": "supabase/migrations/20261022231710_owner_managed_voice_usage.sql",
+  "sha256": "cc42c4c2bde984b03cada46cd2b37076303c5f772d8c2ac6c4b27d28fe79f0f0",
+  "tests": {
+    "unit_component_passed": 837,
+    "skipped": 11,
+    "database_passed": 18,
+    "database_transaction": "rolled back",
+    "typecheck": true,
+    "lint": true,
+    "build": true,
+    "diff_check": true
+  },
+  "scope": "Remove financial admission/automatic spending stops for new active Live version-3 sessions; preserve observed metering and legacy history",
+  "not_implemented": [
+    "native Decisions handoff",
+    "long-session worker renewal",
+    "provider billing control configuration",
+    "removal of offline explicitly bounded evaluation trial limits",
+    "removal of custom voice resource quotas"
+  ],
+  "hosted_written": false,
+  "paid_provider_calls": 0,
+  "preview_changed": false
+}

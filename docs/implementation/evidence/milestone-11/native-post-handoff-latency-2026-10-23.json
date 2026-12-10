@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-23",
+  "latestSession": "7446275c-5c85-4bce-8109-190a5268870f",
+  "ownerReport": "Green badge prompt, color and undo still about five seconds afterward. One session had no badge; refresh followed.",
+  "latestNativeIntervalsMs": [274.644, 158.424],
+  "latestColor": {
+    "taskId": "3201841e-e513-410f-ad37-ab97b98b00a0",
+    "path": "native evaluation then Responses fallback",
+    "fallbackLogReason": "native_unsupported_or_uncertain",
+    "backendTaskSeconds": 6.812645,
+    "traceMs": {
+      "admission": 466.79,
+      "projection": 1858.21,
+      "budgetReserved": 1999.4,
+      "fallbackStart": 2264.37,
+      "fallbackEnd": 5494.81,
+      "persistenceAck": 7017.18
+    }
+  },
+  "latestUndo": {
+    "taskId": "c54ce42e-c223-4972-824d-0be4fbab910d",
+    "path": "native_direct_action",
+    "backendTaskSeconds": 3.500593,
+    "traceMs": {
+      "admission": 500.98,
+      "projection": 1739.91,
+      "budgetReserved": 1891.28,
+      "validation": 1893.49,
+      "mutation": 1894.33,
+      "persistenceAck": 3628.6
+    }
+  },
+  "noBadgeSession": {
+    "id": "f4af74e0-7f19-404d-8f97-da68491b94fe",
+    "nativeEvaluations": 0,
+    "canvasActionsUsedObserverRecovery": true,
+    "conclusion": "Absence of badge is consistent with no native delegation, not proven badge rendering failure."
+  },
+  "approvedSyntheticBatch": {
+    "maxEvaluations": 4,
+    "actualEvaluations": 4,
+    "maxSessions": 2,
+    "actualSessions": 2,
+    "actualTransportSeconds": 2.709,
+    "bothHangupsConfirmed": true,
+    "microphone": false,
+    "participantContent": false,
+    "evidence": "native-routing-synthetic-2026-10-23.json",
+    "observation": "All intended action labels selected; several confidence scores below unchanged 0.95 gate. This is diagnostic evidence, not accuracy or threshold qualification."
+  },
+  "localChanges": [
+    "Disjoint select/style/undo action classes; separate explicit fill-only/outline-only predicates",
+    "Current selection/previous target counts explicitly stated in reference question",
+    "No confidence threshold reduction",
+    "Skip extra caption buffer only for a completed native decision with already-arrived fresh captions at or before its provider offset",
+    "Keep buffer for missing or newer captions; preserve cancellation and stale/duplicate guards",
+    "More specific content-free fallback reasons"
+  ],
+  "regionInspection": {
+    "netlifySiteRegion": "us-east-1",
+    "deployRegion": "iad",
+    "supabaseRegion": "us-west-1",
+    "proposedRegion": "sfo",
+    "changed": false,
+    "expectedBenefit": "Potential database round-trip reduction, not measured"
+  },
+  "verification": {
+    "fullSuitePassed": 911,
+    "skipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "formatting": "passed"
+  },
+  "newLiveSpeedAcceptance": "pending",
+  "hostedSchemaWrites": false,
+  "codeRollout": {
+    "deployId": "6adbc35c4b82e3eafe0e4694",
+    "state": "ready",
+    "build": "m11-e56-native-disjoint-style-m11-23-2026-10-23",
+    "browserReadbackMode": "native",
+    "microphoneStarted": false,
+    "existingTabRefreshedByAgent": false,
+    "actualNewQuestionConfidence": "not tested with additional paid requests; four-call batch exhausted",
+    "liveSpeedAcceptance": "pending"
+  }
+}

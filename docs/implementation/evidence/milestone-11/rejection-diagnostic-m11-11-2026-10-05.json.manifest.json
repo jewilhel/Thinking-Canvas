@@ -1,0 +1,185 @@
+{
+  "manifest": {
+    "createdAt": "2026-10-06T03:49:02.010Z",
+    "promptVersion": "m11-11",
+    "sourceSha256": "bd207eae46fe4294e748a893e91467d8a658eaa904b458ea6052623357810086",
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 6,
+    "diagnosticReuseOfFormerValidation": true,
+    "notIndependentValidation": true,
+    "runtimeThresholds": {
+      "eligibility": 0.9,
+      "arguments": 0.95
+    },
+    "batchCapCents": 100,
+    "mutation": false
+  },
+  "scenarios": [
+    {
+      "family": "compound",
+      "chunks": [
+        "Make ",
+        "Pine ",
+        "blue ",
+        "and ",
+        "then ",
+        "undo ",
+        "it."
+      ],
+      "case": {
+        "id": "calibration-development-35",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make Pine blue and then undo it.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Fill ",
+        "River ",
+        "with ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-held-out-9",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Fill River with blue.",
+        "outcome": {
+          "style": {
+            "color": "Blue",
+            "targetIndex": 1,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Can ",
+        "you ",
+        "undo ",
+        "that ",
+        "change?"
+      ],
+      "case": {
+        "id": "calibration-held-out-16",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Can you undo that change?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Undo ",
+        "what ",
+        "you ",
+        "just ",
+        "did."
+      ],
+      "case": {
+        "id": "calibration-held-out-18",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Undo what you just did.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "unknown-color",
+      "chunks": [
+        "Color ",
+        "River ",
+        "aquamarine."
+      ],
+      "case": {
+        "id": "calibration-held-out-29",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Color River aquamarine.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    }
+  ]
+}

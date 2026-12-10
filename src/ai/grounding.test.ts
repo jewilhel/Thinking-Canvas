@@ -6,6 +6,7 @@ import {
   inspectCanvasObjects,
   inspectCommentThreads,
   validateConnectedPath,
+  resolveAiRunSelection,
 } from "@/ai/grounding";
 import {
   canvasObjectV2Schema,
@@ -203,5 +204,49 @@ describe("AI grounding tools", () => {
       expect(error).toBeInstanceOf(ConnectedPathError);
       expect((error as ConnectedPathError).code).toBe(code);
     }
+  });
+});
+
+describe("voice selection is independent of connected-path context", () => {
+  const input = {
+    canvasId,
+    objects: [first, second],
+    orderedContextIds: [ids.first, ids.second],
+  };
+  it("accepts two disconnected selected objects for a verified voice task", () => {
+    expect(
+      resolveAiRunSelection({
+        ...input,
+        orderedContextIds: [],
+        voiceTaskVerified: true,
+        voiceSelectedObjectIds: [ids.first, ids.second],
+      }),
+    ).toEqual([ids.first, ids.second]);
+  });
+  it("keeps connected-path validation for ordinary requests and ignores unverified voice selection", () => {
+    expect(() =>
+      resolveAiRunSelection({
+        ...input,
+        voiceTaskVerified: false,
+        voiceSelectedObjectIds: [ids.first],
+      }),
+    ).toThrow(ConnectedPathError);
+  });
+  it("rejects stale and foreign voice selection objects", () => {
+    expect(() =>
+      resolveAiRunSelection({
+        ...input,
+        voiceTaskVerified: true,
+        voiceSelectedObjectIds: [ids.third],
+      }),
+    ).toThrow("unavailable object");
+    expect(() =>
+      resolveAiRunSelection({
+        ...input,
+        objects: [{ ...first, canvasId: ids.third }],
+        voiceTaskVerified: true,
+        voiceSelectedObjectIds: [ids.first],
+      }),
+    ).toThrow("unavailable object");
   });
 });

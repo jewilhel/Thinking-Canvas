@@ -1,5 +1,9 @@
 import { createHmac } from "node:crypto";
 import {
+  nativeDecisionReceiptSchema,
+  type NativeDecisionReceipt,
+} from "./native-decisions-contract";
+import {
   defaultLiveCanvasRequest,
   type LiveCanvasRequest,
 } from "./live-delegation-contract";
@@ -8,6 +12,8 @@ export function liveDelegationSignature(
   sessionId: string,
   delegationId: string,
   request: LiveCanvasRequest = defaultLiveCanvasRequest,
+  workerToken?: string,
+  native?: NativeDecisionReceipt,
 ) {
   return createHmac("sha256", key)
     .update(
@@ -17,6 +23,8 @@ export function liveDelegationSignature(
         delegationId,
         request.kind,
         request.text,
+        ...(workerToken ? [workerToken] : []),
+        ...(native ? [nativeDecisionReceiptSchema.parse(native)] : []),
       ]),
     )
     .digest("hex");

@@ -1,0 +1,14 @@
+{
+  "deployId": "6ac743fdb58c303139046809",
+  "sessionId": "7aafc771-501a-41c2-9fd4-991fee9e6e9e",
+  "since": "2026-10-08T07:35:00Z",
+  "until": "2026-10-08T07:37:00Z",
+  "exitCode": 0,
+  "metadata": [],
+  "events": [],
+  "limits": [
+    "Server packet arrival and captions are proxies, not actual acoustic endpoints or speaker playback.",
+    "Do not subtract browser and supervisor clock values."
+  ],
+  "accessLimited": false
+}

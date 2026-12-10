@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-08",
+  "sessionId": "7aafc771-501a-41c2-9fd4-991fee9e6e9e",
+  "deployId": "6ac743fdb58c303139046809",
+  "ownerFeedback": "Long silence before visible action feels strange; requests a brief Sure or Okay; Jev involvement unclear",
+  "observedCaptions": [
+    "[tongue click] Make it blue",
+    "[tongue click] Undo that"
+  ],
+  "runs": [
+    {
+      "id": "5f10bc0a-e9d7-4f40-b869-03767389bc55",
+      "model": "jev-1.13.0",
+      "providerLatencyMs": 415,
+      "origin": "canvas-observer recovery",
+      "outcome": "stage_canvas_changes succeeded",
+      "activationSequence": 70
+    },
+    {
+      "id": "49a8e3ac-ad68-44c9-b627-1dff7c4d067b",
+      "model": "jev-1.13.0",
+      "providerLatencyMs": 235,
+      "origin": "canvas-observer recovery",
+      "outcome": "same transaction undone",
+      "undoSequence": 71
+    }
+  ],
+  "browserProxiesMs": {
+    "colorLastCaptionToApplied": 6698,
+    "undoLastCaptionToApplied": 7455.9
+  },
+  "colorExecutionPhasesMs": {
+    "admission": 404.556,
+    "contextLoaded": 1367.788,
+    "budgetReserved": 1952.003,
+    "mutation": 2370.926,
+    "persistenceAck": 3746.568
+  },
+  "classification": "Initial canvas recovery routed through Jev; subsequent classification controls used Luna. Canvas task model metadata says Luna while associated execution run and routing logs confirm direct Jev. Use run and routing evidence for attribution.",
+  "timingLimitations": [
+    "Browser caption arrival is not acoustic speech end",
+    "Server handoff timing unavailable in two exact-window log reads; zero rows do not establish absence of audio or callbacks",
+    "Cannot subtract server and browser clocks",
+    "No verified farewell request; session end_reason provider_closed, not ending acceptance"
+  ],
+  "acceptance": "Color/undo persisted; perceived smoothness remains failed",
+  "nextChange": "One short acknowledgment while handoff starts; silent visible success remains; no runtime routing or threshold change",
+  "sourceSha256": "f1aa84ef079a243649ce07868a2b799653a4edb3540ba27162254ad824a7a21a",
+  "validation": {
+    "focusedTests": 79,
+    "typecheck": "pass",
+    "focusedLint": "pass",
+    "format": "pass",
+    "diffCheck": "pass"
+  },
+  "noPaidEvaluation": true,
+  "closure": "unapproved; deferred key rotation due before closeout",
+  "preview": {
+    "id": "6ac748f9402f66147d134666",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "buildRef": "m11-e56-brief-acknowledgment-m11-18-2026-10-08",
+  "ownerPreference": "Sure, Okay or On it; examples are illustrative rather than a fixed phrase list",
+  "spokenAcceptance": "pending",
+  "browser": {
+    "savedSequence": 71,
+    "voice": "off",
+    "selection": "Pine",
+    "proof": "brief-acknowledgment-preview-ready-2026-10-08.png"
+  }
+}

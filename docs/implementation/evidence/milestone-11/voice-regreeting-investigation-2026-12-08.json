@@ -1,0 +1,56 @@
+{
+  "datePacific": "2026-12-08",
+  "sessionId": "82c1741b-5a3d-4d7b-a0f2-b51f556439e1",
+  "startedAt": "2026-12-09T07:40:34.853289Z",
+  "endedAt": "2026-12-09T07:52:38.510190Z",
+  "durationSeconds": 723.656901,
+  "workerGeneration": 2,
+  "completedRenewals": 1,
+  "renewalAt": "2026-12-09T07:49:51.050825Z",
+  "renewalElapsedSeconds": 556.197536,
+  "endReason": "conversation_finished",
+  "providerClosedAt": "2026-12-09T07:52:38.472Z",
+  "ownerReport": {
+    "noErrors": true,
+    "intermittentContextDrift": true,
+    "repeatedGreetingApproxAfterNineMinutes": true
+  },
+  "captionEvidence": {
+    "unexpectedGreeting": "Hey Jason, welcome back. What's on your mind?",
+    "precededBy": "okay",
+    "participantCorrection": "I didn't go anywhere",
+    "agentClaim": "I had a little audio hiccup",
+    "claimIsTransportEvidence": false
+  },
+  "sourceInspection": {
+    "sameProviderCallAcrossRenewal": true,
+    "greetedFlagCheckpointedAndRestored": true,
+    "standbySkipsStartupProbe": true,
+    "startupInstructionsConsumedCheckpointed": true,
+    "nativeContextRecoveryDoesNotRepeatReadyCallback": true,
+    "browserGreetingTriggerSentOnlyAtConnectionStartup": true,
+    "modelVisibleBoundary": "Application checkpoint ID: worker-boundary:<uuid>."
+  },
+  "timing": {
+    "file": "voice-regreeting-timing-2026-12-08.json",
+    "droppedEvents": 1177,
+    "firstRetainedElapsedMs": 588694.899999857,
+    "firstRetainedAfterRenewal": true,
+    "exactRegreetingTimestampAvailable": false
+  },
+  "finding": "Transport renewal and final ending succeeded. A spontaneous repeated greeting during ongoing discussion is confirmed. Correlation with renewal is plausible from owner timing but not proven; model-visible checkpoint context can influence speech. No evidence establishes a full provider conversation reset or actual network/audio failure.",
+  "followUp": [
+    "Add content-free one-time greeting-trigger and activation diagnostics, including carried greeted state",
+    "Tighten startup-completed/continuation guidance and inspect the influence of the checkpoint marker without replacing the ordered boundary on an unverified transport assumption"
+  ],
+  "references": [
+    "https://developers.openai.com/api/reference/resources/live/sideband-websocket"
+  ],
+  "changes": {
+    "runtime": false,
+    "hostedWrites": 0,
+    "providerCalls": 0,
+    "microphoneStarted": false,
+    "originalCaptionsPreserved": true
+  }
+}

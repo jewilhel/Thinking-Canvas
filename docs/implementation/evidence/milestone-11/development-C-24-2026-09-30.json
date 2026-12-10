@@ -1,0 +1,222 @@
+{
+  "manifest": {
+    "version": 1,
+    "arm": "C",
+    "split": "development",
+    "offset": 24,
+    "limit": 10,
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-2",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "00cdf380330931d7ae764318c84ddaf59b0c8e5ad7f118668739ae5c9cfee6ae",
+    "fixtureIds": [
+      "action-d-0-0",
+      "action-d-0-1",
+      "action-d-0-2",
+      "action-d-0-3",
+      "action-d-1-0",
+      "action-d-1-1",
+      "action-d-1-2",
+      "action-d-1-3",
+      "action-d-2-0",
+      "action-d-2-1"
+    ],
+    "qualification": false,
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo history and generated-content quality remain unmeasured",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "6047a00b-e06b-4fc1-b43e-5a8f169552a5",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 15038,
+      "chargedUnits": 3183,
+      "settled": true,
+      "conservativeUnits": 3183
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 21906,
+      "chargedUnits": 5593,
+      "settled": true,
+      "conservativeUnits": 5593
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 43273,
+      "chargedUnits": 11610,
+      "settled": true,
+      "conservativeUnits": 11610
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 21912,
+      "chargedUnits": 5598,
+      "settled": true,
+      "conservativeUnits": 5598
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 15038,
+      "chargedUnits": 3213,
+      "settled": true,
+      "conservativeUnits": 3213
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 21906,
+      "chargedUnits": 5581,
+      "settled": true,
+      "conservativeUnits": 5581
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 43274,
+      "chargedUnits": 11551,
+      "settled": true,
+      "conservativeUnits": 11551
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 21912,
+      "chargedUnits": 5602,
+      "settled": true,
+      "conservativeUnits": 5602
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 15037,
+      "chargedUnits": 3179,
+      "settled": true,
+      "conservativeUnits": 3179
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 21905,
+      "chargedUnits": 5583,
+      "settled": true,
+      "conservativeUnits": 5583
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "action-d-0-0",
+      "category": "action",
+      "passed": false,
+      "error": "attempt-failed",
+      "fallback": false,
+      "latencyMs": 3082.6493339999997
+    },
+    {
+      "caseId": "action-d-0-1",
+      "category": "action",
+      "passed": false,
+      "error": "attempt-failed",
+      "fallback": false,
+      "latencyMs": 3638.059042
+    },
+    {
+      "caseId": "action-d-0-2",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "fallback": false,
+      "toolNames": ["stage_canvas_changes"],
+      "latencyMs": 5358.917875
+    },
+    {
+      "caseId": "action-d-0-3",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 2562.775375000001
+    },
+    {
+      "caseId": "action-d-1-0",
+      "category": "action",
+      "passed": false,
+      "error": "attempt-failed",
+      "fallback": false,
+      "latencyMs": 4835.409041999999
+    },
+    {
+      "caseId": "action-d-1-1",
+      "category": "action",
+      "passed": false,
+      "error": "attempt-failed",
+      "fallback": false,
+      "latencyMs": 1927.591542000002
+    },
+    {
+      "caseId": "action-d-1-2",
+      "category": "action",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": false,
+        "reason": "canonical-validation-failed"
+      },
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 3174.1324999999997
+    },
+    {
+      "caseId": "action-d-1-3",
+      "category": "action",
+      "passed": false,
+      "error": "attempt-failed",
+      "fallback": false,
+      "latencyMs": 2376.5293749999983
+    },
+    {
+      "caseId": "action-d-2-0",
+      "category": "action",
+      "passed": false,
+      "error": "attempt-failed",
+      "fallback": false,
+      "latencyMs": 3147.7557500000003
+    },
+    {
+      "caseId": "action-d-2-1",
+      "category": "action",
+      "passed": false,
+      "error": "attempt-failed",
+      "fallback": false,
+      "latencyMs": 1998.0107500000013
+    }
+  ],
+  "summary": {
+    "attempted": 10,
+    "passed": 2,
+    "failed": 8,
+    "unmeasured": 0,
+    "latency": {
+      "count": 10,
+      "p50": 3082.6493339999997,
+      "p95": 5358.917875
+    }
+  }
+}

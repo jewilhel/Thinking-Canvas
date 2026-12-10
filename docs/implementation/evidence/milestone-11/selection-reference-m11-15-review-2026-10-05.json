@@ -1,0 +1,113 @@
+{
+  "promptVersion": "m11-15",
+  "scope": "Current manual selection as pronoun context; plural shared style changes in one canonical transaction",
+  "sourceSha256": {
+    "src/components/canvas/product-canvas.tsx": "ada1ddfebe2de1583a2520b241257a417d04cfe77d88cfb64005bb426c905bdc",
+    "src/components/voice/live-conversation.tsx": "1ecd623caad332f76a9d68e487cfddd7ea679321666ccc07f544fc7e694f3d72",
+    "src/voice/live-webrtc.ts": "3a6bb71c53b361e44f0f2d78ee98d3dd9830468e0bf1ba9cc25a0dcf2fe611fc",
+    "src/app/api/canvases/[canvasId]/voice/route.ts": "c56f75f3301d32f4f1999039a5811c14899251e45834ec86a868c7b2c4bebc5b",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "1a0166cdc127309be3504c638d25022356df82f1146e9ac20dc3d11bf4b9258a",
+    "src/ai/jev-primary-gateway.ts": "99c2956873060dbb47cd0c1f336091b1b66db8344ddaa29fc25955720adbb7b8",
+    "src/voice/live-delegation-contract.ts": "b578f2ce2d659419bd0c438d8e15263849ae05ade4f894debeac2127400342d7",
+    "src/ai/jev-config.ts": "0e6550f54e37edc70ce9d85142ecd2dd13c309c13573e867cfa542ccb3c28fd6",
+    "supabase/migrations/20261006064809_voice_selected_object_context.sql": "700cb4434f9c040011ab44529c2324626ffbdfc1a5bcf0de76201502f1826533"
+  },
+  "migration": {
+    "project": "ffkwgtxboqievjnizfjg",
+    "applied": true,
+    "columnVerified": true,
+    "rlsStillEnabled": true,
+    "newGrants": false,
+    "productionApplied": false
+  },
+  "batches": [
+    {
+      "file": "selection-context-m11-15-2026-10-05.json",
+      "batchId": "e0e1bf19-26fc-4f6f-92fb-06947416189b",
+      "attempts": 16,
+      "correctDirect": 4,
+      "wrongDirect": 0,
+      "conservativeUnits": 2100
+    },
+    {
+      "file": "selection-context-m11-15b-2026-10-05.json",
+      "batchId": "6aedf025-001b-4ea9-9916-a630604d14a3",
+      "attempts": 16,
+      "correctDirect": 4,
+      "wrongDirect": 0,
+      "conservativeUnits": 2064
+    },
+    {
+      "file": "selection-context-m11-15c-2026-10-05.json",
+      "batchId": "0ccad682-f85c-4837-8602-80481333ad92",
+      "attempts": 16,
+      "correctDirect": 6,
+      "wrongDirect": 0,
+      "conservativeUnits": 2052
+    },
+    {
+      "file": "selection-context-m11-15d-2026-10-05.json",
+      "batchId": "51eb87e3-e7e0-4ce2-b6d6-8081d6006731",
+      "attempts": 22,
+      "correctDirect": 6,
+      "wrongDirect": 0,
+      "conservativeUnits": 2870
+    },
+    {
+      "file": "selection-context-m11-15e-2026-10-05.json",
+      "batchId": "29a665f0-0aee-4ae2-8abd-e230e8ca0914",
+      "attempts": 22,
+      "correctDirect": 8,
+      "wrongDirect": 0,
+      "conservativeUnits": 2922
+    },
+    {
+      "file": "selection-context-m11-15f-2026-10-05.json",
+      "batchId": "1e5c0ec5-d3ec-48f6-9cee-2f1d3ce8f154",
+      "attempts": 22,
+      "correctDirect": 9,
+      "wrongDirect": 0,
+      "conservativeUnits": 2922
+    }
+  ],
+  "diagnostics": "Adaptive synthetic, not held-out qualification; final 9 of 12 expected direct actions; 10 negative attempts safely fall back, zero wrong direct",
+  "checks": {
+    "fullUnits": "689 passed / 11 skipped before final plural criteria",
+    "focused": "35 passed before final no-selection criterion; final gateway rerun 21 passed",
+    "types": "passed",
+    "lint": "passed"
+  },
+  "limits": [
+    "Single it after multiple selections remains ambiguous",
+    "Selected reference snapshot comes from authenticated session-local state; IDs do not grant authority",
+    "Updates serialized; brief propagation window before latest snapshot is stored",
+    "Selection sync failure tells participant to name the object",
+    "No microphone acceptance or acoustic/render measurement yet",
+    "Thresholds and production unchanged; rotation due before milestone closeout"
+  ],
+  "deployment": {
+    "deploy": {
+      "id": "6ac49b3584628e3f10123156",
+      "state": "ready",
+      "context": "branch-deploy",
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "publishedAt": null,
+      "commitRef": null
+    },
+    "production": {
+      "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "url": "https://thinking-canvas.netlify.app",
+      "publishedDeployId": "6aba0c619ea4800008a55579",
+      "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+    },
+    "buildRef": "m11-e56-selection-reference-m11-15-2026-10-05",
+    "build": "passed",
+    "sourceState": "dirty local tree; no exact-head CI qualification",
+    "browser": {
+      "savedThroughSequence": 58,
+      "voice": "off",
+      "screenshot": "selection-reference-preview-ready-2026-10-05.png"
+    },
+    "microphoneAcceptance": "pending"
+  }
+}

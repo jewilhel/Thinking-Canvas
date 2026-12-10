@@ -3,6 +3,13 @@ export class ConversationEnd {
   private requestedAt: number | null = null;
   private lastOutput: number | null = null;
   constructor(private end: () => void) {}
+  exportWorkerState() {
+    return { requestedAt: this.requestedAt, lastOutput: this.lastOutput };
+  }
+  restoreWorkerState(state: ReturnType<ConversationEnd["exportWorkerState"]>) {
+    this.requestedAt = state.requestedAt;
+    this.lastOutput = state.lastOutput;
+  }
   request(now = Date.now(), waitForNewOutput = false) {
     this.requestedAt = now;
     if (waitForNewOutput) this.lastOutput = null;

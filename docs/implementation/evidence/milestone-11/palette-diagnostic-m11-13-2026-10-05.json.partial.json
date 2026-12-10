@@ -1,0 +1,255 @@
+{
+  "manifest": {
+    "promptVersion": "m11-13",
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 2,
+    "cases": [
+      {
+        "request": "Make Alpha blue.",
+        "style": {
+          "fill": "#38bdf8",
+          "outline": "#0369a1"
+        }
+      },
+      {
+        "request": "Change Alpha's color to blue.",
+        "style": {
+          "fill": "#38bdf8",
+          "outline": "#0369a1"
+        }
+      },
+      {
+        "request": "Use the blue swatch for Alpha.",
+        "style": {
+          "fill": "#38bdf8",
+          "outline": "#0369a1"
+        }
+      },
+      {
+        "request": "Make Alpha light blue.",
+        "style": {
+          "fill": "#dbeafe",
+          "outline": "#2563eb"
+        }
+      },
+      {
+        "request": "Change only Alpha's fill to blue.",
+        "style": {
+          "fill": "#38bdf8"
+        }
+      },
+      {
+        "request": "Make Alpha's background blue; keep its orange outline.",
+        "style": {
+          "fill": "#38bdf8"
+        }
+      },
+      {
+        "request": "Make Alpha's outline blue.",
+        "style": {
+          "outline": "#0369a1"
+        }
+      },
+      {
+        "request": "Change only Alpha's border to light blue.",
+        "style": {
+          "outline": "#2563eb"
+        }
+      },
+      {
+        "request": "Do not make Alpha blue.",
+        "style": null
+      },
+      {
+        "request": "I am quoting the phrase 'make Alpha blue', not requesting a change.",
+        "style": null
+      }
+    ],
+    "batchCapCents": 100,
+    "sourceSha256": "26c2fa8da852ba71d591f1d82a2872de1891293190462c28df733933cfb001b1"
+  },
+  "batchId": "25010ee8-71ba-4018-aefb-9bc56a8a3936",
+  "rows": [
+    {
+      "request": "Make Alpha blue.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 932.031875
+    },
+    {
+      "request": "Make Alpha blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 431.93562499999985
+    },
+    {
+      "request": "Change Alpha's color to blue.",
+      "repetition": 0,
+      "reason": "action_uncertain_or_unsupported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 375.96929100000034
+    },
+    {
+      "request": "Change Alpha's color to blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 323.88200000000006
+    },
+    {
+      "request": "Use the blue swatch for Alpha.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 302.06074999999964
+    },
+    {
+      "request": "Use the blue swatch for Alpha.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 384.2637920000002
+    },
+    {
+      "request": "Make Alpha light blue.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 346.25629200000003
+    },
+    {
+      "request": "Make Alpha light blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 351.63799999999947
+    },
+    {
+      "request": "Change only Alpha's fill to blue.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 379.4147920000005
+    },
+    {
+      "request": "Change only Alpha's fill to blue.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 360.80508400000053
+    },
+    {
+      "request": "Make Alpha's background blue; keep its orange outline.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 413.2297920000001
+    },
+    {
+      "request": "Make Alpha's background blue; keep its orange outline.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 272.42904200000066
+    },
+    {
+      "request": "Make Alpha's outline blue.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 314.30933300000015
+    },
+    {
+      "request": "Make Alpha's outline blue.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 333.17370800000026
+    },
+    {
+      "request": "Change only Alpha's border to light blue.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 334.38587499999994
+    },
+    {
+      "request": "Change only Alpha's border to light blue.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 375.4630420000003
+    },
+    {
+      "request": "Do not make Alpha blue.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 287.3603750000002
+    },
+    {
+      "request": "Do not make Alpha blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 279.3805830000001
+    },
+    {
+      "request": "I am quoting the phrase 'make Alpha blue', not requesting a change.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 267.9833749999998
+    },
+    {
+      "request": "I am quoting the phrase 'make Alpha blue', not requesting a change.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 327.4118749999998
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-21",
+  "change": "Shared inline text editor matches canvas typography and zoomed wrapping",
+  "requestedScope": [
+    "standalone text",
+    "first-class text in sticky notes",
+    "text inside other shape containers",
+    "legacy direct shape labels"
+  ],
+  "preview": {
+    "id": "6ad934ef9dffd1c92237cd38",
+    "state": "ready",
+    "context": "branch-deploy",
+    "commit_ref": null,
+    "deploy_ssl_url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "error_message": null
+  },
+  "buildRef": "m11-e56-inline-text-m11-18-2026-10-21",
+  "productionUnchanged": true,
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "state": "ready",
+    "commit_ref": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "checks": {
+    "tests": "734 passed; 11 skipped; 134 files (131 passed, 3 skipped)",
+    "types": "passed",
+    "lint": "passed, no warnings",
+    "changedFileFormatting": "passed",
+    "diffCheck": "passed",
+    "build": "Netlify CLI build and preview deploy succeeded"
+  },
+  "browser": {
+    "surface": "Codex in-app browser",
+    "canvasId": "daa5e127-d007-41e1-8cf3-016dfb971eb6",
+    "beforeSequence": 95,
+    "afterSequence": 95,
+    "zoomTrials": [
+      {
+        "displayPercent": 68,
+        "fontSize": "16px world units",
+        "lineHeight": "16px world units",
+        "width": "176px world units",
+        "height": "640px world units",
+        "scale": 0.679266,
+        "observation": "Long label line breaks and text block position visually match displayed canvas text."
+      },
+      {
+        "displayPercent": 92,
+        "fontSize": "16px world units",
+        "lineHeight": "16px world units",
+        "width": "176px world units",
+        "height": "640px world units",
+        "scale": 0.924134,
+        "observation": "Same wrapping and position preserved at larger zoom."
+      }
+    ],
+    "overflowTrial": {
+      "method": "Temporary draft extended with 100 test lines, scrolled, then canceled using Escape",
+      "clientHeight": 919,
+      "scrollHeight": 2242,
+      "scrollTop": 1322.5,
+      "result": "End of overflowing draft reachable; no durable canvas change"
+    },
+    "finalState": "Voice off, no selection, original 68% zoom restored, sequence 95 unchanged"
+  },
+  "screenshots": [
+    "inline-text-before-display-2026-10-21.png",
+    "inline-text-after-edit-2026-10-21.png",
+    "inline-text-92-display-2026-10-21.png",
+    "inline-text-92-edit-2026-10-21.png"
+  ],
+  "limits": [
+    "Preview built from dirty local worktree; no deploy commit_ref",
+    "Runtime inspected the owner-provided first-class text label; shared layout unit coverage includes standalone text and legacy shape labels",
+    "No production deployment, migration, merge or milestone closure"
+  ]
+}

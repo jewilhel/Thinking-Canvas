@@ -1,0 +1,45 @@
+{
+  "previewDeployId": "6ac738e4977377d5e181b7f5",
+  "buildRef": "m11-e56-reference-binding-m11-17-2026-10-07",
+  "sessionId": "e1bce17f-69dd-4ca0-917a-aa9db4fb7833",
+  "startedAt": "2026-10-08T06:37:12.489144Z",
+  "endedAt": "2026-10-08T06:37:59.423232Z",
+  "endReason": "conversation_finished",
+  "ownerFeedback": "I think that felt quicker, changing the color felt as fast as the undo",
+  "runs": [
+    {
+      "actionByTrialOrder": "palette",
+      "taskId": "80c473f1-86fc-4c79-8a93-8ebe743fb867",
+      "runId": "c195f311-a61c-40d9-ad75-ea03ddfb225b",
+      "model": "jev-1.13.0",
+      "providerLatencyMs": 386,
+      "status": "completed",
+      "tool": "stage_canvas_changes",
+      "toolOutcome": "succeeded"
+    },
+    {
+      "actionByTrialOrder": "undo",
+      "taskId": "985c426d-6b17-44b6-bf78-c165f62f6348",
+      "runId": "82c809b1-9cc2-4d58-a41d-1eb6ed656eab",
+      "model": "jev-1.13.0",
+      "providerLatencyMs": 230,
+      "status": "completed"
+    },
+    {
+      "actionByTrialOrder": "unattributed nonmutating run",
+      "taskId": "6f5f3593-24d0-4132-85d9-717d8d74b6d5",
+      "runId": "3965f5a3-f1ce-43e6-b918-284e6d6dfd17",
+      "model": "gpt-5.6-luna",
+      "providerLatencyMs": 2793,
+      "status": "completed",
+      "persistedTools": null
+    }
+  ],
+  "transaction": {
+    "id": "6b60407c-9a33-487a-ad9b-52ac7adc746b",
+    "activationSequence": 64,
+    "undoSequence": 65,
+    "undoConflicts": []
+  },
+  "conclusion": "Both tested canvas actions used Jev; no Luna fallback for color or undo in this trial. Third Luna run has no persisted tool or new transaction. Owner accepts perceived parity; provider timing is not utterance-to-render measurement. No broad fallback elimination/adoption/closure claim."
+}

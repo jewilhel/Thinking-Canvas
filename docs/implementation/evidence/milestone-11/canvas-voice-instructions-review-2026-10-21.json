@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-21",
+  "scope": "General voice instruction following, conditional closing, canvas-specific prompts and exact owner defaults",
+  "authorization": "Owner approved implementation and existing E56 preview update; no production, merge, adoption or closure",
+  "buildRef": "m11-e56-instruction-following-m11-18-2026-10-21-r2",
+  "preview": {
+    "id": "6ad873838bd3b18ac94be6d6",
+    "state": "ready",
+    "context": "branch-deploy",
+    "commit_ref": null,
+    "deploy_ssl_url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "error_message": null
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "state": "ready",
+    "commit_ref": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "productionUnchanged": true,
+  "validation": {
+    "unit": "731 passed, 11 skipped, 133 files (130 passed, 3 skipped)",
+    "typecheck": "passed",
+    "lint": "passed, no warnings",
+    "changedFileFormatting": "passed",
+    "diffCheck": "passed",
+    "fullRepositoryFormatting": "fails on 419 pre-existing or generated artifacts; unrelated files were not reformatted",
+    "build": "Netlify CLI build and adapter deploy succeeded"
+  },
+  "browser": {
+    "surface": "Codex in-app browser",
+    "canvasId": "daa5e127-d007-41e1-8cf3-016dfb971eb6",
+    "sequence": 71,
+    "checks": [
+      "Saved status and new canvas scope text visible",
+      "Reset prompts to default control exists",
+      "Existing Personas custom greeting, instructions, goodbye, voice and idle timers preserved",
+      "App autosave of a temporary trailing newline succeeded and survived reload",
+      "Original greeting restored and save confirmed",
+      "Final deployed panel reloaded successfully; voice remains off"
+    ],
+    "screenshot": "canvas-voice-prompts-2026-10-21.png"
+  },
+  "storage": "Existing per-user settings JSON now supports a versioned map of per-canvas prompts; no migration or administrative hosted data write. Two ordinary app settings saves were used for the reversible browser verification.",
+  "sourceLoading": "RLS-scoped snapshot plus ordered updates paged through a captured durable head; missing sequence or history beyond 10000 updates refuses startup rather than presenting partial source state. Whole text source bounds retained.",
+  "routing": "Instruction-aware ending and no-new-speech planning use Responses. Existing fresh supported commands remain eligible for Jev. No Jev prompt/threshold change.",
+  "runtimeAcceptance": "Pending participant microphone tests: designated note instructions, satisfied condition farewell/closing, and correction/resumed speech.",
+  "paidSyntheticProviderCalls": 0,
+  "limits": [
+    "Dirty local source, deploy commit_ref null; not an exact-head CI result",
+    "No production deployment, merge, milestone closure or adoption qualification",
+    "Key rotation remains required before milestone closeout"
+  ],
+  "participantFeedback2026_10_21": {
+    "report": "That seemed to work great.",
+    "interpretation": "Owner reported the voice trial worked well. Individual instruction-source, closing and interruption outcomes were not enumerated; do not infer complete coverage."
+  }
+}

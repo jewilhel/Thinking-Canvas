@@ -1,0 +1,87 @@
+{
+  "trialDate": "2026-10-08",
+  "reviewDate": "2026-10-12",
+  "status": "Saved-task timing recovered; exact post-handoff timeline unavailable",
+  "rows": [
+    {
+      "session_id": "a21697fb-a9e7-417e-b629-3f3ec7ab1be2",
+      "task_id": "f96536af-92cc-4c3e-844e-c08a9ee962ca",
+      "task_started_at": "2026-10-08 07:58:38.758163+00",
+      "task_finished_at": "2026-10-08 07:58:43.183141+00",
+      "run_id": "b646d8cd-9883-490f-afc9-b5c4dc59a7b7",
+      "model": "jev-1.13.0",
+      "provider_ms": 251,
+      "run_started_at": "2026-10-08 07:58:39.005113+00",
+      "run_finished_at": "2026-10-08 07:58:42.934588+00",
+      "tool_name": "stage_canvas_changes",
+      "outcome": "succeeded",
+      "activation_sequence": 74,
+      "transaction_undo_sequence": null,
+      "taskWallMs": 4425,
+      "runWallMs": 3929,
+      "taskOutsideProviderMs": 4174
+    },
+    {
+      "session_id": "398a6110-996a-42d7-96a0-d4a66648e847",
+      "task_id": "688f8080-2abf-4bc2-a2b4-16b8cf6ca0a4",
+      "task_started_at": "2026-10-08 08:01:20.585675+00",
+      "task_finished_at": "2026-10-08 08:01:24.740064+00",
+      "run_id": "68189069-c338-40ed-8bb1-7ac7071348e9",
+      "model": "jev-1.13.0",
+      "provider_ms": 235,
+      "run_started_at": "2026-10-08 08:01:20.800503+00",
+      "run_finished_at": "2026-10-08 08:01:24.450444+00",
+      "tool_name": "stage_canvas_changes",
+      "outcome": "succeeded",
+      "activation_sequence": 76,
+      "transaction_undo_sequence": 77,
+      "taskWallMs": 4155,
+      "runWallMs": 3650,
+      "taskOutsideProviderMs": 3920
+    },
+    {
+      "session_id": "398a6110-996a-42d7-96a0-d4a66648e847",
+      "task_id": "b601345c-bd87-4bdd-843d-7a43974f7553",
+      "task_started_at": "2026-10-08 08:01:31.522634+00",
+      "task_finished_at": "2026-10-08 08:01:35.818745+00",
+      "run_id": "edd2c05a-3950-427e-bc0d-7aa3845b0e64",
+      "model": "jev-1.13.0",
+      "provider_ms": 315,
+      "run_started_at": "2026-10-08 08:01:31.755637+00",
+      "run_finished_at": "2026-10-08 08:01:35.443112+00",
+      "tool_name": null,
+      "outcome": null,
+      "activation_sequence": null,
+      "transaction_undo_sequence": null,
+      "taskWallMs": 4296,
+      "runWallMs": 3688,
+      "taskOutsideProviderMs": 3981
+    }
+  ],
+  "participantObservations": [
+    "Green handoff cue appeared just before acknowledgment for color and undo in repeat trial",
+    "Participant confirmed refreshing the browser before this timing review"
+  ],
+  "latestTrial": {
+    "sessionId": "398a6110-996a-42d7-96a0-d4a66648e847",
+    "endReason": "conversation_finished",
+    "blueActivationSequence": 76,
+    "undoSequence": 77
+  },
+  "limits": [
+    "Saved task duration begins at backend task reservation, after native delegation; it is not green-indicator-to-visible duration.",
+    "Browser handoff/caption/render timing was volatile and cleared on refresh.",
+    "Exact deployment/window historical function and supervisor queries each returned zero rows; no per-phase durations or event absence inferred.",
+    "Provider duration is model telemetry; remaining task time includes application, networking, validation, persistence and reporting, not solely database time.",
+    "Do not combine clocks or infer exact playback overlap from participant observation."
+  ],
+  "sourceReview": {
+    "configuredCorrectionBufferMs": 1000,
+    "supervisorTickMs": 250,
+    "contextReads": "Existing independently authorized start/context reads overlap; remaining dependency stages require profiling",
+    "notMeasured": "Actual buffer/load/validation/save contributions in these trials"
+  },
+  "recommendation": "Before another microphone trial, preserve content-free phase timing beyond page refresh and correlate browser/native handoff with backend execution phases; then optimize measured surrounding workflow while retaining correction, authorization and durability checks.",
+  "changes": "Evidence and ledger only; no runtime, deployment, hosted writes, paid model calls, thresholds, closure or adoption changes.",
+  "closeout": "Deferred key rotation remains due before milestone closeout"
+}

@@ -1,0 +1,11 @@
+{
+  "promptVersion": "m11-18",
+  "files": {
+    "src/ai/jev-primary-gateway.ts": "196ef967c6aedd8d23a9c4099900776a567e90f8a5eb2b17f1f9502d508d576d",
+    "src/ai/jev-config.ts": "4dede550529b08080f91a4457ee8f12e9d6e1b405bc9f96f5f6974d86026eec2",
+    "src/voice/jev-turn-decision.ts": "a7a98589c60e01afed3ba16c5991c90aebf1935e994a9da2bc648233750d7590",
+    "src/voice/live-protocol.ts": "b1f62fb28f27474d374cfe6d06d1a1560a1bb2143c1acc54fa7a9f626250ac42",
+    "scripts/verify-jev-short-command-recovery.mts": "aabc62446afa6cb0c57e623ac6f0287ae6770f0dd4f8bee7ef226f4066eee1b5"
+  },
+  "note": "Retained frozen runtime source hashes; turn classifier and live instructions supplement evaluator manifest."
+}

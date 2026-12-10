@@ -26,6 +26,7 @@ import {
   allowedAiToolNames,
   allowedSceneAiToolNames,
   allowedVoiceAiToolNames,
+  AI_TOOL_REGISTRY,
 } from "@/ai/tool-registry";
 
 const ids = {
@@ -36,6 +37,28 @@ const ids = {
   idempotency: "00000000-0000-4000-8000-000000000005",
   object: "00000000-0000-4000-8000-000000000006",
 };
+
+it("exposes tool semantics for server-owned undo, navigation and exact transcript copying", () => {
+  const tool = buildSubmitTurnTool(
+    allowedVoiceAiToolNames("trusted_editor"),
+    false,
+  );
+  const properties = tool.parameters.properties.toolCalls.items.properties;
+  if (!("argumentsJson" in properties))
+    throw new Error("Missing action schemas");
+  const schemas = JSON.parse(
+    properties.argumentsJson.description.split(
+      "Exact schemas by tool name: ",
+    )[1]!,
+  );
+  for (const name of [
+    "undo_last_ai_change",
+    "navigate_canvas",
+    "create_conversation_document",
+  ] as const) {
+    expect(schemas[name].description).toBe(AI_TOOL_REGISTRY[name].description);
+  }
+});
 
 const invocation: AiInvocation = {
   runId: ids.run,
@@ -578,6 +601,13 @@ describe("OpenAiPrimaryAiGateway", () => {
 });
 
 describe("primary AI gateway configuration", () => {
+  it("accepts the separately evaluated GPT-6 Luna candidate without changing defaults", () => {
+    expect(
+      parsePrimaryAiProviderEnvironment({
+        OPENAI_RESPONSES_MODEL: "gpt-6-luna",
+      }).OPENAI_RESPONSES_MODEL,
+    ).toBe("gpt-6-luna");
+  });
   it("defaults to the deterministic gateway and approved Luna model", () => {
     expect(
       parsePrimaryAiProviderEnvironment({ UNRELATED_SERVER_VALUE: "ignored" }),
@@ -654,6 +684,12 @@ it("constrains reply references to the current projection in the provider reques
   expect(
     tool.parameters.properties.contextualTargetObjectIds.items,
   ).toMatchObject({ enum: [ids.object] });
+});
+
+it("uses exact admitted reference choices without a redundant UUID format constraint", () => {
+  const schema = buildSubmitTurnTool([], false, [ids.object]).parameters
+    .properties.contextualTargetObjectIds.items;
+  expect(schema).toEqual({ type: "string", enum: [ids.object] });
 });
 
 it("requires empty references on an empty canvas without emitting an empty enum", () => {

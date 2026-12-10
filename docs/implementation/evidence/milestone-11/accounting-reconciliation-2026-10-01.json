@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "environment": "thinking-canvas-preview",
+  "projectRef": "ffkwgtxboqievjnizfjg",
+  "operation": "read-only Supabase plugin aggregate query",
+  "observedAt": "2026-10-01",
+  "days": [
+    {
+      "day": "2026-09-30",
+      "batches": 23,
+      "chargedUnits": 751760,
+      "pendingUnits": 0,
+      "unfinishedBatches": 0
+    },
+    {
+      "day": "2026-10-01",
+      "batches": 12,
+      "chargedUnits": 1187146,
+      "pendingUnits": 0,
+      "unfinishedBatches": 0
+    }
+  ],
+  "limitations": [
+    "Historical batches include uncached cost proxies and conservative charges; aggregates are accounting amounts, not verified invoices."
+  ]
+}

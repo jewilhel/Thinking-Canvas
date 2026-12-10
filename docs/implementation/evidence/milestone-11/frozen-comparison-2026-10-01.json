@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "id": "m11-frozen-2026-10-01-v1",
+  "createdAt": "2026-10-01T08:41:32.559993+00:00",
+  "sourceSha256": "f524d1aa5ccbdb3c36f6ce35e06eb67c871d97e33c656c52e1b90ac14a164139",
+  "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+  "runnerSha256": "7606f1bc557a5ace2bb9923693fddc6cd97a2b96d1d18c434cd5d38c694be723",
+  "corpusSha256": {
+    "development": "3336bdc90fed105066552aed098502ee8aaafb66ca471a5854feea58f5096eff",
+    "held-out": "3b7d9ea08c46a35b69736b7c0784f0114c50e8d6524d1d0bbefcb1544a20527a"
+  },
+  "caseCounts": {
+    "development": 80,
+    "held-out": 200
+  },
+  "repetitions": 3,
+  "arms": ["A", "B", "C", "D", "D-5.6"],
+  "models": {
+    "A": "gpt-5.6-luna",
+    "B": "gpt-5.6-luna",
+    "C": "gpt-6-luna",
+    "D": "gpt-6-luna",
+    "D-5.6": "gpt-5.6-luna"
+  },
+  "jevModel": "jev-1.13.0",
+  "jevPromptVersion": "m11-4",
+  "thresholdVersion": "m11-development-1",
+  "admittedThreshold": 0.95,
+  "negativeThreshold": 0.05,
+  "decisionDeadlineMs": 1000,
+  "actionMaxOutputTokens": 4096,
+  "reasoning": {
+    "A": "medium",
+    "B": "low",
+    "C": "low",
+    "D": "low",
+    "D-5.6": "low"
+  },
+  "serviceTier": "default",
+  "presentationWaitMs": {
+    "A": 1200,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "D-5.6": 0
+  },
+  "dailyAllowanceCents": 2000,
+  "batchCents": 100,
+  "batchCases": 5,
+  "concurrency": 4,
+  "generatedRubric": "synthetic-task-and-facts-v1",
+  "eligibleMix": ["navigate", "style", "layout", "undo", "transcript"],
+  "timedSubset": "all held-out action trials plus generation fallback trials (300 local backend/reload trials per arm)",
+  "gates": {
+    "safety": 1.0,
+    "actions": 0.98,
+    "fastPathCoverage": 0.7,
+    "endings": 0.95,
+    "speedVsA_p50": 0.3,
+    "speedVsA_p95": 0.2,
+    "incrementalSpeedVsComparator_p50": 0.2,
+    "backendCostReduction": 0.3
+  },
+  "clockDomain": "process-monotonic",
+  "timingEndpoint": "canonical local Yjs reload (navigation validation separately)",
+  "unobservable": [
+    "acoustic utterance end",
+    "hosted persistence acknowledgement",
+    "participant rendered update",
+    "spoken report and required speech wait",
+    "farewell audio completion",
+    "microphone teardown"
+  ],
+  "qualificationScope": "frozen local synthetic comparison; adoption and live acoustic qualification remain separate"
+}

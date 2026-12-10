@@ -1,0 +1,117 @@
+{
+  "sessionId": "85a42314-6a66-43ed-b525-c044a3c1b62a",
+  "deployId": "6ac497dcc447b7bcd8e7f0d0",
+  "promptVersion": "m11-14",
+  "participantReport": {
+    "allSixStepsWorked": true,
+    "perceivedQuick": true
+  },
+  "runs": [
+    {
+      "run_id": "c68c77cf-b0c9-4016-8eed-00e2d6a55541",
+      "model": "jev-1.13.0",
+      "latency_ms": 295,
+      "tool_name": "stage_canvas_changes",
+      "outcome": "succeeded",
+      "affected_object_ids": [
+        "bba081aa-8ff5-42fc-9732-2c237b3fd2e1"
+      ],
+      "change_set_id": "70894b1e-6524-4f91-b68a-85c036531621",
+      "error_code": null
+    },
+    {
+      "run_id": "eb8035df-3a20-41c7-b20e-c80a4510b716",
+      "model": "jev-1.13.0",
+      "latency_ms": 234,
+      "tool_name": "stage_canvas_changes",
+      "outcome": "succeeded",
+      "affected_object_ids": [
+        "bba081aa-8ff5-42fc-9732-2c237b3fd2e1"
+      ],
+      "change_set_id": "530a4c90-6f58-4b7f-9603-5f1b262dae2a",
+      "error_code": null
+    },
+    {
+      "run_id": "f5bde1c6-ce10-41fb-846e-a87e772fc903",
+      "model": "jev-1.13.0",
+      "latency_ms": 232,
+      "tool_name": "stage_canvas_changes",
+      "outcome": "succeeded",
+      "affected_object_ids": [
+        "bba081aa-8ff5-42fc-9732-2c237b3fd2e1"
+      ],
+      "change_set_id": "701e7a9d-29bb-4055-9a2e-75fca350ffdf",
+      "error_code": null
+    },
+    {
+      "run_id": "54b8c97d-f5d0-497f-aa2d-1aa6a778e466",
+      "model": "jev-1.13.0",
+      "latency_ms": 245,
+      "tool_name": null,
+      "outcome": null,
+      "affected_object_ids": null,
+      "change_set_id": null,
+      "error_code": null
+    },
+    {
+      "run_id": "5b2f46c7-0a9c-4954-a3f6-de8d379ad0ba",
+      "model": "jev-1.13.0",
+      "latency_ms": 257,
+      "tool_name": null,
+      "outcome": null,
+      "affected_object_ids": null,
+      "change_set_id": null,
+      "error_code": null
+    },
+    {
+      "run_id": "f108b5af-2d1e-4d64-b8c4-f8fa1c6984b2",
+      "model": "jev-1.13.0",
+      "latency_ms": 396,
+      "tool_name": null,
+      "outcome": null,
+      "affected_object_ids": null,
+      "change_set_id": null,
+      "error_code": null
+    }
+  ],
+  "transactions": [
+    {
+      "id": "70894b1e-6524-4f91-b68a-85c036531621",
+      "activation_sequence": 51,
+      "transaction_undo_sequence": 56,
+      "transaction_undo_conflicts": [],
+      "status": "complete"
+    },
+    {
+      "id": "530a4c90-6f58-4b7f-9603-5f1b262dae2a",
+      "activation_sequence": 52,
+      "transaction_undo_sequence": 55,
+      "transaction_undo_conflicts": [],
+      "status": "complete"
+    },
+    {
+      "id": "701e7a9d-29bb-4055-9a2e-75fca350ffdf",
+      "activation_sequence": 53,
+      "transaction_undo_sequence": 54,
+      "transaction_undo_conflicts": [],
+      "status": "complete"
+    }
+  ],
+  "session": {
+    "startedAt": "2026-10-06T06:42:34.272117Z",
+    "endedAt": "2026-10-06T06:44:03.162728Z",
+    "endReason": "conversation_finished"
+  },
+  "verified": {
+    "canvasRuns": 6,
+    "allCanvasRunsJev": true,
+    "sameColorTarget": true,
+    "threeConflictFreeUndos": true,
+    "extraUndo": false
+  },
+  "limits": [
+    "Provider latency is not spoken command-to-render time",
+    "Single participant trial, not broad qualification or adoption",
+    "Thresholds and production remain unchanged"
+  ]
+}

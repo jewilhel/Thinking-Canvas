@@ -1,0 +1,42 @@
+{
+  "datePacific": "2026-10-23",
+  "previewDeployAtFailure": "6adb17ce09615b7442a67d1a",
+  "sessionId": "0154ffd5-4510-4aa8-9e83-348d5d9d4dd1",
+  "startedAt": "2026-10-23T17:07:39.412415Z",
+  "endedAt": "2026-10-23T17:22:17.365231Z",
+  "durationSeconds": 877.953,
+  "workerGeneration": 1,
+  "completedTransfers": 0,
+  "heartbeatAt": "2026-10-23T17:21:39.037Z",
+  "endReason": "hangup_confirmed_usage_unconfirmed",
+  "providerClosedAt": null,
+  "providerExpiresAt": "2026-10-23T19:07:39Z",
+  "ownerReport": "So I did a longer test and after 15 minutes the voice dropped out suddenly without warning. so this session was a fail.",
+  "acceptance": "failed",
+  "observations": [
+    "No completed worker renewal; initial lease heartbeat ends at approximately fourteen minutes.",
+    "Provider expiry was not due. End reason records confirmed hangup with usage unconfirmed, but provider_closed_at is unset; do not claim settled usage.",
+    "Available Netlify historical log queries return an empty invocation line, without renewal stages; exact gate or standby failure is unproven."
+  ],
+  "localCorrection": [
+    "Track model output separately from participant input for the two-second output gap.",
+    "Prepare standby independently of output quiet; require settled work and model output gap before boundary.",
+    "Ready standby expiring only while awaiting output quiet does not exhaust transport failure attempts.",
+    "Content-free blocked-stage diagnostics at most every thirty seconds."
+  ],
+  "remaining": "Fresh audible worker rollover and normal-cadence >=25-minute acceptance remain pending.",
+  "correctionDeploy": "6adb99570cc770761aa3b25e",
+  "correctionBuildRef": "m11-e56-input-safe-worker-transfer-m11-20c-2026-10-23",
+  "verification": {
+    "fullTestsPassed": 866,
+    "skipped": 11,
+    "typecheck": "passed",
+    "changedCodeLint": "passed",
+    "formatAndDiff": "passed",
+    "deployBuild": "passed",
+    "previewState": "ready",
+    "browser": "Fresh Codex in-app tab loaded six-microphone-checks canvas, Saved, Voice off; temporary verification tab closed, original tabs preserved.",
+    "productionDeployUnchanged": "6aba0c619ea4800008a55579",
+    "acceleratedRenewalSeconds": 60
+  }
+}

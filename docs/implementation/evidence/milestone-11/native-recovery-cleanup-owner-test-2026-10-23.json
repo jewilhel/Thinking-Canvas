@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "39971dc1-1663-4e8d-8656-d41fd05776f4",
+  "deployId": "6adbe70fa4ea72dc44be48d5",
+  "ownerReport": "Repeated test completed",
+  "canvasTasks": [
+    {
+      "id": "d35c4ddf-669b-42a9-90ff-5200dec4f834",
+      "backendSeconds": 1.785216,
+      "nativeDirectLog": true,
+      "referenceSource": "selection"
+    },
+    {
+      "id": "2e25a00a-4f28-4bc4-bd41-b209161d30e4",
+      "backendSeconds": 1.783226,
+      "nativeDirectLog": "not returned by queried historical windows",
+      "responsesTokens": null
+    },
+    {
+      "id": "f1b0a885-cb44-4d76-aa32-6f3c707fe336",
+      "backendSeconds": 1.703007,
+      "nativeDirectLog": true
+    },
+    {
+      "id": "b4a074dd-f8dd-4acf-80de-acaf6b4fbc90",
+      "backendSeconds": 1.570005,
+      "nativeDirectLog": true
+    }
+  ],
+  "canvasTasksWithResponsesGeneration": 0,
+  "canvasObserverRecoveryTasks": 0,
+  "endingObserverChecks": 8,
+  "interpretation": "No extra canvas-observer recovery task and no Responses generation for four canvas actions in this session. Regular ending classification still occurred.",
+  "limitations": [
+    "Not a guarantee of no future legitimate recovery",
+    "Second native route log unavailable in fetched windows; use accounting/native ledger corroboration rather than inventing log",
+    "Backend timing excludes speech, handoff and final render"
+  ],
+  "runtimeChanges": false,
+  "paidProbes": 0
+}

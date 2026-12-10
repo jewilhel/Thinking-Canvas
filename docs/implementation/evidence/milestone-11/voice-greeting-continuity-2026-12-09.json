@@ -1,0 +1,39 @@
+{
+  "datePacific": "2026-12-09",
+  "feature": "Conversation continuation guidance and greeting provenance",
+  "deployId": "6b190ccdc2b1f220cc99d1ef",
+  "state": "ready",
+  "region": "sfo",
+  "productionUnchanged": true,
+  "build": "m11-e56-continuation-greeting-m11-38-2026-12-09",
+  "browser": {
+    "surface": "Codex internal browser",
+    "exactBuildConfirmed": true,
+    "nativeEnabled": true,
+    "renewable": true,
+    "originalTabPreserved": true,
+    "microphoneStarted": false
+  },
+  "changes": [
+    "Opening-only greeting guidance distinguishes short acknowledgments and internal updates from an actual return",
+    "Explicit participant or instructed script greeting remains allowed",
+    "Monotonic startup claim preserves the existing boolean checkpoint field",
+    "UTC greeting and lifecycle diagnostics include worker start/age and carried greeting state without dialogue",
+    "Separate 64-entry control history survives caption/audio floods and worker checkpoint restore",
+    "Ordered thinking checkpoint marker remains unchanged; no new speech command during transfer"
+  ],
+  "checks": {
+    "fullPassed": 1027,
+    "skipped": 11,
+    "focusedPassed": 28,
+    "typecheck": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "diff": "pass",
+    "deploymentBuild": "pass"
+  },
+  "hostedWrites": 0,
+  "paidProviderChecks": 0,
+  "sourceReference": "https://developers.openai.com/api/reference/resources/live/sideband-websocket",
+  "acceptance": "New owner observation across one renewal pending; exact earlier spontaneous greeting cause remains unproven."
+}

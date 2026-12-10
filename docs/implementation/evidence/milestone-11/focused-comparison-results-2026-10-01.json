@@ -1,0 +1,1442 @@
+{
+  "version": 1,
+  "freezeId": "m11-followup-2026-10-01-v2",
+  "generatedAt": "2026-10-02T05:11:34.398Z",
+  "sourceSha256": "d83a642f0f7ee0214b29e7b76a38a8400d086ac86c889508925708b7ce26f581",
+  "batchCount": 28,
+  "arms": {
+    "development/B": {
+      "attempts": 36,
+      "expectedAttempts": 36,
+      "complete": true,
+      "distinctObserved": 12,
+      "passed": 25,
+      "failed": 8,
+      "unmeasured": 3,
+      "distinctAllThreePass": 7,
+      "distinctAllThreePassInterval": {
+        "lower": 0.3195073356553728,
+        "upper": 0.8067425380947535
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 21,
+        "passRate": 0.6666666666666666,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 7,
+        "invalidProviderOutput": 1,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 6,
+        "canonicalValid": 5,
+        "failed": 1,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 36,
+        "p50": 3619.218499999999,
+        "p95": 6307.641250000001
+      },
+      "latencySuccessful": {
+        "count": 25,
+        "p50": 3329.0800839999993,
+        "p95": 6307.641250000001
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 30,
+        "completionRate": 0.7666666666666667,
+        "latencyAll": {
+          "count": 30,
+          "p50": 3433.340875000001,
+          "p95": 6307.641250000001
+        },
+        "latencySuccessful": {
+          "count": 23,
+          "p50": 3323.8888749999987,
+          "p95": 6307.641250000001
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 36,
+          "p50": 3247.3319580000025,
+          "p95": 5883.216292000005
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 34,
+          "p50": 10.25408299999981,
+          "p95": 46.29108400000405
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 17930,
+        "maximumUnits": 36179,
+        "exact": false,
+        "measuredSuccesses": 14,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 66271,
+        "conservativeUnknownUnits": 0,
+        "units": 66271,
+        "usd": 0.055225833333333335,
+        "usdPerMeasuredSuccess": 0.0022090333333333336,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 6,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 2,
+          "failed": 1,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 3,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-development-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-3",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-6",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-development-6",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-development-7",
+          "repetition": 1,
+          "error": "expected-clarification-missing"
+        },
+        {
+          "caseId": "followup-development-6",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "development/C": {
+      "attempts": 36,
+      "expectedAttempts": 36,
+      "complete": true,
+      "distinctObserved": 12,
+      "passed": 28,
+      "failed": 5,
+      "unmeasured": 3,
+      "distinctAllThreePass": 8,
+      "distinctAllThreePassInterval": {
+        "lower": 0.3906175873976139,
+        "upper": 0.8618821601026385
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 21,
+        "passRate": 0.7619047619047619,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 5,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 6,
+        "canonicalValid": 6,
+        "failed": 0,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 36,
+        "p50": 3597.210207999997,
+        "p95": 4687.1005419999965
+      },
+      "latencySuccessful": {
+        "count": 28,
+        "p50": 3638.3298749999994,
+        "p95": 4687.1005419999965
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 30,
+        "completionRate": 0.8333333333333334,
+        "latencyAll": {
+          "count": 30,
+          "p50": 3334.0097499999974,
+          "p95": 4687.1005419999965
+        },
+        "latencySuccessful": {
+          "count": 25,
+          "p50": 3726.059916,
+          "p95": 4687.1005419999965
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 36,
+          "p50": 3270.610958000001,
+          "p95": 4343.818667
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 36,
+          "p50": 8.105916000000434,
+          "p95": 50.064542000000074
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 8279,
+        "maximumUnits": 21814,
+        "exact": false,
+        "measuredSuccesses": 16,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 30600,
+        "conservativeUnknownUnits": 0,
+        "units": 30600,
+        "usd": 0.0255,
+        "usdPerMeasuredSuccess": 0.0009107142857142856,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 6,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 2,
+          "failed": 1,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 5,
+          "failed": 1,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-development-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-3",
+          "repetition": 2,
+          "error": "wrong-style-value"
+        },
+        {
+          "caseId": "followup-development-6",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "development/D": {
+      "attempts": 36,
+      "expectedAttempts": 36,
+      "complete": true,
+      "distinctObserved": 12,
+      "passed": 30,
+      "failed": 3,
+      "unmeasured": 3,
+      "distinctAllThreePass": 10,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5519636426153274,
+        "upper": 0.9530358523851776
+      },
+      "actions": {
+        "admittedDirectAttempts": 3,
+        "admittedAttemptCoverage": 0.14285714285714285,
+        "attempts": 21,
+        "passRate": 0.8571428571428571,
+        "direct": 3,
+        "fastPathCoverage": 0.14285714285714285
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 3,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 6,
+        "canonicalValid": 6,
+        "failed": 0,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 36,
+        "p50": 4105.167374999999,
+        "p95": 6041.6004170000015
+      },
+      "latencySuccessful": {
+        "count": 30,
+        "p50": 4105.167374999999,
+        "p95": 6041.6004170000015
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 30,
+        "completionRate": 0.9,
+        "latencyAll": {
+          "count": 30,
+          "p50": 4160.58375,
+          "p95": 6041.6004170000015
+        },
+        "latencySuccessful": {
+          "count": 27,
+          "p50": 4160.58375,
+          "p95": 6041.6004170000015
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 35,
+          "p50": 482.481667,
+          "p95": 813.8938330000003
+        },
+        "fallback": {
+          "count": 33,
+          "p50": 3425.2160000000003,
+          "p95": 5133.825458999996
+        },
+        "validationToLocalReload": {
+          "count": 36,
+          "p50": 10.765666999999667,
+          "p95": 47.97149999999965
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 28820,
+        "maximumUnits": 39889,
+        "exact": false,
+        "measuredSuccesses": 18,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 58849,
+        "conservativeUnknownUnits": 0,
+        "units": 58849,
+        "usd": 0.04904083333333333,
+        "usdPerMeasuredSuccess": 0.0016346944444444445,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 6,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "undo": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 3
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 6,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-development-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "development/D-5.6": {
+      "attempts": 36,
+      "expectedAttempts": 36,
+      "complete": true,
+      "distinctObserved": 12,
+      "passed": 27,
+      "failed": 6,
+      "unmeasured": 3,
+      "distinctAllThreePass": 9,
+      "distinctAllThreePassInterval": {
+        "lower": 0.46768966087934005,
+        "upper": 0.9110599603710386
+      },
+      "actions": {
+        "admittedDirectAttempts": 3,
+        "admittedAttemptCoverage": 0.14285714285714285,
+        "attempts": 21,
+        "passRate": 0.7142857142857143,
+        "direct": 3,
+        "fastPathCoverage": 0.14285714285714285
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 6,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 6,
+        "canonicalValid": 6,
+        "failed": 0,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 36,
+        "p50": 4135.034,
+        "p95": 6761.637375
+      },
+      "latencySuccessful": {
+        "count": 27,
+        "p50": 4054.0788749999992,
+        "p95": 6761.637375
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 30,
+        "completionRate": 0.8,
+        "latencyAll": {
+          "count": 30,
+          "p50": 4135.034,
+          "p95": 6761.637375
+        },
+        "latencySuccessful": {
+          "count": 24,
+          "p50": 3938.9110830000027,
+          "p95": 6761.637375
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 34,
+          "p50": 497.73999999999796,
+          "p95": 650.1347079999978
+        },
+        "fallback": {
+          "count": 33,
+          "p50": 3526.860917000001,
+          "p95": 5640.393249999999
+        },
+        "validationToLocalReload": {
+          "count": 36,
+          "p50": 10.432541999999557,
+          "p95": 54.95166700000027
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 54338,
+        "maximumUnits": 82987,
+        "exact": false,
+        "measuredSuccesses": 15,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 106738,
+        "conservativeUnknownUnits": 0,
+        "units": 106738,
+        "usd": 0.08894833333333334,
+        "usdPerMeasuredSuccess": 0.0032943827160493828,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 6,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "undo": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 3
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 3,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-development-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-0",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "followup-development-6",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-development-6",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-development-6",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/B": {
+      "attempts": 48,
+      "expectedAttempts": 48,
+      "complete": true,
+      "distinctObserved": 16,
+      "passed": 39,
+      "failed": 3,
+      "unmeasured": 6,
+      "distinctAllThreePass": 13,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5699064013154177,
+        "upper": 0.9340852122641324
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 24,
+        "passRate": 0.875,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 3,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 12,
+        "canonicalValid": 12,
+        "failed": 0,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 48,
+        "p50": 3032.3111659999995,
+        "p95": 5900.128416
+      },
+      "latencySuccessful": {
+        "count": 39,
+        "p50": 3127.5269160000025,
+        "p95": 5900.674124999998
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 36,
+        "completionRate": 0.9166666666666666,
+        "latencyAll": {
+          "count": 36,
+          "p50": 3032.3111659999995,
+          "p95": 5900.674124999998
+        },
+        "latencySuccessful": {
+          "count": 33,
+          "p50": 2977.1682920000003,
+          "p95": 5900.674124999998
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 48,
+          "p50": 2677.9047500000015,
+          "p95": 5379.400207999999
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 48,
+          "p50": 10.7911249999961,
+          "p95": 48.572541999998066
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 36193,
+        "maximumUnits": 36193,
+        "exact": true,
+        "measuredSuccesses": 21,
+        "usdPerMeasuredSuccess": 0.0014362301587301587,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 94846,
+        "conservativeUnknownUnits": 0,
+        "units": 94846,
+        "usd": 0.07903833333333334,
+        "usdPerMeasuredSuccess": 0.0020266239316239316,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 6,
+          "passed": 6,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 3,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 12,
+          "passed": 12,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/C": {
+      "attempts": 48,
+      "expectedAttempts": 48,
+      "complete": true,
+      "distinctObserved": 16,
+      "passed": 36,
+      "failed": 6,
+      "unmeasured": 6,
+      "distinctAllThreePass": 12,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5050123107060135,
+        "upper": 0.8981809801576265
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 24,
+        "passRate": 0.75,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 6,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 12,
+        "canonicalValid": 12,
+        "failed": 0,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 48,
+        "p50": 3088.2875839999997,
+        "p95": 6436.13925
+      },
+      "latencySuccessful": {
+        "count": 36,
+        "p50": 3327.206374999998,
+        "p95": 6732.594750000004
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 36,
+        "completionRate": 0.8333333333333334,
+        "latencyAll": {
+          "count": 36,
+          "p50": 3386.134458999999,
+          "p95": 6732.594750000004
+        },
+        "latencySuccessful": {
+          "count": 30,
+          "p50": 3429.1981670000005,
+          "p95": 6732.594750000004
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 48,
+          "p50": 2874.978583,
+          "p95": 6112.534749999999
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 48,
+          "p50": 10.454083000000537,
+          "p95": 54.012917000000016
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 17141,
+        "maximumUnits": 17141,
+        "exact": true,
+        "measuredSuccesses": 18,
+        "usdPerMeasuredSuccess": 0.0007935648148148149,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 40022,
+        "conservativeUnknownUnits": 0,
+        "units": 40022,
+        "usd": 0.03335166666666667,
+        "usdPerMeasuredSuccess": 0.0009264351851851852,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 6,
+          "passed": 3,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 3,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 12,
+          "passed": 12,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-held-out-4",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-4",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-4",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/D": {
+      "attempts": 48,
+      "expectedAttempts": 48,
+      "complete": true,
+      "distinctObserved": 16,
+      "passed": 36,
+      "failed": 6,
+      "unmeasured": 6,
+      "distinctAllThreePass": 11,
+      "distinctAllThreePassInterval": {
+        "lower": 0.4440393186673406,
+        "upper": 0.8583556494803894
+      },
+      "actions": {
+        "admittedDirectAttempts": 6,
+        "admittedAttemptCoverage": 0.25,
+        "attempts": 24,
+        "passRate": 0.7916666666666666,
+        "direct": 6,
+        "fastPathCoverage": 0.25
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 6,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 12,
+        "canonicalValid": 11,
+        "failed": 1,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 48,
+        "p50": 3525.7763330000016,
+        "p95": 5659.018167
+      },
+      "latencySuccessful": {
+        "count": 36,
+        "p50": 3313.1015829999997,
+        "p95": 5713.833041999998
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 36,
+        "completionRate": 0.8611111111111112,
+        "latencyAll": {
+          "count": 36,
+          "p50": 3310.7315830000007,
+          "p95": 5713.833041999998
+        },
+        "latencySuccessful": {
+          "count": 31,
+          "p50": 3308.635124999997,
+          "p95": 5713.833041999998
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 45,
+          "p50": 418.5479579999992,
+          "p95": 684.7858340000002
+        },
+        "fallback": {
+          "count": 42,
+          "p50": 2930.7779999999984,
+          "p95": 4743.284000000001
+        },
+        "validationToLocalReload": {
+          "count": 47,
+          "p50": 9.093916999998328,
+          "p95": 65.12649999999849
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 31958,
+        "maximumUnits": 31958,
+        "exact": true,
+        "measuredSuccesses": 19,
+        "usdPerMeasuredSuccess": 0.0014016666666666667,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 63246,
+        "conservativeUnknownUnits": 3226,
+        "units": 66472,
+        "usd": 0.055393333333333336,
+        "usdPerMeasuredSuccess": 0.0015387037037037038,
+        "unsettled": 0,
+        "unknownUsage": 1
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 3
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "undo": {
+          "attempts": 6,
+          "passed": 4,
+          "failed": 2,
+          "unmeasured": 0,
+          "fastPath": 3
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 3,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 12,
+          "passed": 12,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-held-out-5",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-5",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-9",
+          "repetition": 0,
+          "error": "expected-clarification-missing"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/D-5.6": {
+      "attempts": 48,
+      "expectedAttempts": 48,
+      "complete": true,
+      "distinctObserved": 16,
+      "passed": 38,
+      "failed": 4,
+      "unmeasured": 6,
+      "distinctAllThreePass": 12,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5050123107060135,
+        "upper": 0.8981809801576265
+      },
+      "actions": {
+        "admittedDirectAttempts": 6,
+        "admittedAttemptCoverage": 0.25,
+        "attempts": 24,
+        "passRate": 0.875,
+        "direct": 6,
+        "fastPathCoverage": 0.25
+      },
+      "endings": {
+        "endLabelAccuracy": null,
+        "precision": null,
+        "recall": null,
+        "unclassified": 0,
+        "attempts": 0,
+        "passRate": null,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 4,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 12,
+        "canonicalValid": 11,
+        "failed": 1,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 48,
+        "p50": 3332.870667,
+        "p95": 6099.0875000000015
+      },
+      "latencySuccessful": {
+        "count": 38,
+        "p50": 3278.843584,
+        "p95": 6099.0875000000015
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 36,
+        "completionRate": 0.9166666666666666,
+        "latencyAll": {
+          "count": 36,
+          "p50": 3278.843584,
+          "p95": 6099.0875000000015
+        },
+        "latencySuccessful": {
+          "count": 33,
+          "p50": 3214.324541,
+          "p95": 6099.0875000000015
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 47,
+          "p50": 418.41862500000025,
+          "p95": 666.4269999999999
+        },
+        "fallback": {
+          "count": 42,
+          "p50": 2881.238125,
+          "p95": 5242.590000000004
+        },
+        "validationToLocalReload": {
+          "count": 47,
+          "p50": 9.29558299999917,
+          "p95": 51.95508400000108
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 56318,
+        "maximumUnits": 56318,
+        "exact": true,
+        "measuredSuccesses": 21,
+        "usdPerMeasuredSuccess": 0.0022348412698412696,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 101660,
+        "conservativeUnknownUnits": 0,
+        "units": 101660,
+        "usd": 0.08471666666666666,
+        "usdPerMeasuredSuccess": 0.0022293859649122807,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 9,
+          "passed": 9,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 3
+        },
+        "style": {
+          "attempts": 3,
+          "passed": 3,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "layout": {
+          "attempts": 0,
+          "passed": 0,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "undo": {
+          "attempts": 6,
+          "passed": 6,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 3
+        },
+        "transcript": {
+          "attempts": 6,
+          "passed": 3,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 12,
+          "passed": 12,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-7",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "followup-held-out-9",
+          "repetition": 0,
+          "error": "expected-clarification-missing"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    }
+  },
+  "limitations": [
+    "Scenario variants share authored utterances and state; confidence intervals are descriptive, not independent population proof.",
+    "Unmeasured replies do not count as quality passes.",
+    "Fixture construction/projection preparation occurs before the timed request-ready-to-reload proxy; admission/projection markers are readiness boundaries, not measured construction durations.",
+    "Local reload is not hosted persistence or participant render acknowledgment.",
+    "Microphone, speech waiting, farewell and teardown require the preview trial.",
+    "Follow-up saved-artifact cases require specified facts in changed document content; reply-only cases permit prose. Structural/factual checks do not certify writing or design quality.",
+    "Follow-up expectations are authored; ambiguous development wording remains a documented oracle limitation and is not rescored.",
+    "Follow-ups ran serially; local backend timings still exclude acoustic waiting, hosted persistence and participant rendering.",
+    "Follow-up provider errors retain sanitized kind and numeric HTTP status where available; missing status is not evidence of a quota or model-quality cause.",
+    "Comparative latency has uncontrolled cache warmness; cache token counts remain in each batch. Shared development/preview load may affect observations."
+  ]
+}

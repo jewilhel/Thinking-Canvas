@@ -1,0 +1,29 @@
+{
+  "datePacific": "2026-10-23",
+  "previewDeploy": "6adb99570cc770761aa3b25e",
+  "sessionId": "b36a9205-16bd-4c99-8128-f87d4eee98cf",
+  "startedAt": "2026-10-23T17:55:20.929717Z",
+  "endedAt": "2026-10-23T18:06:59.296459Z",
+  "durationSeconds": 698.367,
+  "workerGeneration": 9,
+  "completedTransfers": 8,
+  "lastLeaseStartedAt": "2026-10-23T18:03:33.263044Z",
+  "heartbeatAt": "2026-10-23T18:06:58.513Z",
+  "endReason": "provider_closed",
+  "providerClosedAt": "2026-10-23T18:06:59.130Z",
+  "ownerReport": "So I did another test and talked well beyond 3 to 4 minutes but eventually got this error message",
+  "ownerScreenshot": "Canvas access was lost, so voice has stopped. Renew preview access or sign in again, then start a fresh session. Earlier completed changes still stand.",
+  "acceptance": "failed overall; eight completed ownership transfers verified, acoustic continuity not explicitly reported",
+  "readOnlyBrowserEvidence": [
+    "Opening the authenticated session-status URL in a temporary Codex tab initially redirected to app.netlify.com/edge-access, titled Team protection | Netlify.",
+    "Without entering credentials or changing access policy, the existing Netlify sign-in automatically redirected back to the same status URL. It then returned settled=true, ended=true, finalUsage=true, reason=provider_closed.",
+    "Original canvas tabs and captions were not refreshed or closed."
+  ],
+  "interpretation": "Netlify preview perimeter required renewed access; app session status worked after normal automatic perimeter reauthorization. No exact expired token timestamp was captured, and no credential values were read.",
+  "sourceWeakness": "Workers retain the cookie snapshot from initial invocation and pass it to successors, so a browser-only authorization refresh is not sufficient to update an already-running worker.",
+  "remaining": [
+    "Normal-cadence >=25-minute uninterrupted microphone acceptance pending.",
+    "Preview-perimeter credential lifetime and refresh propagation need handling before declaring arbitrary long-session continuity."
+  ],
+  "changes": "No product code, deployment, schema, access policy or hosted account data changed for this investigation."
+}

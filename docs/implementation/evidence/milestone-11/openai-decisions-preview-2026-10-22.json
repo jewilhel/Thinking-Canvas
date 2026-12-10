@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-22",
+  "deploy_id": "6ada36b592de2284c971e169",
+  "state": "ready",
+  "context": "branch-deploy",
+  "commit_ref": null,
+  "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+  "production_unchanged": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "verification": {
+    "tests_passed": 834,
+    "tests_skipped": 11,
+    "database_checks_passed": 14,
+    "typecheck": true,
+    "lint": true,
+    "build": true,
+    "preview_ui": "19 built-in voice options; reset voice; custom creation disabled"
+  },
+  "native_decisions_enabled": false,
+  "custom_voice_creation_enabled": false,
+  "paid_inference_tested": false,
+  "microphone_tested": false,
+  "hosted_database_written": false
+}

@@ -27,3 +27,15 @@ it("rejects content-bearing and malformed metadata and removes listeners", () =>
   receiveVoiceTaskFailure("canvas", notice);
   expect(listener).toHaveBeenCalledOnce();
 });
+it("delivers content-free access loss even when the failed operation was an internal workflow check", () => {
+  const listener = vi.fn();
+  const unsubscribe = subscribeVoiceTaskFailures(listener);
+  const notice = {
+    sessionId: crypto.randomUUID(),
+    id: "access:check",
+    reason: "access_lost",
+  };
+  receiveVoiceTaskFailure("canvas", notice);
+  expect(listener).toHaveBeenCalledWith("canvas", notice);
+  unsubscribe();
+});

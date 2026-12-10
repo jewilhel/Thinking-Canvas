@@ -1,0 +1,3094 @@
+{
+  "version": 1,
+  "freezeId": "m11-frozen-2026-10-01-v1",
+  "sourceSha256": "f524d1aa5ccbdb3c36f6ce35e06eb67c871d97e33c656c52e1b90ac14a164139",
+  "orderSeed": 11012026,
+  "concurrency": 1,
+  "startedJobs": 280,
+  "totalJobs": 280,
+  "stopped": false,
+  "finishedAt": "2026-10-01T10:46:32.941Z",
+  "outcomes": [
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 9
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-B-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 9
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-C-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 9
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-D-5.6-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 9
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "development",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/development-A-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 9
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-0.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 5,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-5.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 10,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-10.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 15,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-15.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 20,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-20.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 25,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-25.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 30,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-30.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 35,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-35.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 40,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-40.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 45,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-45.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 50,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-50.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 55,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-55.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 60,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-60.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 65,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-65.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 70,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-70.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 75,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-75.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 80,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-80.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 80,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-80.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 80,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-80.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 80,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-80.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 80,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-80.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 85,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-85.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 85,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-85.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 85,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-85.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 85,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-85.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 85,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-85.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 90,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-90.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 90,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-90.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 90,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-90.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 90,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-90.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 90,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-90.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 95,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-95.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 95,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-95.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 95,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-95.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 95,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-95.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 95,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-95.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 100,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-100.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 100,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-100.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 100,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-100.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 100,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-100.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 100,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-100.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 105,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-105.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 105,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-105.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 105,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-105.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 105,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-105.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 105,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-105.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 110,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-110.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 110,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-110.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 110,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-110.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 110,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-110.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 110,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-110.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 115,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-115.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 115,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-115.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 115,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-115.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 115,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-115.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 115,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-115.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 120,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-120.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 120,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-120.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 120,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-120.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 120,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-120.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 120,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-120.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 125,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-125.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 125,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-125.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 125,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-125.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 125,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-125.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 125,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-125.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 10
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 130,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-130.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 130,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-130.json"
+      },
+      "state": "retained",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 130,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-130.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 130,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-130.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 130,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-130.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 8
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 135,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-135.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 135,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-135.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 135,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-135.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 135,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-135.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 135,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-135.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 140,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-140.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 140,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-140.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 140,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-140.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 140,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-140.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 140,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-140.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 145,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-145.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 145,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-145.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 145,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-145.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 145,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-145.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 145,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-145.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 150,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-150.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 150,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-150.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 150,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-150.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 150,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-150.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 150,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-150.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 155,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-155.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 155,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-155.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 155,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-155.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 155,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-155.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 155,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-155.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 160,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-160.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 2
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 160,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-160.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 160,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-160.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 160,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-160.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 160,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-160.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 165,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-165.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 165,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-165.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 165,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-165.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 165,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-165.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 165,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-165.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 170,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-170.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 170,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-170.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 170,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-170.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 170,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-170.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 170,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-170.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 175,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-175.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 175,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-175.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 175,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-175.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 175,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-175.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 175,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-175.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 180,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-180.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 180,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-180.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 180,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-180.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 180,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-180.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 180,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-180.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 185,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-185.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 185,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-185.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 185,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-185.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 185,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-185.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 12
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 185,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-185.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 190,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-190.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 190,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-190.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 7
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 190,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-190.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 190,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-190.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 190,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-190.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 9
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 195,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-5.6-195.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 195,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-D-195.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 195,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-B-195.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "A",
+        "split": "held-out",
+        "offset": 195,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-A-195.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 9
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 195,
+        "output": "docs/implementation/evidence/milestone-11/frozen-2026-10-01/held-out-C-195.json"
+      },
+      "state": "settled",
+      "attempted": 15,
+      "failed": 0
+    }
+  ],
+  "unstarted": []
+}

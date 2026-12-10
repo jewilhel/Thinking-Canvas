@@ -1,0 +1,42 @@
+{
+  "deployment": {
+    "id": "6ac48f59af93e66e513bd147",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "promptVersion": "m11-13",
+  "sourceState": "dirty local branch, no exact-head CI qualification",
+  "sourceSha256": {
+    "src/ai/jev-primary-gateway.ts": "867b2100b894a98c70368f164798fc3da48611542dac9f361ea674e72380c83b",
+    "src/ai/jev-primary-gateway.test.ts": "4b5468cb05ad22b2174cdc3bd2c64749067dd8bede81f6a031a8db0e06fd84de",
+    "src/ai/jev-config.ts": "acc88ecdfd67f6b20402c533ae8ef32d52567d0f0719214933dab028d0c97676",
+    "src/ai/openai-primary-ai-gateway.ts": "39cd8409afe6474f0f9795a649c4675f26c3e7bf5b3e4b4194fb6b8faa2a32e1",
+    "src/ai/trusted-execution.test.ts": "7417296d1764f485e266d97116fa5bde7be1dae525a62d7c6a9f08e4e5b1c912",
+    "scripts/diagnose-jev-palette.mts": "908b04a6d212464fd4381c414eee4493379446eaba1585d5efcb87bcda50d87d"
+  },
+  "checks": {
+    "focusedTests": 46,
+    "types": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "whitespace": "pass",
+    "deployBuild": "pass"
+  },
+  "browser": {
+    "loaded": true,
+    "savedSequence": 35,
+    "voiceOff": true,
+    "screenshot": "palette-preview-ready-2026-10-05.png"
+  },
+  "microphonePaletteAcceptance": "pending",
+  "paidDiagnostic": "palette-named-target-diagnostic-m11-13-2026-10-05.json"
+}

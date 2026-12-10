@@ -1,0 +1,50 @@
+{
+  "selectedObjectIds": [
+    "bba081aa-8ff5-42fc-9732-2c237b3fd2e1"
+  ],
+  "runs": [
+    {
+      "runId": "373d9025-fc93-4d40-8a35-6e4d033d74a3",
+      "taskId": "712b00b9-8e1e-46e2-abe1-27407619ea23",
+      "model": "gpt-5.6-luna",
+      "providerLatencyMs": 4305,
+      "status": "completed",
+      "errorCode": null,
+      "toolName": "stage_canvas_changes",
+      "outcome": "succeeded",
+      "affectedObjectIds": [
+        "bba081aa-8ff5-42fc-9732-2c237b3fd2e1"
+      ]
+    },
+    {
+      "runId": "cfae3863-75ff-4d72-9e46-a6a39e58afa2",
+      "taskId": "72fc7bd9-fce3-4c2c-8c32-97e621a7340a",
+      "model": "jev-1.13.0",
+      "providerLatencyMs": 237,
+      "status": "completed",
+      "errorCode": null,
+      "toolName": null,
+      "outcome": null,
+      "affectedObjectIds": null
+    },
+    {
+      "runId": "94e3bf96-7b77-4f65-953d-3df68c34648e",
+      "taskId": "81ce212d-7b96-4b49-ad33-d84ff08432cd",
+      "model": "gpt-5.6-luna",
+      "providerLatencyMs": 4249,
+      "status": "completed",
+      "errorCode": null,
+      "toolName": null,
+      "outcome": null,
+      "affectedObjectIds": null
+    }
+  ],
+  "transactions": [
+    {
+      "id": "b387f4d7-f28f-4130-afa2-59dc58705784",
+      "activationSequence": 62,
+      "undoSequence": 63,
+      "undoConflicts": []
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "manifest": {
+    "version": 1,
+    "arm": "C",
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-1",
+    "thresholdVersion": "m11-development-1",
+    "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "workspaceDiffSha256": "1c9d07895200a653c6c451b7731890eae2d104684df8263804b3a37274e8632e",
+    "fixtureCount": 7,
+    "repetitions": 1,
+    "batchCents": 100,
+    "fixtureSet": "historical-seven-ending-regressions-with-routing-labels",
+    "qualification": false,
+    "pricingDate": "2026-09-29"
+  },
+  "batchId": "b6610859-9fc2-4950-ab71-0b0fd7d2cdee",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 740,
+      "chargedUnits": 347,
+      "settled": true,
+      "conservativeUnits": 347
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 762,
+      "chargedUnits": 113,
+      "settled": true,
+      "conservativeUnits": 113
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 737,
+      "chargedUnits": 124,
+      "settled": true,
+      "conservativeUnits": 124
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 744,
+      "chargedUnits": 153,
+      "settled": true,
+      "conservativeUnits": 153
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 745,
+      "chargedUnits": 112,
+      "settled": true,
+      "conservativeUnits": 112
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 725,
+      "chargedUnits": 119,
+      "settled": true,
+      "conservativeUnits": 119
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 722,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    }
+  ],
+  "rows": [
+    {
+      "fixtureId": 0,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": false,
+      "latencyMs": 6411.02675,
+      "fallback": true
+    },
+    {
+      "fixtureId": 1,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2320.2772080000004,
+      "fallback": true
+    },
+    {
+      "fixtureId": 2,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 1856.0842919999996,
+      "fallback": true
+    },
+    {
+      "fixtureId": 3,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2867.3362909999996,
+      "fallback": true
+    },
+    {
+      "fixtureId": 4,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2290.216042000002,
+      "fallback": true
+    },
+    {
+      "fixtureId": 5,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": true,
+      "latencyMs": 5011.1183329999985,
+      "fallback": true
+    },
+    {
+      "fixtureId": 6,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": true,
+      "latencyMs": 1990.1303340000013,
+      "fallback": true
+    }
+  ],
+  "summary": {
+    "expectedAttempts": 7,
+    "attempted": 7,
+    "successful": 6,
+    "failures": 1,
+    "latency": {
+      "count": 7,
+      "p50": 2320.2772080000004,
+      "p95": 6411.02675
+    }
+  }
+}

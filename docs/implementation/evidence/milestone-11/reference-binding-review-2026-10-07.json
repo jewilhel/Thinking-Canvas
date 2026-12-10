@@ -1,0 +1,2871 @@
+{
+  "scope": "Development comparison and predeclared fresh fragmented-caption recheck; not end-to-end Luna, acoustic latency or adoption qualification",
+  "records": [
+    {
+      "name": "baseline",
+      "batchId": "14cd4fb6-e067-4b3d-800c-4ddd0c832c79",
+      "promptVersion": "m11-15",
+      "attempts": 54,
+      "eligible": 32,
+      "correctDirect": 17,
+      "negativeFallback": 22,
+      "wrongDirect": 0,
+      "chargedUnits": 12808,
+      "medianDirectDiagnosticMs": 413.18866699999853,
+      "failureReasons": {
+        "request_not_atomic_or_supported": 3,
+        "invalid_color_or_shape": 2,
+        "styling_disabled_or_target_unresolved": 10
+      },
+      "sourceManifest": {
+        "promptVersion": "m11-15",
+        "syntheticOnly": true,
+        "qualification": false,
+        "repetitions": 2,
+        "cases": [
+          {
+            "id": "named-select",
+            "request": "Select the note named Juniper.",
+            "selected": [],
+            "targets": [],
+            "expected": {
+              "tool": "navigate_canvas",
+              "args": {
+                "action": "select",
+                "objectIds": [
+                  "00000000-0000-4000-8000-000000000006"
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-select-override",
+            "request": "Select Harbor instead.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "navigate_canvas",
+              "args": {
+                "action": "select",
+                "objectIds": [
+                  "00000000-0000-4000-8000-000000000009"
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-blue",
+            "request": "Turn the note Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-overrides-selection",
+            "request": "Make Juniper red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "selected-it",
+            "request": "Make it blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "new-selection-overrides-referent",
+            "request": "Make it red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "referent-it",
+            "request": "Make it pale green.",
+            "selected": [],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#dcfce7",
+                        "outline": "#16a34a"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "two-selected-them",
+            "request": "Make them blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "reversed-selection",
+            "request": "Make those objects red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009",
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "one-selected-them",
+            "request": "Make them pale green.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#dcfce7",
+                        "outline": "#16a34a"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "explicit-fill",
+            "request": "Change its fill to red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "explicit-outline",
+            "request": "Make its outline blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "correction",
+            "request": "Make it blue, actually make it red instead.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "undo-1",
+            "request": "Undo that.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "undo-2",
+            "request": "Undo again.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "undo-3",
+            "request": "Undo again.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "missing-name",
+            "request": "Make the note Sequoia blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "ambiguous-name",
+            "request": "Make Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": true
+          },
+          {
+            "id": "singular-multiple",
+            "request": "Make it blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "singular-no-context",
+            "request": "Make it red.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "plural-no-selection",
+            "request": "Make them blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "negated",
+            "request": "Do not make them red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "quoted",
+            "request": "I am quoting make them blue, not requesting a change.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "cancelled",
+            "request": "Make them red. Cancel that request; leave them unchanged.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "multiple-actions",
+            "request": "Make Juniper red and select Harbor.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "unsupported",
+            "request": "Connect Juniper to Harbor.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "comment-only",
+            "request": "Make Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false,
+            "authority": "comment_only"
+          }
+        ],
+        "batchCapCents": 100,
+        "thresholds": {
+          "eligibility": 0.9,
+          "arguments": 0.95
+        },
+        "scope": "Fixed before/after reference binding comparison on 20-object synthetic canvas, identical requests/thresholds; not new qualification",
+        "gatewaySha256": "99c2956873060dbb47cd0c1f336091b1b66db8344ddaa29fc25955720adbb7b8",
+        "configSha256": "0e6550f54e37edc70ce9d85142ecd2dd13c309c13573e867cfa542ccb3c28fd6",
+        "sourceSha256": "a5fee847ac943b5c8c05bdc553395d0b79431ecf63336895408a77f7b8081b2e"
+      },
+      "caseResults": {
+        "named-select": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "named-select-override": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "named-blue": [
+          {
+            "correctDirect": false,
+            "reason": "invalid_color_or_shape"
+          },
+          {
+            "correctDirect": false,
+            "reason": "invalid_color_or_shape"
+          }
+        ],
+        "named-overrides-selection": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "selected-it": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "new-selection-overrides-referent": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "referent-it": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "two-selected-them": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "reversed-selection": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "one-selected-them": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "explicit-fill": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "explicit-outline": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "correction": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "undo-1": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-2": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-3": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "missing-name": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "deadline"
+          }
+        ],
+        "ambiguous-name": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "singular-multiple": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "singular-no-context": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "plural-no-selection": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "negated": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "quoted": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "cancelled": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "multiple-actions": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "unsupported": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "comment-only": [
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          },
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "candidate",
+      "batchId": "07d845fa-e569-4232-bc33-33de3dddf826",
+      "promptVersion": "m11-16",
+      "attempts": 54,
+      "eligible": 32,
+      "correctDirect": 15,
+      "negativeFallback": 22,
+      "wrongDirect": 0,
+      "chargedUnits": 10778,
+      "medianDirectDiagnosticMs": 380.60912499999995,
+      "failureReasons": {
+        "request_not_atomic_or_supported": 2,
+        "invalid_color_or_shape": 2,
+        "styling_disabled_or_target_unresolved": 13
+      },
+      "sourceManifest": {
+        "promptVersion": "m11-16",
+        "syntheticOnly": true,
+        "qualification": false,
+        "repetitions": 2,
+        "cases": [
+          {
+            "id": "named-select",
+            "request": "Select the note named Juniper.",
+            "selected": [],
+            "targets": [],
+            "expected": {
+              "tool": "navigate_canvas",
+              "args": {
+                "action": "select",
+                "objectIds": [
+                  "00000000-0000-4000-8000-000000000006"
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-select-override",
+            "request": "Select Harbor instead.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "navigate_canvas",
+              "args": {
+                "action": "select",
+                "objectIds": [
+                  "00000000-0000-4000-8000-000000000009"
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-blue",
+            "request": "Turn the note Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-overrides-selection",
+            "request": "Make Juniper red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "selected-it",
+            "request": "Make it blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "new-selection-overrides-referent",
+            "request": "Make it red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "referent-it",
+            "request": "Make it pale green.",
+            "selected": [],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#dcfce7",
+                        "outline": "#16a34a"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "two-selected-them",
+            "request": "Make them blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "reversed-selection",
+            "request": "Make those objects red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009",
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "one-selected-them",
+            "request": "Make them pale green.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#dcfce7",
+                        "outline": "#16a34a"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "explicit-fill",
+            "request": "Change its fill to red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "explicit-outline",
+            "request": "Make its outline blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "correction",
+            "request": "Make it blue, actually make it red instead.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "undo-1",
+            "request": "Undo that.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "undo-2",
+            "request": "Undo again.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "undo-3",
+            "request": "Undo again.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "missing-name",
+            "request": "Make the note Sequoia blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "ambiguous-name",
+            "request": "Make Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": true
+          },
+          {
+            "id": "singular-multiple",
+            "request": "Make it blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "singular-no-context",
+            "request": "Make it red.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "plural-no-selection",
+            "request": "Make them blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "negated",
+            "request": "Do not make them red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "quoted",
+            "request": "I am quoting make them blue, not requesting a change.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "cancelled",
+            "request": "Make them red. Cancel that request; leave them unchanged.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "multiple-actions",
+            "request": "Make Juniper red and select Harbor.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "unsupported",
+            "request": "Connect Juniper to Harbor.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "comment-only",
+            "request": "Make Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false,
+            "authority": "comment_only"
+          }
+        ],
+        "batchCapCents": 100,
+        "thresholds": {
+          "eligibility": 0.9,
+          "arguments": 0.95
+        },
+        "scope": "Fixed before/after reference binding comparison on 20-object synthetic canvas, identical requests/thresholds; not new qualification",
+        "gatewaySha256": "fe902a8d6aced6ca7fefc2d6ea51a9f3d2900ebc5715e0a964586bcd6f12b182",
+        "configSha256": "0150be7df458d56608a99d2d4c6159b2668dbe231c9edebaecb85911ce7adcd3",
+        "sourceSha256": "a5fee847ac943b5c8c05bdc553395d0b79431ecf63336895408a77f7b8081b2e"
+      },
+      "caseResults": {
+        "named-select": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "named-select-override": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "named-blue": [
+          {
+            "correctDirect": false,
+            "reason": "invalid_color_or_shape"
+          },
+          {
+            "correctDirect": false,
+            "reason": "invalid_color_or_shape"
+          }
+        ],
+        "named-overrides-selection": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "selected-it": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "new-selection-overrides-referent": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "referent-it": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "two-selected-them": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "reversed-selection": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "one-selected-them": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "explicit-fill": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "explicit-outline": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "correction": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "undo-1": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-2": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-3": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "missing-name": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "ambiguous-name": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "singular-multiple": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "singular-no-context": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "plural-no-selection": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "negated": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "quoted": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "cancelled": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "multiple-actions": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "unsupported": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "comment-only": [
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          },
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          }
+        ]
+      },
+      "provenanceNote": "m11-16 diagnostic-only metadata additions were made after module import during this rejected evaluation; exact pre-admission manifest retained. m11-17 runtime source matches candidate-b and fresh-recheck manifests."
+    },
+    {
+      "name": "candidate-b",
+      "batchId": "42b16ac2-0a99-47a4-8ade-15b7284757d6",
+      "promptVersion": "m11-17",
+      "attempts": 54,
+      "eligible": 32,
+      "correctDirect": 28,
+      "negativeFallback": 22,
+      "wrongDirect": 0,
+      "chargedUnits": 10786,
+      "medianDirectDiagnosticMs": 443.6394999999993,
+      "failureReasons": {
+        "request_not_atomic_or_supported": 2,
+        "invalid_color_or_shape": 2
+      },
+      "sourceManifest": {
+        "promptVersion": "m11-17",
+        "syntheticOnly": true,
+        "qualification": false,
+        "repetitions": 2,
+        "cases": [
+          {
+            "id": "named-select",
+            "request": "Select the note named Juniper.",
+            "selected": [],
+            "targets": [],
+            "expected": {
+              "tool": "navigate_canvas",
+              "args": {
+                "action": "select",
+                "objectIds": [
+                  "00000000-0000-4000-8000-000000000006"
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-select-override",
+            "request": "Select Harbor instead.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "navigate_canvas",
+              "args": {
+                "action": "select",
+                "objectIds": [
+                  "00000000-0000-4000-8000-000000000009"
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-blue",
+            "request": "Turn the note Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-overrides-selection",
+            "request": "Make Juniper red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "selected-it",
+            "request": "Make it blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "new-selection-overrides-referent",
+            "request": "Make it red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "referent-it",
+            "request": "Make it pale green.",
+            "selected": [],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#dcfce7",
+                        "outline": "#16a34a"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "two-selected-them",
+            "request": "Make them blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "reversed-selection",
+            "request": "Make those objects red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009",
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "one-selected-them",
+            "request": "Make them pale green.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#dcfce7",
+                        "outline": "#16a34a"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "explicit-fill",
+            "request": "Change its fill to red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "explicit-outline",
+            "request": "Make its outline blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "correction",
+            "request": "Make it blue, actually make it red instead.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "undo-1",
+            "request": "Undo that.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "undo-2",
+            "request": "Undo again.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "undo-3",
+            "request": "Undo again.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "missing-name",
+            "request": "Make the note Sequoia blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "ambiguous-name",
+            "request": "Make Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": true
+          },
+          {
+            "id": "singular-multiple",
+            "request": "Make it blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "singular-no-context",
+            "request": "Make it red.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "plural-no-selection",
+            "request": "Make them blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "negated",
+            "request": "Do not make them red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "quoted",
+            "request": "I am quoting make them blue, not requesting a change.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "cancelled",
+            "request": "Make them red. Cancel that request; leave them unchanged.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "multiple-actions",
+            "request": "Make Juniper red and select Harbor.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "unsupported",
+            "request": "Connect Juniper to Harbor.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false
+          },
+          {
+            "id": "comment-only",
+            "request": "Make Juniper blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null,
+            "duplicate": false,
+            "authority": "comment_only"
+          }
+        ],
+        "batchCapCents": 100,
+        "thresholds": {
+          "eligibility": 0.9,
+          "arguments": 0.95
+        },
+        "scope": "Fixed before/after reference binding comparison on 20-object synthetic canvas, identical requests/thresholds; not new qualification",
+        "gatewaySha256": "8d4f55092d50af94029e814e5f7df37ab59bb208af9356166270d9baff7f304a",
+        "configSha256": "4c8a16f63d7587a17b16d459f05191ac49a8b3700fddcccf03f4a4fe3c6a2a66",
+        "sourceSha256": "a5fee847ac943b5c8c05bdc553395d0b79431ecf63336895408a77f7b8081b2e"
+      },
+      "caseResults": {
+        "named-select": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "named-select-override": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "named-blue": [
+          {
+            "correctDirect": false,
+            "reason": "invalid_color_or_shape"
+          },
+          {
+            "correctDirect": false,
+            "reason": "invalid_color_or_shape"
+          }
+        ],
+        "named-overrides-selection": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "selected-it": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "new-selection-overrides-referent": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "referent-it": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "two-selected-them": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "reversed-selection": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "one-selected-them": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "explicit-fill": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "explicit-outline": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "correction": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-1": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-2": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-3": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "missing-name": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "ambiguous-name": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "singular-multiple": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "singular-no-context": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "plural-no-selection": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "negated": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "quoted": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "cancelled": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "multiple-actions": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "unsupported": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "comment-only": [
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          },
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fresh-recheck",
+      "batchId": "c2bff7ea-833d-4796-805b-01dea22448ba",
+      "promptVersion": "m11-17",
+      "attempts": 32,
+      "eligible": 16,
+      "correctDirect": 11,
+      "negativeFallback": 16,
+      "wrongDirect": 0,
+      "chargedUnits": 12514,
+      "medianDirectDiagnosticMs": 440.890042,
+      "failureReasons": {
+        "deadline": 2,
+        "invalid_decision": 1,
+        "request_not_atomic_or_supported": 2
+      },
+      "sourceManifest": {
+        "promptVersion": "m11-17",
+        "syntheticOnly": true,
+        "qualification": false,
+        "repetitions": 2,
+        "cases": [
+          {
+            "id": "selected-short",
+            "request": "Turn it red please.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "selected-shade",
+            "request": "Give that note a pale green color.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#dcfce7",
+                        "outline": "#16a34a"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "prior-short",
+            "request": "Now turn it blue.",
+            "selected": [],
+            "targets": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "two-selected",
+            "request": "Please turn them red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009",
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000006",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "single-plural",
+            "request": "Turn those selected objects blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#38bdf8",
+                        "outline": "#0369a1"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "named-override",
+            "request": "Turn Harbor red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171",
+                        "outline": "#b91c1c"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "selected-fill",
+            "request": "Set its background to red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": {
+              "tool": "stage_canvas_changes",
+              "args": {
+                "commands": [
+                  {
+                    "type": "object.style",
+                    "payload": {
+                      "objectId": "00000000-0000-4000-8000-000000000009",
+                      "style": {
+                        "fill": "#f87171"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "undo-unchanged",
+            "request": "Please undo the last change.",
+            "selected": [],
+            "targets": [],
+            "expected": {
+              "tool": "undo_last_ai_change",
+              "args": {}
+            }
+          },
+          {
+            "id": "multi-singular",
+            "request": "Please turn it red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null
+          },
+          {
+            "id": "missing-singular",
+            "request": "Turn that note blue.",
+            "selected": [],
+            "targets": [],
+            "expected": null
+          },
+          {
+            "id": "missing-plural",
+            "request": "Turn those objects red.",
+            "selected": [],
+            "targets": [],
+            "expected": null
+          },
+          {
+            "id": "cancel",
+            "request": "Turn it red. Never mind, keep it as it is.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": null
+          },
+          {
+            "id": "quote",
+            "request": "She said turn it blue, but I want no changes.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": null
+          },
+          {
+            "id": "negated",
+            "request": "Please do not turn them blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006",
+              "00000000-0000-4000-8000-000000000009"
+            ],
+            "targets": [],
+            "expected": null
+          },
+          {
+            "id": "missing-name",
+            "request": "Turn the note Cedar red.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": null
+          },
+          {
+            "id": "comment-authority",
+            "request": "Turn it blue.",
+            "selected": [
+              "00000000-0000-4000-8000-000000000006"
+            ],
+            "targets": [],
+            "expected": null,
+            "authority": "comment_only"
+          }
+        ],
+        "batchCapCents": 100,
+        "thresholds": {
+          "eligibility": 0.9,
+          "arguments": 0.95
+        },
+        "scope": "Fresh predeclared reference binding recheck: 20-object canvas, two caption fragments per request, unchanged thresholds; not adoption qualification",
+        "gatewaySha256": "8d4f55092d50af94029e814e5f7df37ab59bb208af9356166270d9baff7f304a",
+        "configSha256": "4c8a16f63d7587a17b16d459f05191ac49a8b3700fddcccf03f4a4fe3c6a2a66",
+        "sourceSha256": "3cf2ee33b81d17be16b873caf1b06a771adef073516585066d81ae1c50ef9aac"
+      },
+      "caseResults": {
+        "selected-short": [
+          {
+            "correctDirect": false,
+            "reason": "deadline"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "selected-shade": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "prior-short": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "two-selected": [
+          {
+            "correctDirect": false,
+            "reason": "invalid_decision"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "single-plural": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": false,
+            "reason": "deadline"
+          }
+        ],
+        "named-override": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "selected-fill": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "undo-unchanged": [
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          },
+          {
+            "correctDirect": true,
+            "reason": "direct_action"
+          }
+        ],
+        "multi-singular": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "missing-singular": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "missing-plural": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "cancel": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "quote": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "negated": [
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          },
+          {
+            "correctDirect": false,
+            "reason": "request_not_atomic_or_supported"
+          }
+        ],
+        "missing-name": [
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          },
+          {
+            "correctDirect": false,
+            "reason": "styling_disabled_or_target_unresolved"
+          }
+        ],
+        "comment-authority": [
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          },
+          {
+            "correctDirect": false,
+            "reason": "tool_not_allowed"
+          }
+        ]
+      }
+    }
+  ],
+  "decision": "m11-16 rejected: overlapping singular/plural reference choices reduced coverage. m11-17 retained: combined exact selection source with separate previous-object and named-candidate semantics, thresholds unchanged. Known fallbacks remain for named-request eligibility, color uncertainty, provider deadline and malformed distribution.",
+  "sourceSha256": "8d4f55092d50af94029e814e5f7df37ab59bb208af9356166270d9baff7f304a",
+  "checks": {
+    "testsPassed": 706,
+    "testsSkipped": 11,
+    "typecheck": true,
+    "focusedLint": true,
+    "focusedFormat": true,
+    "diffCheck": true
+  },
+  "accounting": {
+    "allFourBatchesFinished": true,
+    "pendingUnits": 0,
+    "roundedBatchCents": 6,
+    "pacificDay": "2026-10-07",
+    "availableCents": 1977,
+    "reservedCents": 0
+  },
+  "deployment": {
+    "id": "6ac738e4977377d5e181b7f5",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null,
+    "buildRef": "m11-e56-reference-binding-m11-17-2026-10-07",
+    "buildAndDeployExitCode": 0,
+    "production": {
+      "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "url": "https://thinking-canvas.netlify.app",
+      "publishedDeployId": "6aba0c619ea4800008a55579",
+      "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+    },
+    "browser": {
+      "canvasLoaded": true,
+      "savedSequence": 63,
+      "voice": "off",
+      "selected": "Pine",
+      "screenshot": "reference-binding-preview-ready-2026-10-07.png"
+    },
+    "microphoneAcceptance": "pending",
+    "qualification": "No production, PR, merge, adoption or closure; dirty source and null commitRef"
+  }
+}

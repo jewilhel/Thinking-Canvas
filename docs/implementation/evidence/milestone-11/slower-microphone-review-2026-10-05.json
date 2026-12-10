@@ -1,0 +1,349 @@
+{
+  "recordedOn": "2026-10-05",
+  "deployId": "6ac3c0d17e293b081f4d0f31",
+  "promptVersion": "m11-10",
+  "sessionId": "b943d673-87a0-4cff-a782-157e727e985f",
+  "sessionStartedAt": "2026-10-05T17:55:03.462156Z",
+  "sessionEndedAt": "2026-10-05T17:56:31.146349Z",
+  "sessionEndReason": "conversation_finished",
+  "backendUsageFinal": true,
+  "participantReport": "Felt slower overall; cause uncertain to participant",
+  "perceivedSpeedAcceptance": "not accepted",
+  "canvasRuns": [
+    {
+      "taskId": "2b758f4b-fb1b-4a82-91d4-2ffaf199b903",
+      "runId": "6bd2a890-806e-4d99-80f8-80b9be705c02",
+      "providerLatencyMs": 3919,
+      "model": "gpt-5.6-luna",
+      "status": "completed"
+    },
+    {
+      "taskId": "c04e8415-b1f2-4920-9db7-2e444aa4c3f6",
+      "runId": "e300a16d-2eb9-44a6-a275-c3bb632cfcf3",
+      "providerLatencyMs": 3565,
+      "model": "gpt-5.6-luna",
+      "status": "completed"
+    },
+    {
+      "taskId": "b7e43113-1073-4b8d-989d-1cd56775513a",
+      "runId": "6025270c-b13c-4bdf-b289-71cb5e1ec5e5",
+      "providerLatencyMs": 4025,
+      "model": "gpt-5.6-luna",
+      "status": "completed"
+    },
+    {
+      "taskId": "44894327-729d-4a94-ad82-bbed3c0f3a67",
+      "runId": "f651f42c-1278-4f48-9afe-6bf14f06881c",
+      "providerLatencyMs": 2538,
+      "model": "gpt-5.6-luna",
+      "status": "completed"
+    }
+  ],
+  "sanitizedEvents": [
+    {
+      "timestamp": "2026-10-05T17:55:25.613Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "2b758f4b-fb1b-4a82-91d4-2ffaf199b903",
+      "durationMs": 274
+    },
+    {
+      "timestamp": "2026-10-05T17:55:30.329Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 445.772019
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 961.9540589999997
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 1072.824607999999
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 1479.5287119999994
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 1560.307929999999
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1599.722195000002
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 1731.0132310000008
+        },
+        {
+          "phase": "fallback_start",
+          "elapsedMs": 2320.858811000002
+        },
+        {
+          "phase": "fallback_end",
+          "elapsedMs": 5837.892411000001
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 5935.348467
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 5936.107524999999
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 6392.882278000001
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T17:55:35.125Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 1002.0977520000015
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 1228.3437630000044
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 4335.691232000005
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T17:55:38.054Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "c04e8415-b1f2-4920-9db7-2e444aa4c3f6",
+      "durationMs": 387
+    },
+    {
+      "timestamp": "2026-10-05T17:55:42.398Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 573.375463000004
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 1125.644693000002
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 1375.6830350000018
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 1701.7703880000045
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 1784.3980819999997
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1837.611616000002
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 1938.2467710000055
+        },
+        {
+          "phase": "fallback_start",
+          "elapsedMs": 2490.7259820000036
+        },
+        {
+          "phase": "fallback_end",
+          "elapsedMs": 5794.5843740000055
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 5894.408789000001
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 5895.035938000001
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 6430.620811000001
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T17:55:44.417Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "b7e43113-1073-4b8d-989d-1cd56775513a",
+      "durationMs": 255
+    },
+    {
+      "timestamp": "2026-10-05T17:55:49.893Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 535.7693329999965
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 922.5977480000001
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 1014.1082859999951
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 1365.0360660000006
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 1408.8641209999987
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1428.3139989999981
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 1541.9517980000019
+        },
+        {
+          "phase": "fallback_start",
+          "elapsedMs": 1947.5899999999965
+        },
+        {
+          "phase": "fallback_end",
+          "elapsedMs": 5711.187554999997
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 5823.186742999998
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 5823.597994999996
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 7089.076938999999
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T17:55:53.576Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 429.3091910000003
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 547.4525649999996
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3266.134548000002
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T17:55:58.984Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 382.47307400000136
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 502.54139600000053
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3676.9413540000023
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T17:56:03.990Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "44894327-729d-4a94-ad82-bbed3c0f3a67",
+      "durationMs": 262
+    },
+    {
+      "timestamp": "2026-10-05T17:56:08.149Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 377.1429320000025
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 762.6400670000003
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 999.6774509999959
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 1393.8478709999908
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 1457.2878249999922
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1461.7203679999948
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 1561.5543479999906
+        },
+        {
+          "phase": "fallback_start",
+          "elapsedMs": 1957.2419070000033
+        },
+        {
+          "phase": "fallback_end",
+          "elapsedMs": 4275.7523019999935
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 4364.230528
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 4364.631085000001
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 5665.420493999991
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No acoustic utterance-end or browser-render timing",
+    "No controlled paired comparison; earlier accepted trial had different operations",
+    "Completed server runs do not establish participant functional acceptance",
+    "Eligibility falls below gate; exact probability and payload not retained in hosted logs",
+    "No credentials, transcript text, request wording or raw provider payload stored"
+  ],
+  "findings": {
+    "directJevCanvasRuns": 0,
+    "canvasRuns": 4,
+    "jevDeclineReason": "request_not_atomic_or_supported",
+    "jevAttemptDurationMs": [274, 387, 255, 262],
+    "serverWorkflowPersistenceMs": [
+      6392.882278, 6430.620811, 7089.076939, 5665.420494
+    ],
+    "stateReconstructionMs": [80.779218, 82.627694, 43.828055, 63.439954]
+  },
+  "nextScope": "Validate routing on representative timestamped live-context synthetic replays; prioritize provider escalation and round trips over reconstruction CPU; no additional participant trial yet"
+}

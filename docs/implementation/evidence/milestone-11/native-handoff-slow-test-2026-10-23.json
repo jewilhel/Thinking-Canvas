@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-23",
+  "ownerReport": {
+    "colorSeconds": 8,
+    "undoSeconds": 6
+  },
+  "browser": {
+    "tab": "21",
+    "latestSessionId": "2ebfdb13-d26a-4342-bffa-6adb844dec15",
+    "latestConversationLocal": "2026-10-23 13:03:19 America/Los_Angeles",
+    "priorConversationLocal": "2026-10-23 13:01:40 America/Los_Angeles",
+    "originalTabsPreserved": ["11", "13"],
+    "nativeHandoffArrivalEvents": 0,
+    "latestTiming": {
+      "colorLastCaptionMs": 13004.2,
+      "colorRenderOpportunityMs": 24318.8,
+      "undoLastCaptionMs": 30317.5,
+      "undoRenderOpportunityMs": 40834.0
+    },
+    "captionIsNotAcousticSpeechEnd": true
+  },
+  "hostedReadOnlyEvidence": {
+    "latestSessionNativeEvaluations": 0,
+    "priorSessionId": "6591a197-035b-4692-8a5f-ebc9c8704278",
+    "priorSessionNativeEvaluations": 1,
+    "latestColorTask": {
+      "id": "9413c9a2-3e8c-4fef-9535-8ea68111dcb9",
+      "route": "control:canvas-observer",
+      "createdAt": "2026-10-23T20:03:37.286455Z",
+      "finishedAt": "2026-10-23T20:03:43.927840Z",
+      "durationSeconds": 6.641385,
+      "inputTokens": 59567
+    },
+    "latestUndoTask": {
+      "id": "d78148a6-24e9-411e-97ca-d75574e44bad",
+      "route": "control:canvas-observer",
+      "createdAt": "2026-10-23T20:03:54.228753Z",
+      "finishedAt": "2026-10-23T20:04:00.095292Z",
+      "durationSeconds": 5.866539,
+      "inputTokens": 59896
+    }
+  },
+  "conclusions": [
+    "The tests were retained in the fresh preview tab, so wrong-tab use does not explain the latest delay.",
+    "Latest color and undo ran on recovery path rather than native Decisions.",
+    "Prompt uses generic delegation wording instead of documented model-specific Generate <|SpawnThinking|> instruction. This is a concrete prompt mismatch; live causal/performance acceptance still requires retest."
+  ],
+  "sources": [
+    "https://developers.openai.com/api/docs/guides/live-prompting",
+    "https://developers.openai.com/api/docs/guides/decisions-voice"
+  ],
+  "localFix": "Explicit internal handoff signal and distinct content-free native fallback reasons",
+  "paidApiChecks": 0,
+  "microphoneStartedByAgent": false,
+  "hostedWrites": false,
+  "correctionRollout": {
+    "deployId": "6adbbe9454411555beb2f4b1",
+    "state": "ready",
+    "context": "branch-deploy",
+    "commitRef": null,
+    "build": "passed",
+    "configuredModeVerifiedInBrowser": "native",
+    "focusedTestsPassed": 37,
+    "typecheck": "passed",
+    "lint": "passed",
+    "formatting": "passed",
+    "originalCanvasTabsRefreshedByAgent": false,
+    "remainingCanvasTabAtEnd": "21",
+    "agentClosedOriginalCanvasTabs": false,
+    "temporaryMetadataTabClosed": true,
+    "actualNativeActionAcceptance": "pending a fresh owner microphone test"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-22",
+  "owner_device_comparison": "Clipping reproduced with built-in speakers and microphone after removing AirPods; intermittent over about five attempts",
+  "latest_retained_trial": "a67d56f6-bb7d-4746-a7a2-8d2417f82e0b",
+  "individual_trial_mapping": "Latest retained trial in reported batch; listening not observed by agent",
+  "observations": {
+    "first_output_caption_ms": 4216,
+    "playback_started_ms": 5765.900000095367,
+    "greeting_trigger_ms": 5766,
+    "caption_before_playback_ms": 1549.9000000953674,
+    "caption_count_before_playback": 8
+  },
+  "interpretation": "Model output captions arrived before the explicit greeting trigger and before browser playback confirmation. Consistent with early speech while output is muted; captions are not acoustic playback proof. Bluetooth-only hypothesis not sufficient.",
+  "change": "Initial startup silence instruction held until internal trusted application playback-ready marker on existing greeting commentary. No fixed delay or microphone-interruption suppression.",
+  "verification": {
+    "targeted_tests_passed": 19,
+    "typecheck": true,
+    "changed_code_lint": true,
+    "format": true,
+    "diff": true,
+    "microphone_started": false,
+    "new_provider_trials": 0,
+    "audible_acceptance": {
+      "status": "owner_reported_pass",
+      "report": "ok that seems to have fixed the clipping issue, I ran the greeting many times",
+      "count": "many; exact count unspecified",
+      "device": "unspecified for final batch",
+      "agent_listened": false,
+      "audio_recorded": false
+    }
+  },
+  "preview_deploy": {
+    "id": "6adb003ada9267606986f4ef",
+    "state": "ready",
+    "site": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "production": "6aba0c619ea4800008a55579",
+    "build_ref": "m11-e56-greeting-startup-gate-m11-19e-2026-10-22"
+  }
+}

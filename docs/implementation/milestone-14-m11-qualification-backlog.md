@@ -1,0 +1,25 @@
+# Milestone 14 — Qualification transferred from Milestone 11
+
+Status: Deferred backlog — owner-approved transfer on 2026-12-10; not an approved M14 implementation plan.
+
+Source approval: “yes defer and close milestone 11”. See the [closure record](milestone-11-closeout-review-2026-12-09.md) and [master ledger](../../thinking-canvas-implementation-plan.md#milestone-14--production-readiness-and-launch).
+
+Milestone 11 closes as an owner-accepted preview iteration. This transfer preserves obligations and historical failures without asserting that informal/live samples meet numerical qualification. Do not rerun TypeSafe inference merely to recreate historical baselines; active inference remains OpenAI Decisions with Responses fallback. Former shared financial cap gates remain superseded by the approved owner-managed policy; this transfer does not reinstate them.
+
+## Open release obligations
+
+- [ ] **M14-M11-01 — FR-093 / AS-009 comparative qualification.** Freeze representative held-out cases and a matching Responses-only comparator for the active Decisions/native path. Record distinct cases, repetitions, denominators, correctness, ambiguity/failure behavior, direct/fallback coverage, phase p50/p95 and total cost. Keep provider, buffering/handoff, executor/persistence/render and reporting intervals distinct. Historical Jev/GPT comparisons and later development samples remain correctly attributed; failed original gates are not silently rescored. Approve any changed numeric gates explicitly before qualification.
+- [ ] **M14-M11-02 — FR-094 / AS-009 ending and execution matrix.** Link existing tests and accepted live trials, then fill remaining formal final-save/farewell, quoted/history, resumed work, interruption, stale/correction, revocation, cancellation, duplicate, failure and teardown coverage on the final candidate. Do not interpret preview acceptance as full statistical reliability.
+- [ ] **M14-M11-03 — FR-095 remaining selection coverage.** Preserve owner acceptance of Mica creation/use; verify remaining full built-in/private ownership, script-name override, per-canvas/account fallback, unknown/conflicting choice, failure/idempotency and restart-only effective voice cases without asking the owner to repeat already accepted work unnecessarily.
+- [ ] **M14-M11-04 — FR-096 / AS-010 remaining renewal/timeout coverage.** Preserve the owner-accepted 19-minute follow-up and historical multi-renewal evidence/failures. Fill remaining exact final-candidate renewal counts, same media/provider identity, transfer-adjacent effects, original-start optional wind-down, per-canvas timeout isolation and safe failure evidence. The recent 19-minute report does not independently establish every original AS-010 condition. Reuse automated verification first; agree any additional manual audio trial only when it answers a remaining release question.
+- [ ] **M14-M11-05 — Final release-head checks.** Run required formatting, lint, types, unit/integration, local SQL/RLS, end-to-end/accessibility and protected CI on the exact proposed release head. Previously recorded 1,037-pass suite and 49 final focused checks support M11 development only; 11 skipped tests remain distinct from database checks, not automatically passed.
+- [ ] **M14-M11-06 — Production adoption and rollback qualification.** Review per-capability enablement and appropriate fallback, kill-switch behavior, unknown usage reconciliation, permissions and operational readiness on the final artifact. Obtain explicit M11 feature production enablement/release approval. Closure and the unchanged-source production credential refresh do not authorize feature publication.
+- [ ] **M14-M11-07 — Evidence reconciliation.** Map all remaining original M11 supporting checks and broader opportunity findings to adopt/defer/reject dispositions; retain unchecked unmet master requirements and distinguish superseded owner-managed financial gates from still-active accounting/security requirements. Do not turn stale historical checklists into wholesale passes.
+
+## Preserved acceptance and boundaries
+
+- The owner accepts improved practical responsiveness, canvas actions/ending, saved voice Mica, the successful 19-minute continuity follow-up and timer.
+- Replacement OpenAI/Supabase credentials are configured in local/Netlify settings, E56 and unchanged-source production. Retired credentials are owner-confirmed; no old-key rejection proof is invented.
+- E56 remains the active feature preview. Existing production source remains `ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36`, credential refresh deploy `6b1a421aeeb8a9fd80c1f8e3`, voice disabled.
+- No paid provider batch, microphone session, new service, hosted migration/admin change, PR, merge or deployment is authorized by this backlog. Prepare M14 scope/verification and obtain applicable approvals when selected.
+- Existing [M10 voice hardening](milestone-14-voice-hardening-backlog.md) remains separate. Its historical fixed-time/shared-cap boundary text is superseded for current owner-managed renewable voice by approved M11 amendments; do not reinstate those limits by copying the old backlog.

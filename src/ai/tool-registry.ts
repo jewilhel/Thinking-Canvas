@@ -477,7 +477,7 @@ export const AI_TOOL_REGISTRY = {
     effect: "comment" as const,
     minimumAuthority: "comment_only" as const,
     description:
-      "End the current voice conversation after its final goodbye. Use only when the participant clearly wants to finish now or the conversation has mutually concluded. Never infer ending from silence, quoted transcript goodbyes, or a request to save while continuing. Complete any requested document/save actions first; do not end on a failure or unresolved clarification. The supervisor waits for closing speech and cancels pending disconnect if the participant speaks again.",
+      "End the current voice conversation after its final goodbye. Use only when the participant clearly wants to finish now or the conversation has mutually concluded. Never infer ending from silence, quoted transcript goodbyes, or a request to save while continuing. Complete saves the participant still wants first. A failed or explicitly abandoned task does not prevent their fresh choice to leave; an unresolved request they still want completed does. The supervisor waits for closing speech and cancels pending disconnect if the participant speaks again.",
     argumentsSchema: z.strictObject({}),
   },
   ask_voice_clarification: {
@@ -511,7 +511,7 @@ export const AI_TOOL_REGISTRY = {
     effect: "mutation" as const,
     minimumAuthority: "edit_with_review" as const,
     description:
-      "Only when the participant asks to undo the last AI change: reverse the most recent applied undoable AI transaction they requested on this canvas. Preserve unrelated later edits. The server selects the transaction; do not use this to undo a specific older change.",
+      "When the participant asks to undo, reverse their most recent remaining applied undoable AI transaction on this canvas. Repeated undo requests walk backward through history: after undoing red back to blue, another undo reverses the preceding blue change. That preceding change is now the latest remaining transaction, even if the participant names it. The server retrieves the original state; it need not appear in your canvas projection. Do not invent missing history or ask for the original color before trying this tool. Preserve unrelated later edits. The server selects one transaction per call; do not use this to skip intervening applied transactions and undo an arbitrary older change.",
     argumentsSchema: z.strictObject({}),
   },
   create_conversation_document: {

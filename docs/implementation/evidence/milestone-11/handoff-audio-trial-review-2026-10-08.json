@@ -1,0 +1,603 @@
+{
+  "sessionId": "fa890da7-7372-4a89-b760-ba28408cb0b7",
+  "ownerReport": "No initial response or action; after asking whether heard, color changed and voice spoke.",
+  "result": "Failed smooth/native handoff trial; one recovered successful Luna color action, natural conversation_finished end.",
+  "captionsObserved": {
+    "initialCommand": "Make blue",
+    "followUp": "Did you hear me",
+    "note": "Participant reports saying Make it blue; captured caption omitted it. No entire transcript retained in this review."
+  },
+  "trace": {
+    "deployId": "6ac73ec892e28fcaa7b7c09d",
+    "sessionId": "fa890da7-7372-4a89-b760-ba28408cb0b7",
+    "since": "2026-10-08T07:00:50Z",
+    "until": "2026-10-08T07:02:10Z",
+    "exitCode": 0,
+    "metadata": [
+      {
+        "version": 1,
+        "clock": "supervisor_monotonic",
+        "audioGapMs": 300,
+        "dropped": 0
+      }
+    ],
+    "events": [
+      {
+        "phase": "output_audio_activity",
+        "elapsedMs": 3582.7157160000006,
+        "lastActivityElapsedMs": 5887.910345
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 3587.9561810000005
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 3763.6717530000005
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 4516.01576
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 4767.748733
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 4884.678656
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 5079.817821000001
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 5271.717776
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 5464.924631
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 5641.114175000001
+      },
+      {
+        "phase": "input_audio_activity",
+        "elapsedMs": 7333.341026000001,
+        "lastActivityElapsedMs": 7333.341026000001
+      },
+      {
+        "phase": "input_audio_activity",
+        "elapsedMs": 8119.232421,
+        "lastActivityElapsedMs": 8319.72393
+      },
+      {
+        "phase": "input_audio_activity",
+        "elapsedMs": 8720.526420999999,
+        "lastActivityElapsedMs": 8720.965117
+      },
+      {
+        "phase": "input_caption_arrival",
+        "elapsedMs": 9705.890018999999
+      },
+      {
+        "phase": "execution_started",
+        "elapsedMs": 17320.50045,
+        "handoffIndex": 1
+      },
+      {
+        "phase": "input_audio_activity",
+        "elapsedMs": 25195.168761,
+        "lastActivityElapsedMs": 25591.242249000003
+      },
+      {
+        "phase": "input_caption_arrival",
+        "elapsedMs": 26211.648359000003
+      },
+      {
+        "phase": "input_caption_arrival",
+        "elapsedMs": 26417.82415
+      },
+      {
+        "phase": "input_caption_arrival",
+        "elapsedMs": 26626.996238
+      },
+      {
+        "phase": "output_audio_activity",
+        "elapsedMs": 27045.790057000002,
+        "lastActivityElapsedMs": 27806.107919000002
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 27049.82203
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 27292.297599
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 27403.26955
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 27810.913055
+      },
+      {
+        "phase": "result_queued",
+        "elapsedMs": 27825.710404,
+        "handoffIndex": 1
+      },
+      {
+        "phase": "output_audio_activity",
+        "elapsedMs": 28241.536285000002,
+        "lastActivityElapsedMs": 28432.456757
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 28622.533275
+      },
+      {
+        "phase": "output_audio_activity",
+        "elapsedMs": 28843.422336,
+        "lastActivityElapsedMs": 30410.527164000003
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 29037.248056
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 29224.919845
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 29412.952091000003
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 29892.913517
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 29997.150096
+      },
+      {
+        "phase": "input_audio_activity",
+        "elapsedMs": 33638.44094,
+        "lastActivityElapsedMs": 34470.978728
+      },
+      {
+        "phase": "input_caption_arrival",
+        "elapsedMs": 34456.162729
+      },
+      {
+        "phase": "input_caption_arrival",
+        "elapsedMs": 34805.326154
+      },
+      {
+        "phase": "input_caption_arrival",
+        "elapsedMs": 35406.673638
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 35928.067341
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 36168.158878
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 36274.212789000005
+      },
+      {
+        "phase": "output_audio_activity",
+        "elapsedMs": 36473.555958000004,
+        "lastActivityElapsedMs": 36881.053347
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 36715.912596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 36885.062618
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 37094.212885
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 37290.289036
+      },
+      {
+        "phase": "output_audio_activity",
+        "elapsedMs": 37478.284733,
+        "lastActivityElapsedMs": 37811.009127
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 37482.567469
+      },
+      {
+        "phase": "capture_ended",
+        "elapsedMs": 43589.704107
+      }
+    ],
+    "limits": [
+      "Server packet arrival and captions are proxies, not actual acoustic endpoints or speaker playback.",
+      "Do not subtract browser and supervisor clock values."
+    ],
+    "accessLimited": false
+  },
+  "clientTiming": {
+    "version": 2,
+    "localSessionId": "ab18cc3f-6fac-46e4-a6c8-bb16bc697a8c",
+    "serverSessionId": "fa890da7-7372-4a89-b760-ba28408cb0b7",
+    "clock": "browser_monotonic",
+    "limits": [
+      "Caption arrival is a speech-end proxy, not acoustic utterance end.",
+      "Provider end_ms uses a separate clock; do not subtract it from browser timings.",
+      "Render opportunity is after React commit and two animation frames, not proof of painted pixels.",
+      "Canonical sequence events may include human or other participant edits; correlate with server transactions before attributing.",
+      "Navigation has no durable canvas update and is measured separately."
+    ],
+    "dropped": 0,
+    "events": [
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 8316.09999999404
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 8529.90000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 9250.699999988079
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 9576.699999988079
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 9617.5
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 9809.90000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 10003
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 10222.5
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 10376.59999999404
+      },
+      {
+        "phase": "caption_arrival",
+        "elapsedMs": 14440.199999988079,
+        "providerEndMs": 9000
+      },
+      {
+        "phase": "caption_arrival",
+        "elapsedMs": 30942.80000001192,
+        "providerEndMs": 25800
+      },
+      {
+        "phase": "caption_arrival",
+        "elapsedMs": 31145.80000001192,
+        "providerEndMs": 26000
+      },
+      {
+        "phase": "caption_arrival",
+        "elapsedMs": 31358.40000000596,
+        "providerEndMs": 26200
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 31788.69999998808
+      },
+      {
+        "phase": "durable_sequence_applied",
+        "elapsedMs": 31821.19999998808,
+        "sequence": 66
+      },
+      {
+        "phase": "render_opportunity",
+        "elapsedMs": 31839.09999999404,
+        "sequence": 66
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 32020.5
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 32135.5
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 32542.40000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 33352.5
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 33764.40000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 33953.59999999404
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 34219.40000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 34622.59999999404
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 34746.69999998808
+      },
+      {
+        "phase": "caption_arrival",
+        "elapsedMs": 39184.30000001192,
+        "providerEndMs": 34200
+      },
+      {
+        "phase": "caption_arrival",
+        "elapsedMs": 39534.80000001192,
+        "providerEndMs": 34600
+      },
+      {
+        "phase": "caption_arrival",
+        "elapsedMs": 40139.69999998808,
+        "providerEndMs": 35200
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 40658.40000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 40896.5
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 41034.69999998808
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 41445.90000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 41617.40000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 41829.09999999404
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 42081.90000000596
+      },
+      {
+        "phase": "output_caption_arrival",
+        "elapsedMs": 42218.40000000596
+      },
+      {
+        "phase": "session_ended",
+        "elapsedMs": 49139.59999999404
+      }
+    ]
+  },
+  "routingPhases": {
+    "exitCode": 0,
+    "entryCount": 100,
+    "eventFields": [
+      "source",
+      "name",
+      "timestamp",
+      "level",
+      "message"
+    ],
+    "routing": [
+      {
+        "timestamp": "2026-10-08T07:01:17.004Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 1147.4238110000006
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 1396.5701039999985
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 4987.560869000008
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-08T07:01:17.036Z",
+        "stage": "observed_canvas_request",
+        "origin": "recovery",
+        "id": "control:canvas-observer:dd36438f-de3a-4e23-8642-392804b31136"
+      },
+      {
+        "timestamp": "2026-10-08T07:01:17.171Z",
+        "stage": "executing",
+        "origin": "recovery",
+        "id": "control:canvas-observer:dd36438f-de3a-4e23-8642-392804b31136"
+      },
+      {
+        "timestamp": "2026-10-08T07:01:20.434Z",
+        "reason": "styling_disabled_or_target_unresolved",
+        "taskId": "31c37b69-7167-42b7-8553-2a7922c06060",
+        "eligibilityProbability": 0.93,
+        "eligibilityThreshold": 0.9,
+        "selectedCount": 1,
+        "referenceConfidence": 0.57,
+        "referenceProbability": 0.68,
+        "targetConfidence": 0.84,
+        "durationMs": 307
+      },
+      {
+        "timestamp": "2026-10-08T07:01:27.649Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 689.5808509999915
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 1741.0926569999865
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 1993.941863
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 2338.2679869999993
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 2561.8998789999896
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 2632.477377999996
+          },
+          {
+            "phase": "budget_reserved",
+            "elapsedMs": 2907.2290019999928
+          },
+          {
+            "phase": "fallback_start",
+            "elapsedMs": 3378.793040999997
+          },
+          {
+            "phase": "fallback_end",
+            "elapsedMs": 8134.492941999997
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 8224.918655999994
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 8225.818564999994
+          },
+          {
+            "phase": "persistence_ack",
+            "elapsedMs": 10091.962046999994
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-08T07:01:27.676Z",
+        "stage": "result_queued",
+        "origin": "recovery",
+        "id": "control:canvas-observer:dd36438f-de3a-4e23-8642-392804b31136"
+      },
+      {
+        "timestamp": "2026-10-08T07:01:28.287Z",
+        "stage": "report_context_acknowledged",
+        "origin": "recovery",
+        "id": "control:canvas-observer:dd36438f-de3a-4e23-8642-392804b31136"
+      },
+      {
+        "timestamp": "2026-10-08T07:01:34.451Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 780.9673999999941
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 877.2573149999953
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 5777.335208000004
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-08T07:01:40.796Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 525.5941349999921
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 633.8813359999913
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3099.113207999995
+          }
+        ]
+      }
+    ],
+    "accessLimited": false
+  },
+  "savedRun": {
+    "taskId": "31c37b69-7167-42b7-8553-2a7922c06060",
+    "runId": "921e139d-263b-4a5b-9266-8c4612547a79",
+    "model": "gpt-5.6-luna",
+    "providerLatencyMs": 5005,
+    "origin": "canvas-observer",
+    "tool": "stage_canvas_changes",
+    "outcome": "succeeded",
+    "activationSequence": 66
+  },
+  "findings": {
+    "nativeHandoffReceivedEvents": 0,
+    "recoveryExecutionStartedServerMs": 17320.50045,
+    "firstCaptionArrivalServerMs": 9705.890018999999,
+    "firstCommandLastAudioPacketServerMs": 8720.965117,
+    "recoveryStartedAfterFirstCaptionMs": 7614.610431,
+    "recoveryStartedAfterLastInputPacketMs": 8599.535333,
+    "recoveryResultQueuedServerMs": 27825.710404,
+    "followUpAudioStartedServerMs": 25195.168761,
+    "executionBeganBeforeFollowUpAudioMs": 7874.668311,
+    "selectedCountAtDecision": 1,
+    "referenceConfidence": 0.57,
+    "referenceProbability": 0.68,
+    "targetConfidence": 0.84,
+    "eligibilityProbability": 0.93,
+    "fallbackReason": "styling_disabled_or_target_unresolved",
+    "firstCaptionToAppliedBrowserProxyMs": 17381.0,
+    "appliedAfterFirstFollowUpCaptionMs": 878.3999999761581,
+    "appliedAfterLastFollowUpCaptionMs": 462.7999999821186
+  },
+  "limits": [
+    "Server audio packets and caption timing are proxies, not acoustic endpoints or actual playback.",
+    "Interpret current action/follow-up from visible captions and trial order; no cross-clock subtraction.",
+    "Initial log read had no worker timing due ingestion lag; settled read recovered 48 events with dropped=0.",
+    "No native received marker and no persisted native run; recovered action is identified by canvas-observer origin.",
+    "Captured missing pronoun plausibly explains target uncertainty but cannot prove model reasoning.",
+    "Sequence67 was observed later and not attributed to this AI transaction."
+  ],
+  "recommendation": "Address missed native delegation and natural short color requests with a uniquely selected target before tuning the transcript buffer. Preserve unchanged thresholds and canonical execution. No new runtime change or deployment in this investigation."
+}

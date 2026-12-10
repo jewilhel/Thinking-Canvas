@@ -1,0 +1,187 @@
+{
+  "recordedAt": "2026-10-05T15:25:39.215Z",
+  "promptVersion": "m11-10",
+  "deploy": {
+    "id": "6ac3c0d17e293b081f4d0f31",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "sourceFiles": {
+    "src/ai/jev-primary-gateway.ts": "2d419605900730502a7765bfe58015bd1fc0f2b282beb932a28b521ae5aff797",
+    "src/ai/jev-primary-gateway.test.ts": "5fdba91b66be290c37a62b58e9e74d8ccd7466edae1b7c6a2340f886b8f473ee",
+    "src/ai/jev-config.ts": "a6aec1df51a64010869338d18002f66c405c0af1e6a16e35ebcbc959a4c9c9d6",
+    "src/ai/collaborator-run-service.ts": "cc7bd0e5ede1196254f245bea18356fb4521db7f43100b878d6ff922666ec12d",
+    "src/ai/execution-trace.ts": "9ccc487243582f1f5ed9c467e500d669826fdd2db9ec06d57c4d477dfeabac92",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "5dec2c0f7650af60cca2c7abf00f2088928a9405dd410252c16e588dcbef319a"
+  },
+  "batches": [
+    {
+      "artifact": "development-simple-actions-m11-8-2026-10-05.json",
+      "batchId": "539a2128-fbe7-4240-812f-2d00303d9a00",
+      "settlement": "settled",
+      "summary": {
+        "attempted": 10,
+        "distinctCases": 10,
+        "passed": 8,
+        "failed": 0,
+        "unmeasured": 2,
+        "latency": {
+          "count": 10,
+          "p50": 3715.496875,
+          "p95": 5430.151540999999
+        },
+        "successfulLatency": {
+          "count": 8,
+          "p50": 3682.9897919999985,
+          "p95": 5430.151540999999
+        }
+      },
+      "directActions": 0,
+      "chargedUnits": 21733,
+      "manifestSourceSha256": "732eaa9ab81ef9a7f582ff423e71f3f13f6c71aa19ea78a1659f9d1a2c58a529"
+    },
+    {
+      "artifact": "development-simple-actions-m11-9-2026-10-05.json",
+      "batchId": "35fcb17a-faa6-40c0-b2b7-9d0121933815",
+      "settlement": "settled",
+      "summary": {
+        "attempted": 10,
+        "distinctCases": 10,
+        "passed": 8,
+        "failed": 0,
+        "unmeasured": 2,
+        "latency": {
+          "count": 10,
+          "p50": 3651.7932500000006,
+          "p95": 5376.322250000001
+        },
+        "successfulLatency": {
+          "count": 8,
+          "p50": 3607.2000829999997,
+          "p95": 5214.1547500000015
+        }
+      },
+      "directActions": 0,
+      "chargedUnits": 21888,
+      "manifestSourceSha256": "c54f774d6ec3d67817ecc21c50813e35de2db253aaa5decd5831cab025a44555"
+    },
+    {
+      "artifact": "development-simple-actions-m11-10-2026-10-05.json",
+      "batchId": "a3f70ef4-3aee-49d4-90d0-ba482c9c39f9",
+      "settlement": "settled",
+      "summary": {
+        "attempted": 10,
+        "distinctCases": 10,
+        "passed": 8,
+        "failed": 0,
+        "unmeasured": 2,
+        "latency": {
+          "count": 10,
+          "p50": 3103.4308340000025,
+          "p95": 5140.787666999997
+        },
+        "successfulLatency": {
+          "count": 8,
+          "p50": 3059.6001659999993,
+          "p95": 4221.586791
+        }
+      },
+      "directActions": 3,
+      "chargedUnits": 16950,
+      "manifestSourceSha256": "d7d21901854868a33ba74788f215b869839950e4c10fa8a6f1c48709aacc6b6b"
+    },
+    {
+      "artifact": "development-action-routing-m11-10-2026-10-05.json",
+      "batchId": "00207171-252f-4c1c-96eb-22f28c510c1b",
+      "settlement": "settled",
+      "summary": {
+        "attempted": 10,
+        "distinctCases": 10,
+        "passed": 8,
+        "failed": 1,
+        "unmeasured": 1,
+        "latency": {
+          "count": 10,
+          "p50": 4042.1417919999985,
+          "p95": 5880.636459
+        },
+        "successfulLatency": {
+          "count": 8,
+          "p50": 4042.1417919999985,
+          "p95": 4901.931375
+        }
+      },
+      "directActions": 0,
+      "chargedUnits": 18287,
+      "manifestSourceSha256": "79851c754be95bfbb82238c04f100b063faeae61e8da81a91ec18f1256ed25d8"
+    },
+    {
+      "artifact": "development-clarification-undo-m11-10-2026-10-05.json",
+      "batchId": "543d8faa-edab-4ae6-84e2-19c30982e661",
+      "settlement": "settled",
+      "summary": {
+        "attempted": 8,
+        "distinctCases": 4,
+        "passed": 8,
+        "failed": 0,
+        "unmeasured": 0,
+        "latency": {
+          "count": 8,
+          "p50": 3888.297957999999,
+          "p95": 5319.5115
+        },
+        "successfulLatency": {
+          "count": 8,
+          "p50": 3888.297957999999,
+          "p95": 5319.5115
+        }
+      },
+      "directActions": 0,
+      "chargedUnits": 25807,
+      "manifestSourceSha256": "79851c754be95bfbb82238c04f100b063faeae61e8da81a91ec18f1256ed25d8"
+    }
+  ],
+  "budget": {
+    "day": "2026-10-05",
+    "dailyLimitCents": 2000,
+    "spentCents": 41,
+    "reservedCents": 0,
+    "remainingCents": 1959
+  },
+  "validation": {
+    "unitPassed": 675,
+    "unitSkipped": 11,
+    "focusedPassed": 19,
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "diffWhitespace": "passed"
+  },
+  "browser": {
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app/app/canvases/343948b3-9097-47c6-a8de-b101f03fbfcb",
+    "canvasLoaded": true,
+    "savedSequence": 25,
+    "voice": "off",
+    "microphoneTrial": "pending",
+    "screenshot": "simple-action-preview-ready-2026-10-05.png"
+  },
+  "qualification": false,
+  "limitations": [
+    "Development-only routing evidence; unchanged 0.95 confidence gates",
+    "No controlled paired timing or speech-to-render measurement",
+    "Original/followup harness direct clarification is disabled; confirmatory-v3 enables it",
+    "No hosted access-read speed benefit measured yet",
+    "Undo and complex operations still often fall back",
+    "Existing Highlight strict expected-selection failure remains",
+    "Key rotation deferred by owner until before milestone closeout"
+  ]
+}

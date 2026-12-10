@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-22",
+  "owner_report": "Intermittent clipped greeting after playback gate change",
+  "headphones": "Bluetooth, owner reported",
+  "acoustic_cause": "unconfirmed",
+  "markers": [
+    "remote_audio_attached",
+    "output_playback_started",
+    "greeting_trigger_sent"
+  ],
+  "existing_proxy": "output_caption_arrival",
+  "privacy": "Existing bounded latest browser timing metadata only; no audio, text or device identifiers added",
+  "verification": {
+    "relevant_tests_passed": 36,
+    "typecheck": true,
+    "lint": true,
+    "format": true,
+    "diff": true,
+    "microphone_started": false,
+    "paid_provider_calls": 0,
+    "comparative_device_trial": "pending"
+  },
+  "preview_deploy": {
+    "id": "6adafe644c2c871e9e3cd572",
+    "site": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "state": "ready",
+    "production": "6aba0c619ea4800008a55579",
+    "build_ref": "m11-e56-greeting-diagnostics-m11-19d-2026-10-22"
+  }
+}

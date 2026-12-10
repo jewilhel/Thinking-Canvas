@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-08",
+  "ownerRequest": "Show visible cue at handoff so participant can report its order relative to speech and visible action",
+  "status": "preview ready; live handoff cue delivery acceptance pending",
+  "event": "session.delegation.created",
+  "trigger": "Validated client-target native delegation received via existing WebRTC data channel",
+  "appearance": "Green Handed off numbered badge at lower right; 3-second duration; no animation requirement",
+  "bounds": "Deduplicated delegation IDs retained only in component memory, at most100 per session; reset on new session; flash cleared on stop; active-session UI only",
+  "timingVersion": 3,
+  "metadata": "handoff_arrival browser_monotonic with providerOffsetMs on separate provider timeline; no transcript/audio/raw delegation IDs exported",
+  "meaning": "Provider native delegation event, not application execution start or provider selection; recovery events do not trigger badge",
+  "limits": [
+    "Browser network arrival and React render trail server event; no exact acoustic or painted-pixel guarantee",
+    "Native live event delivery requires fresh participant trial; tests use realistic event fixture, agent did not start microphone"
+  ],
+  "permissions": "Only one additional allowed_server_events selector; allowed_client_events unchanged; no browser backend-control authority added",
+  "officialContract": "https://developers.openai.com/api/reference/resources/live/sideband-websocket#session.delegation.created",
+  "checks": {
+    "focusedTests": 23,
+    "types": "pass",
+    "focusedLint": "pass",
+    "diff": "pass",
+    "fullSuite": {
+      "passed": 712,
+      "skipped": 11
+    }
+  },
+  "sourceHashes": {
+    "src/voice/live-protocol.ts": "98726bf229a9492fa530e746065d924edecb4bc7bbf50db3ca4da53dc609e9e7",
+    "src/voice/voice-timing.ts": "98c3fe246519ab0d95791fbd999126b2640919e3604308673489d3547058a77c",
+    "src/components/voice/live-conversation.tsx": "877be31e57b53ac120d8c821fa588efe83350b41f08b1fe3c58729335a4a6529"
+  },
+  "noPaidEvaluation": true,
+  "closeout": "unapproved; deferred key rotation due before closeout",
+  "deploy": {
+    "id": "6ac74bc0149e1c1eb66a7098",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "buildRef": "m11-e56-visible-handoff-m11-18-2026-10-08",
+  "browser": {
+    "savedSequence": 73,
+    "voice": "off",
+    "selection": "Pine",
+    "proof": "visible-handoff-preview-ready-2026-10-08.png",
+    "cueLiveAcceptance": "pending; no microphone started by agent"
+  }
+}

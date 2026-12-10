@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "8203550c-d722-47a0-a7b3-74d098a9c754",
+  "taskId": "929bc0b7-cf05-455f-a990-13ba87556894",
+  "deployId": "6adbd72db7337b392260aaf8",
+  "scores": {
+    "threshold": 0.95,
+    "selectedCount": 1,
+    "previousTargetCount": 0,
+    "selectionMatches": true,
+    "questions": [
+      {
+        "name": "complete",
+        "probability": 1
+      },
+      {
+        "name": "spokenConfirmation",
+        "probability": 0
+      },
+      {
+        "name": "action",
+        "confidence": 0.96,
+        "chosenProbability": 0.97,
+        "category": "style",
+        "distribution": [
+          {
+            "category": "select",
+            "probability": 0.02
+          },
+          {
+            "category": "style",
+            "probability": 0.97
+          },
+          {
+            "category": "undo",
+            "probability": 0
+          },
+          {
+            "category": "none",
+            "probability": 0.01
+          }
+        ]
+      },
+      {
+        "name": "fillOnly",
+        "probability": 0
+      },
+      {
+        "name": "outlineOnly",
+        "probability": 0
+      },
+      {
+        "name": "reference",
+        "confidence": 0.94,
+        "chosenProbability": 0.95,
+        "category": "singular",
+        "distribution": [
+          {
+            "category": "singular",
+            "probability": 0.95
+          },
+          {
+            "category": "plural",
+            "probability": 0.02
+          },
+          {
+            "category": "candidate",
+            "probability": 0
+          },
+          {
+            "category": "implicit",
+            "probability": 0.01
+          },
+          {
+            "category": "none",
+            "probability": 0.02
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "confidence": 0.8,
+        "chosenProbability": 0.85
+      },
+      {
+        "name": "color",
+        "confidence": 0.99,
+        "chosenProbability": 0.99
+      }
+    ]
+  },
+  "backendSeconds": 5.934211,
+  "responsesGenerationLatencyMs": 3155,
+  "route": "native evaluation then Responses fallback",
+  "diagnosis": "Reference singular confidence0.94 below0.95 threshold despite top probability0.95. Action style confidence0.96/probability0.97, paired surface predicates0, color confidence/probability0.99; current one-object selection matches. Target choice confidence0.8 is irrelevant for singular selected reference.",
+  "limitations": "One labeled example does not calibrate a threshold or establish 94 percent empirical accuracy. No threshold modified; no further paid synthetic call or microphone action.",
+  "diagnosticSerializationVerified": true
+}

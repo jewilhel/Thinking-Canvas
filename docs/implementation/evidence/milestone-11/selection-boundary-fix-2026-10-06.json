@@ -1,0 +1,506 @@
+{
+  "sessionId": "f1422cb5-e6a1-4b02-a5d8-43ac9e349af9",
+  "failedDeploy": "6ac49b3584628e3f10123156",
+  "finding": "Both selected object IDs persisted correctly. Five group canvas attempts failed before projection/provider due to ConnectedPathError from using ordinary ordered context as manual voice selection. Includes three observer recovery attempts and two native requests.",
+  "fix": "Voice selections are a separately validated object set supplied only for verified voice tasks; invoking voice comment retains empty path context. Ordinary connected path validation preserved.",
+  "checks": {
+    "types": "passed",
+    "lint": "passed",
+    "focused": "35 passed",
+    "microphoneAcceptance": "pending"
+  },
+  "sourceSha256": {
+    "src/ai/grounding.ts": "955be233431a2d6e5a33031b7ddfeb486892d71f43ff12339cfaef56e58ded16",
+    "src/ai/collaborator-run-service.ts": "d6a8209a3255000a1d09b80852ed17e5bf3f19958ae35ae603ad18c0756352cb",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "5dcd35bbc5ab7201b6779a0e16fed861bd0e453e3680d37a50cfae47e6ad9052"
+  },
+  "sanitizedLogs": {
+    "exitCode": 0,
+    "entryCount": 98,
+    "eventFields": [
+      "source",
+      "name",
+      "timestamp",
+      "level",
+      "message"
+    ],
+    "routing": [
+      {
+        "timestamp": "2026-10-06T07:13:37.295Z",
+        "reason": "request_not_atomic_or_supported",
+        "taskId": "7208f2a7-3aea-4b14-8081-5ab311428639",
+        "eligibilityProbability": 0.89,
+        "eligibilityThreshold": 0.9,
+        "durationMs": 363
+      },
+      {
+        "timestamp": "2026-10-06T07:13:38.562Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 761.4969659999988
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 998.9047370000008
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 4203.8769729999985
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:13:41.785Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 475.21094999997877
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 1106.4823309998028
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 1203.1755619999021
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 1693.6601389998104
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 1880.6384550000075
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 1946.2324639998842
+          },
+          {
+            "phase": "budget_reserved",
+            "elapsedMs": 2143.92850499996
+          },
+          {
+            "phase": "fallback_start",
+            "elapsedMs": 2680.6075019999407
+          },
+          {
+            "phase": "fallback_end",
+            "elapsedMs": 6092.365622999845
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 6182.7156169998925
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 6183.542428999906
+          },
+          {
+            "phase": "persistence_ack",
+            "elapsedMs": 6661.5171319998335
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:13:45.522Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 391.4379010000266
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 608.3130280000623
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3279.255926999962
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:13:50.523Z",
+        "reason": "direct_action",
+        "taskId": "b1fab716-7d4f-47ad-b4e0-5143024d55c1",
+        "eligibilityProbability": 0.95,
+        "eligibilityThreshold": 0.9,
+        "durationMs": 433
+      },
+      {
+        "timestamp": "2026-10-06T07:13:50.716Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 516.3474900000729
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 622.9094240001868
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3254.450551000191
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:13:52.538Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 508.37220399999933
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 1074.3752279999972
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 1648.5802239999975
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 2071.944712999997
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 2276.065391999997
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 2322.5942880000002
+          },
+          {
+            "phase": "budget_reserved",
+            "elapsedMs": 2568.749979
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 3003.6487530000013
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 3004.5172079999975
+          },
+          {
+            "phase": "persistence_ack",
+            "elapsedMs": 4828.320970000001
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:13:56.572Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 507.96123100000113
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 731.1740179999979
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3634.274360999996
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:13:58.536Z",
+        "failure": "Voice delegation ended without a result {\n  taskId: '6c40b296-3d5f-4819-ae01-ab7db750a600',\n  stage: 'state_reconstructed',\n  requestBytes: undefined,\n  errorType: 'OtherError',\n  reason: 'unclassified',\n  errorName: 'ConnectedPathError',\n  visualIssues: undefined\n}\n"
+      },
+      {
+        "timestamp": "2026-10-06T07:13:58.858Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 639.6504270000005
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 1019.8973830000032
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 1139.5131400000027
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 1510.1707129999995
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 1643.9194750000024
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:03.274Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 384.0808940001298
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 489.9733230001293
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3857.343068999937
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:06.157Z",
+        "failure": "Voice delegation ended without a result {\n  taskId: 'b2ecf93c-9b85-40d6-90a6-8dff7b8f5403',\n  stage: 'state_reconstructed',\n  requestBytes: undefined,\n  errorType: 'OtherError',\n  reason: 'unclassified',\n  errorName: 'ConnectedPathError',\n  visualIssues: undefined\n}\n"
+      },
+      {
+        "timestamp": "2026-10-06T07:14:06.364Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 357.47482899999886
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 1049.1751220000006
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 1146.0411969999986
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 1404.013085999999
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 1475.2071110000034
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:07.950Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 390.20364099997096
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 482.0734389999416
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3738.834425000008
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:12.731Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 430.0446890000021
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 520.5122770000016
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3226.158884000004
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:14.517Z",
+        "failure": "Voice delegation ended without a result {\n  taskId: '3d3f38bd-0145-41d1-a46f-f9e72ba11489',\n  stage: 'state_reconstructed',\n  requestBytes: undefined,\n  errorType: 'OtherError',\n  reason: 'unclassified',\n  errorName: 'ConnectedPathError',\n  visualIssues: undefined\n}\n"
+      },
+      {
+        "timestamp": "2026-10-06T07:14:14.693Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 517.0305920000028
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 1060.730174000004
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 1147.313374999998
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 1426.787715999999
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 1629.5447639999984
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:18.069Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 356.9612049999996
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 444.6810949999999
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3029.852601999999
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:27.419Z",
+        "failure": "Voice delegation ended without a result {\n  taskId: '4cd7c83f-f20f-4c23-822f-6afda4342393',\n  stage: 'state_reconstructed',\n  requestBytes: undefined,\n  errorType: 'OtherError',\n  reason: 'unclassified',\n  errorName: 'ConnectedPathError',\n  visualIssues: undefined\n}\n"
+      },
+      {
+        "timestamp": "2026-10-06T07:14:27.754Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 378.0310399999944
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 735.2101750000002
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 822.2560039999953
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 1111.136821
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 1221.9209889999984
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:29.381Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 661.2434430001304
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 906.7725029999856
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3195.9428360001184
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:32.631Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 354.11768300000404
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 438.90554300000076
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 2315.599739999998
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:34.158Z",
+        "failure": "Voice delegation ended without a result {\n  taskId: '49b10777-7dd5-4728-8d60-7a4fdd289f1a',\n  stage: 'state_reconstructed',\n  requestBytes: undefined,\n  errorType: 'OtherError',\n  reason: 'unclassified',\n  errorName: 'ConnectedPathError',\n  visualIssues: undefined\n}\n"
+      },
+      {
+        "timestamp": "2026-10-06T07:14:34.336Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 363.3191850000003
+          },
+          {
+            "phase": "run_owner_verified",
+            "elapsedMs": 729.9253749999989
+          },
+          {
+            "phase": "access_verified",
+            "elapsedMs": 821.1066819999978
+          },
+          {
+            "phase": "context_loaded",
+            "elapsedMs": 1137.4894110000023
+          },
+          {
+            "phase": "state_reconstructed",
+            "elapsedMs": 1276.8621570000032
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-10-06T07:14:37.321Z",
+        "failure": "Voice delegation ended without a result {\n  taskId: '086ee04e-9c41-4220-801b-73c0cf4ace5a',\n  stage: 'ending_check',\n  requestBytes: undefined,\n  errorType: 'OtherError',\n  reason: 'unclassified',\n  errorName: 'Error',\n  visualIssues: undefined\n}\n"
+      },
+      {
+        "timestamp": "2026-10-06T07:14:37.419Z",
+        "phases": [
+          {
+            "phase": "admission",
+            "elapsedMs": 344.469935000001
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 431.5190100000036
+          }
+        ]
+      }
+    ],
+    "accessLimited": false
+  },
+  "limits": [
+    "Failed group actions did not reach Jev or Luna",
+    "No new paid synthetic calls or threshold changes",
+    "Production unchanged; pre-closeout key rotation remains due"
+  ],
+  "deployment": {
+    "deploy": {
+      "id": "6ac4a0a5c447b7f4fce7ec95",
+      "state": "ready",
+      "context": "branch-deploy",
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "publishedAt": null,
+      "commitRef": null
+    },
+    "production": {
+      "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "url": "https://thinking-canvas.netlify.app",
+      "publishedDeployId": "6aba0c619ea4800008a55579",
+      "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+    },
+    "build": "passed",
+    "sourceState": "dirty local tree; no exact-head CI",
+    "browser": {
+      "savedSequence": 59,
+      "voice": "off",
+      "screenshot": "selection-boundary-preview-ready-2026-10-06.png"
+    },
+    "microphoneAcceptance": "pending"
+  }
+}

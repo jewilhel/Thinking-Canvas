@@ -1,0 +1,329 @@
+{
+  "exitCode": 0,
+  "entryCount": 74,
+  "eventFields": [
+    "source",
+    "name",
+    "timestamp",
+    "level",
+    "message"
+  ],
+  "routing": [
+    {
+      "timestamp": "2026-10-05T18:14:52.944Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 472.7512379999971
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 565.578171000001
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3322.9360330000054
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:14:53.033Z",
+      "reason": "direct_action",
+      "taskId": "e307e0ef-2ab8-46c7-a61b-6f4bfd72ac64",
+      "eligibilityProbability": 0.94,
+      "eligibilityThreshold": 0.9,
+      "durationMs": 266
+    },
+    {
+      "timestamp": "2026-10-05T18:14:54.145Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 773.4443779999856
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 1390.5361050000065
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 1484.531753999996
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 1916.0935079999908
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 2020.1965210000053
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 2068.1532580000057
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 2214.971308999986
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 2483.0160040000046
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 2483.753847999993
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 3399.125165000005
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:14:57.539Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 576.0759930000058
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 809.7214420000091
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3079.699614000012
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:03.457Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 420.684127000015
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 544.679891000007
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 4504.185980999988
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:07.318Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 384.06978299998445
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 484.0272899999982
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 2797.799463000003
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:07.370Z",
+      "reason": "direct_action",
+      "taskId": "ce171e66-767a-4053-b885-e60ec3cca4a3",
+      "eligibilityProbability": 0.9,
+      "eligibilityThreshold": 0.9,
+      "durationMs": 380
+    },
+    {
+      "timestamp": "2026-10-05T18:15:09.280Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 411.573046000005
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 1044.0736210000177
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 1169.4628950000042
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 1575.295952000015
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 1696.4601150000235
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1726.079482000001
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 1904.2032020000042
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 2285.6615560000064
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 2286.549359000026
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 4007.787819000019
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:12.499Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 792.0487480000011
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 897.2117670000007
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 2714.8451519999944
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:16.502Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 732.9180150000029
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 951.434385999979
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3334.454231999989
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:19.618Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 583.2936190000037
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 813.4842859999917
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 2711.554803999985
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:22.031Z",
+      "reason": "direct_action",
+      "taskId": "871e73a5-22dc-490d-9970-23010ae5416c",
+      "eligibilityProbability": 0.93,
+      "eligibilityThreshold": 0.9,
+      "durationMs": 381
+    },
+    {
+      "timestamp": "2026-10-05T18:15:27.471Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 416.0798209999921
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 507.15425299998606
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 2923.932004000002
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:34.267Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 401.13156400001026
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 489.4665999999852
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 2456.112653999997
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T18:15:37.777Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 667.6361169999873
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 893.8845969999966
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3037.851104000001
+        }
+      ]
+    }
+  ],
+  "accessLimited": false,
+  "sessionId": "6888861a-193b-4f21-8cd9-54c3841611a6",
+  "deployment": "6ac3e83e2c72fa5b3d81dc16",
+  "startedAt": "2026-10-05T18:14:30.768157Z",
+  "endedAt": "2026-10-05T18:15:41.646753Z",
+  "backendUsageFinal": true,
+  "participantReport": "quicker feeling",
+  "providerRuns": [
+    {
+      "id": "a09aaac9-98d4-4982-a59f-ee6463324f93",
+      "status": "completed",
+      "model": "jev-1.13.0",
+      "latencyMs": 265
+    },
+    {
+      "id": "2628e9ea-7ddf-4b12-895e-280c430e785d",
+      "status": "completed",
+      "model": "jev-1.13.0",
+      "latencyMs": 376
+    },
+    {
+      "id": "6d3c36fe-d99f-4e10-8046-63149af1a23f",
+      "status": "completed",
+      "model": "jev-1.13.0",
+      "latencyMs": 381
+    }
+  ],
+  "limitations": [
+    "Participant reported overall perceived speed, not timed acoustic-to-render",
+    "Logs and run telemetry establish three direct Jev canvas executions; do not infer additional unreported functional acceptance",
+    "Non-canvas delegation decisions remain separate overhead"
+  ]
+}

@@ -3,6 +3,12 @@ import type { LiveTurnDecision } from "./live-ending-observer";
 /** A confirmed farewell suppresses background speech until the participant resumes. */
 export class LiveClosingSpeech {
   private quiet = false;
+  exportWorkerState() {
+    return { quiet: this.quiet };
+  }
+  restoreWorkerState(state: { quiet: boolean }) {
+    this.quiet = state.quiet;
+  }
   confirm() {
     if (this.quiet) return;
     this.quiet = true;

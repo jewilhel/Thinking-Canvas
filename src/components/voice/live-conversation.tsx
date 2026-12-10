@@ -1,7 +1,22 @@
 "use client";
 import {
+  conversationElapsedSeconds,
+  formatConversationElapsed,
+} from "@/voice/session-elapsed";
+import { CustomVoiceControls } from "./custom-voice-controls";
+import type { VoiceCanvasView } from "@/voice/canvas-view";
+
+import {
+  beginVoiceTiming,
+  markVoiceTiming,
+  voiceTimingRecord,
+  attachVoiceTimingSession,
+  clearVoiceTiming,
+} from "@/voice/voice-timing";
+import {
   subscribeVoiceTaskFailures,
   taskFailureMessage,
+  taskAccessLostMessage,
 } from "@/voice/task-failure-notices";
 import styles from "./voice-settings.module.css";
 import {
@@ -18,10 +33,10 @@ import {
   DEFAULT_LIVE_SETTINGS,
   LIVE_MODEL,
   liveSettingsSchema,
-  type LiveSettings,
 } from "@/voice/live-protocol";
+import { ConnectionRingback } from "@/voice/connection-ringback";
 import { connectLiveVoice } from "@/voice/live-webrtc";
-import type { SupervisedVoice } from "@/voice/supervised-webrtc";
+import type { SupervisedVoice } from "@/voice/live-webrtc";
 import { LiveTranscript } from "@/voice/live-transcript";
 import {
   availableTranscriptText,
@@ -44,6 +59,8 @@ const recordSchema = z.strictObject({
   endedAt: z.string().optional(),
   sessionId: z.uuid().optional(),
   requested: liveSettingsSchema,
+  voiceLabel: z.string().max(60).optional(),
+  voiceSource: z.enum(["script", "settings"]).optional(),
   effective: z
     .object({ model: z.string(), voice: z.string().optional() })
     .optional(),
@@ -98,12 +115,18 @@ export function LiveVoice({
   controlTarget,
   canSaveTranscript,
   onSaveTranscript,
+  selectedObjectIds = [],
+  canvasView,
+  canvasSequence = 0,
 }: {
   canvasId: string;
   userId: string;
   controlTarget: HTMLElement | null;
   canSaveTranscript: boolean;
   onSaveTranscript: (text: string) => void;
+  selectedObjectIds?: string[];
+  canvasView?: VoiceCanvasView;
+  canvasSequence?: number;
 }) {
   const legacyKeys = voiceStorageKeys(userId, canvasId),
     recordsKey = `${legacyKeys.records}:live:v2`,
@@ -111,10 +134,11 @@ export function LiveVoice({
   const {
     draft,
     setDraft,
+    defaultVoice,
     ready: settingsReady,
     notice: settingsNotice,
     retry: retrySettings,
-  } = useSavedVoiceSettings(userId);
+  } = useSavedVoiceSettings(userId, canvasId);
   const [panel, setPanel] = useState(false),
     [consent, setConsent] = useState(false),
     [invoker, setInvoker] = useState<HTMLButtonElement | null>(null);
@@ -129,20 +153,39 @@ export function LiveVoice({
     setAccessError,
   } = useVoiceAvailability(canvasId);
   const startingCheck = useRef(false);
+  const preflightVersion = useRef<object>({});
+  const ringback = useRef<ConnectionRingback | null>(null);
+  const startRingback = () => {
+    if (draft.connectionTone)
+      (ringback.current ??= new ConnectionRingback()).start();
+  };
+  useEffect(() => {
+    if (!draft.connectionTone) ringback.current?.stop();
+  }, [draft.connectionTone]);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const conversationStart = useRef<string | undefined>(undefined);
   const [windingDown, setWindingDown] = useState(false);
   const wrapUp = useRef<number | null>(null);
+  const [untimedConversation, setUntimedConversation] = useState(false);
   const [remaining, setRemaining] = useState(600),
     [captions, setCaptions] = useState(false);
   const [transcript, setTranscript] =
       useState<ConversationTranscript>(emptyTranscript),
     [preview, setPreview] = useState<string | null>(null),
     [saved, setSaved] = useState("");
+  const [, refreshTiming] = useState(0);
+  const latestTiming = panel ? voiceTimingRecord(canvasId, userId) : null;
+  const [timingPreview, setTimingPreview] = useState<string | null>(null);
   const [captionSessions, setCaptionSessions] = useState<
     { id: string; startedAt: string }[]
   >([]);
   const [selectedSession, setSelectedSession] = useState("");
   const selectedSessionRef = useRef("");
   const endedGeneration = useRef("");
+  const seenWorkerFailure = useRef("");
+  const staleWorkerCleanup = useRef(
+    new Map<string, { attempts: number; at: number }>(),
+  );
   const [records, setRecords] = useState<Run[]>(() => {
     try {
       return z
@@ -163,6 +206,13 @@ export function LiveVoice({
       return [];
     }
   });
+  const [handoffFlash, setHandoffFlash] = useState(0);
+  const seenHandoffs = useRef(new Set<string>());
+  useEffect(() => {
+    if (!handoffFlash) return;
+    const timer = setTimeout(() => setHandoffFlash(0), 3000);
+    return () => clearTimeout(timer);
+  }, [handoffFlash]);
   const [backendPending, setBackendPending] = useState(false);
   const [taskNotice, setTaskNotice] = useState("");
   const [taskFailure, setTaskFailure] = useState("");
@@ -183,9 +233,115 @@ export function LiveVoice({
     offset = useRef(0),
     limit = useRef(0),
     mounted = useRef(true);
+  const sessionVoiceRun = records.find((run) => run.id === runId.current);
+  const selectionWrites = useRef(Promise.resolve());
+  const selectedIdsKey = JSON.stringify(selectedObjectIds.slice(0, 100));
   const reconnecting = status === "Reconnecting",
     active = status === "Connected" || reconnecting,
     connecting = status === "Connecting";
+  const viewKey = JSON.stringify(canvasView ?? null);
+  const viewWrites = useRef(Promise.resolve());
+  const viewRevision = useRef(0);
+  const viewIdentity = useRef({ id: "", key: "", revision: 0 });
+  useEffect(() => {
+    if (!active || !sessionId.current || viewKey === "null") return;
+    const id = sessionId.current;
+    if (
+      viewIdentity.current.id !== id ||
+      viewIdentity.current.key !== viewKey
+    ) {
+      viewIdentity.current = {
+        id,
+        key: viewKey,
+        revision: ++viewRevision.current,
+      };
+    }
+    const revision = viewIdentity.current.revision;
+    let cancelled = false;
+    const sync = () => {
+      viewWrites.current = viewWrites.current
+        .catch(() => {})
+        .then(async () => {
+          if (cancelled || sessionId.current !== id) return;
+          const response = await fetch(`/api/canvases/${canvasId}/voice`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id,
+              canvasView: JSON.parse(viewKey),
+              viewRevision: revision,
+            }),
+            signal: AbortSignal.timeout(10000),
+          });
+          if (response.status === 410) {
+            if (!cancelled && sessionId.current === id)
+              finishRef.current("Provider session ended");
+            return;
+          }
+          if (response.status === 401 || response.status === 403) {
+            if (!cancelled && sessionId.current === id) {
+              const failure = await response.json().catch(() => null);
+              if (cancelled || sessionId.current !== id) return;
+              setError(
+                failure?.error === "voice_origin_rejected"
+                  ? "The canvas view connection was rejected, so voice has stopped. Please reopen this preview and start a fresh session."
+                  : taskAccessLostMessage,
+              );
+              finishRef.current("Canvas access lost");
+            }
+            return;
+          }
+          if (!response.ok) throw new Error("View sync unavailable");
+          if (!cancelled && sessionId.current === id)
+            setTaskNotice((current) =>
+              current ===
+              "The current canvas view could not be synced. Pause visible-note instructions until it reconnects."
+                ? ""
+                : current,
+            );
+        })
+        .catch(() => {
+          if (!cancelled && sessionId.current === id)
+            setTaskNotice(
+              "The current canvas view could not be synced. Pause visible-note instructions until it reconnects.",
+            );
+        });
+    };
+    const timer = setTimeout(sync, 400);
+    const retry = setInterval(sync, 5000);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      clearInterval(retry);
+    };
+  }, [active, canvasId, viewKey, canvasSequence]);
+
+  useEffect(() => {
+    const id = sessionId.current;
+    if (!active || !id) return;
+    // Serialize updates so a slower earlier selection cannot overwrite a newer one.
+    selectionWrites.current = selectionWrites.current
+      .catch(() => {})
+      .then(async () => {
+        if (sessionId.current !== id) return;
+        const response = await fetch(`/api/canvases/${canvasId}/voice`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id,
+            selectedObjectIds: JSON.parse(selectedIdsKey),
+          }),
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) throw new Error("Selection sync failed");
+      })
+      .catch(() => {
+        if (sessionId.current === id)
+          setTaskNotice(
+            "Canvas selection could not be shared with voice. Please name the object until it reconnects.",
+          );
+      });
+  }, [active, canvasId, selectedIdsKey]);
   useEffect(
     () =>
       subscribeVoiceTaskFailures((noticeCanvasId, notice) => {
@@ -195,7 +351,10 @@ export function LiveVoice({
           notice.sessionId !== sessionId.current
         )
           return;
-        setTaskFailure(taskFailureMessage);
+        if (notice.reason === "access_lost") {
+          // The worker closes the provider; peer-visible notices only explain it.
+          setError(taskAccessLostMessage);
+        } else setTaskFailure(taskFailureMessage);
       }),
     [active, canvasId],
   );
@@ -216,12 +375,15 @@ export function LiveVoice({
       ),
     );
   const finish = (reason = "User ended session") => {
+    ringback.current?.stop();
     if (endedGeneration.current === generation.current) return;
     endedGeneration.current = generation.current;
     connection.current?.close();
     connection.current = null;
     abort.current?.abort();
     abort.current = null;
+    markVoiceTiming(canvasId, "session_ended");
+    setHandoffFlash(0);
     setStatus("Ended");
     setMuted(false);
     updateRun({ endedAt: new Date().toISOString(), reason });
@@ -234,13 +396,18 @@ export function LiveVoice({
     mounted.current = true;
     return () => {
       mounted.current = false;
+      preflightVersion.current = {};
+      ringback.current?.stop();
       connection.current?.close();
       abort.current?.abort();
     };
   }, [canvasId]);
   useEffect(() => {
     if (!active) return;
-    const timer = setInterval(() => {
+    const tick = () => {
+      setElapsedSeconds(
+        conversationElapsedSeconds(conversationStart.current) ?? 0,
+      );
       const seconds = Math.max(
         0,
         Math.ceil((limit.current - Date.now()) / 1000),
@@ -252,10 +419,17 @@ export function LiveVoice({
           ? seconds
           : Math.max(0, Math.ceil((wrapUp.current - Date.now()) / 1000)),
       );
-      if (!seconds) finishRef.current("Session time limit");
-    }, 1000);
+      if (!seconds)
+        finishRef.current(
+          untimedConversation
+            ? "Provider session expired"
+            : "Session time limit",
+        );
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
-  }, [active]);
+  }, [active, untimedConversation]);
   useEffect(() => {
     let disposed = false,
       checking = false;
@@ -272,6 +446,28 @@ export function LiveVoice({
           if (!response.ok || disposed) continue;
           const data = await response.json();
           if (disposed) return;
+          if (data.reason === "worker_supervision_lost" && !data.settled) {
+            const previous = staleWorkerCleanup.current.get(record.sessionId!);
+            if (
+              (!previous || previous.attempts < 3) &&
+              (!previous || Date.now() - previous.at >= 10_000)
+            ) {
+              staleWorkerCleanup.current.set(record.sessionId!, {
+                attempts: (previous?.attempts ?? 0) + 1,
+                at: Date.now(),
+              });
+              // The authenticated DELETE independently checks ownership and a
+              // stale heartbeat before hanging up the already-failed session.
+              await fetch(
+                `/api/canvases/${canvasId}/voice?id=${record.sessionId}`,
+                {
+                  method: "DELETE",
+                  keepalive: true,
+                },
+              ).catch(() => undefined);
+              if (disposed) return;
+            }
+          }
           if (record.sessionId === sessionId.current) {
             setIdleWarningAt(data.idleWarningAt ?? null);
             setBackendPending(Boolean(data.backendPending));
@@ -292,6 +488,17 @@ export function LiveVoice({
               );
             if (data.taskStatus === "cancelled")
               setTaskNotice("Voice task cancelled.");
+            if (
+              data.ended &&
+              typeof data.reason === "string" &&
+              data.reason.startsWith("worker_") &&
+              seenWorkerFailure.current !== record.sessionId
+            ) {
+              seenWorkerFailure.current = record.sessionId!;
+              setError(
+                "Voice stopped because its background connection could not be renewed. Start a fresh session to continue; this session’s captions remain in Voice settings.",
+              );
+            }
             if (data.ended && connection.current)
               finishRef.current(data.reason ?? "Provider session ended");
           }
@@ -335,17 +542,20 @@ export function LiveVoice({
   const start = async (restartOf?: string) => {
     if (abort.current) return;
     if (!settingsReady) {
+      ringback.current?.stop();
       setError("Wait for saved voice settings to load before starting.");
       return;
     }
     const settings = liveSettingsSchema.safeParse(draft);
     if (!settings.success) {
+      ringback.current?.stop();
       setError("Check the voice settings before starting.");
       return;
     }
     setConsent(false);
     setError("");
     sessionId.current = null;
+    startRingback();
     setStatus("Connecting");
     setWindingDown(false);
     setMuted(false);
@@ -371,6 +581,10 @@ export function LiveVoice({
           }
         : undefined;
     const id = crypto.randomUUID();
+    setTimingPreview(null);
+    setHandoffFlash(0);
+    seenHandoffs.current.clear();
+    beginVoiceTiming(canvasId, id, userId);
     runId.current = id;
     generation.current = id;
     timing.current = { connectingAt: null, reconnectingAt: null };
@@ -411,10 +625,55 @@ export function LiveVoice({
             reason?: string;
             session?: {
               model?: string;
-              audio?: { output?: { voice?: string } };
+              audio?: { output?: { voice?: string | { id: string } } };
             };
             usage?: { seconds?: number };
           };
+          if (event.type === "session.delegation.created") {
+            const handoff = z
+              .object({
+                delegation: z.object({
+                  id: z.string().min(1).max(512),
+                  type: z.literal("delegation"),
+                  target: z.enum(["client", "decisions"]),
+                }),
+                offset_ms: z.number().finite().nonnegative(),
+              })
+              .safeParse(value);
+            if (
+              handoff.success &&
+              !seenHandoffs.current.has(handoff.data.delegation.id) &&
+              seenHandoffs.current.size < 100
+            ) {
+              seenHandoffs.current.add(handoff.data.delegation.id);
+              markVoiceTiming(canvasId, "handoff_arrival", {
+                providerOffsetMs: handoff.data.offset_ms,
+              });
+              setHandoffFlash(seenHandoffs.current.size);
+            }
+          }
+          if (event.type === "session.input_transcript.delta") {
+            const endMs = (value as { end_ms?: unknown }).end_ms;
+            markVoiceTiming(canvasId, "caption_arrival", {
+              ...(typeof endMs === "number" &&
+              Number.isFinite(endMs) &&
+              endMs >= 0
+                ? { providerEndMs: endMs }
+                : {}),
+            });
+          }
+          if (event.type === "session.output_transcript.delta")
+            markVoiceTiming(canvasId, "output_caption_arrival");
+          if (event.type === "playback.remote_attached")
+            markVoiceTiming(canvasId, "remote_audio_attached");
+          if (event.type === "playback.started") {
+            ringback.current?.stop();
+            markVoiceTiming(canvasId, "output_playback_started");
+          }
+          if (event.type === "greeting.requested") {
+            ringback.current?.stop();
+            markVoiceTiming(canvasId, "greeting_trigger_sent");
+          }
           accumulator.current.append(value, id, offset.current);
           if (selectedSessionRef.current === id)
             setTranscript(accumulator.current.snapshot(id));
@@ -425,7 +684,12 @@ export function LiveVoice({
             updateRun({
               effective: {
                 model: event.session?.model ?? LIVE_MODEL,
-                voice: event.session?.audio?.output?.voice,
+                voice:
+                  (typeof event.session?.audio?.output?.voice === "string"
+                    ? event.session.audio.output.voice
+                    : undefined) ??
+                  recordsRef.current.find((run) => run.id === id)?.effective
+                    ?.voice,
               },
             });
           if (event.type === "session.closed") {
@@ -462,6 +726,7 @@ export function LiveVoice({
             timing.current.reconnectingAt ??= performance.now();
             setStatus("Reconnecting");
           }
+          if (state === "connected") ringback.current?.stop();
           if (state === "connected" && connection.current) {
             if (timing.current.reconnectingAt !== null) {
               const previous = recordsRef.current.find((run) => run.id === id);
@@ -483,15 +748,22 @@ export function LiveVoice({
         restartOf ? previousConversation?.text.slice(-1500) : undefined,
         undefined,
         previousConversation,
+        selectedObjectIds.slice(0, 100),
+        canvasView,
       );
       if (controller.signal.aborted) {
         result.close();
         return;
       }
+      ringback.current?.stop();
+      attachVoiceTimingSession(canvasId, result.id);
       connection.current = result;
       sessionId.current = result.id;
       updateRun({
         sessionId: result.id,
+        effective: { model: result.model, voice: result.voice ?? draft.voice },
+        voiceSource: result.voiceSource ?? "settings",
+        ...(result.voiceLabel ? { voiceLabel: result.voiceLabel } : {}),
         ...(timing.current.connectingAt === null
           ? {}
           : {
@@ -500,8 +772,13 @@ export function LiveVoice({
               ),
             }),
       });
+      conversationStart.current = result.startedAt ?? new Date().toISOString();
+      setElapsedSeconds(
+        conversationElapsedSeconds(conversationStart.current) ?? 0,
+      );
       limit.current = Date.parse(result.expiresAt);
       wrapUp.current = result.wrapUpAt ? Date.parse(result.wrapUpAt) : null;
+      setUntimedConversation(result.renewable === true && !result.wrapUpAt);
       setStatus("Connected");
     } catch (failure) {
       const failed = z
@@ -536,6 +813,7 @@ export function LiveVoice({
             reconnecting={reconnecting}
             muted={muted}
             status={status}
+            elapsedSeconds={elapsedSeconds}
             settingsOpen={panel}
             onSettings={(button) => {
               setInvoker(button);
@@ -547,28 +825,55 @@ export function LiveVoice({
                 finish();
                 return;
               }
-              if (startingCheck.current) return;
+              if (startingCheck.current) {
+                preflightVersion.current = {};
+                startingCheck.current = false;
+                ringback.current?.stop();
+                return;
+              }
+              const attempt = (preflightVersion.current = {});
+              let handedToStart = false;
               startingCheck.current = true;
+              if (settingsReady && hasVoiceConsent(userId)) startRingback();
               setAccessError("");
               try {
                 const current = availability.needsPreviewAccess
                   ? await renewPreviewAccess()
                   : await checkAvailability();
-                if (!mounted.current) return;
+                if (!mounted.current || attempt !== preflightVersion.current)
+                  return;
                 if (current.enabled) {
                   setPanel(false);
-                  if (hasVoiceConsent(userId)) await start();
-                  else setConsent(true);
+                  if (hasVoiceConsent(userId)) {
+                    handedToStart = true;
+                    await start();
+                  } else setConsent(true);
                 } else {
                   setAccessError(current.reason ?? "Voice unavailable.");
                 }
+              } catch {
+                if (attempt === preflightVersion.current)
+                  setAccessError(
+                    "Voice connection check failed. Please try again.",
+                  );
               } finally {
-                startingCheck.current = false;
+                if (attempt === preflightVersion.current) {
+                  startingCheck.current = false;
+                  if (!handedToStart) ringback.current?.stop();
+                }
               }
             }}
           />,
           controlTarget,
         )}
+      {active && handoffFlash > 0 && (
+        <div
+          role="status"
+          className="pointer-events-none fixed right-6 bottom-28 z-50 rounded-full border border-emerald-300 bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-950 shadow-lg"
+        >
+          Handed off · {handoffFlash}
+        </div>
+      )}
       {panel && (
         <WorkspacePanel
           panelId="voice-settings-panel"
@@ -582,9 +887,27 @@ export function LiveVoice({
               <p role="status" className={styles.status}>
                 {windingDown && active ? "Wrapping up" : status}
                 {active
-                  ? ` · ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}${reconnecting ? " · Waiting for connection" : muted ? " · Microphone muted" : " · Listening"}`
+                  ? ` · ${untimedConversation ? "No conversation time limit" : `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`}${reconnecting ? " · Waiting for connection" : muted ? " · Microphone muted" : " · Listening"}`
                   : ""}
               </p>
+              {active && (
+                <p className={styles.help} aria-live="off">
+                  Elapsed {formatConversationElapsed(elapsedSeconds)} · includes
+                  pauses
+                </p>
+              )}
+              {sessionVoiceRun?.effective?.voice && (
+                <p className={styles.help}>
+                  Session voice:{" "}
+                  {sessionVoiceRun.voiceLabel ??
+                    sessionVoiceRun.effective.voice}{" "}
+                  (
+                  {sessionVoiceRun.voiceSource === "script"
+                    ? "Agent Script override"
+                    : "Voice settings"}
+                  )
+                </p>
+              )}
               {!availability.enabled && availability.reason && (
                 <p className={styles.notice}>{availability.reason}</p>
               )}
@@ -658,27 +981,34 @@ export function LiveVoice({
             >
               <h3>Voice and behavior</h3>
               <p className={styles.help}>
+                Greeting, Conversation Instructions and Goodbye are saved
+                separately for this canvas.
+              </p>
+              <p className={styles.help}>
                 Changes save automatically and apply to your next session
                 {active ? " or when you restart below" : ""}.
               </p>
-              <label className="block">
-                AI voice
-                <select
-                  aria-label="AI voice"
-                  className="mt-1 block w-full rounded border p-2"
-                  value={draft.voice}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      voice: e.target.value as LiveSettings["voice"],
-                    })
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={draft.connectionTone}
+                  onChange={(event) =>
+                    setDraft({ ...draft, connectionTone: event.target.checked })
                   }
-                >
-                  {liveSettingsSchema.shape.voice.options.map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
+                />
+                Play a gentle tone while connecting
               </label>
+              <p className={styles.help}>
+                Off by default. Saved for your account. Stops when voice is
+                ready or the connection ends.
+              </p>
+              <CustomVoiceControls
+                key={userId}
+                value={draft.voice}
+                defaultVoice={defaultVoice}
+                disabled={!settingsReady}
+                onChange={(voice) => setDraft({ ...draft, voice })}
+              />
               <label className="block">
                 Greeting
                 <textarea
@@ -719,6 +1049,33 @@ export function LiveVoice({
                   }
                 />
               </label>
+              {availability.renewable && (
+                <label className="block">
+                  Conversation timeout (minutes)
+                  <input
+                    aria-label="Conversation timeout (minutes)"
+                    aria-describedby="conversation-timeout-help"
+                    className="mt-1 w-full rounded border p-2"
+                    type="number"
+                    min={1}
+                    step={1}
+                    placeholder="No conversation time limit"
+                    value={draft.conversationTimeoutMinutes ?? ""}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        conversationTimeoutMinutes:
+                          e.target.value === "" ? null : Number(e.target.value),
+                      })
+                    }
+                  />
+                  <span id="conversation-timeout-help" className={styles.help}>
+                    Leave blank for no conversation time limit. A number starts
+                    a gentle wind-down after that many minutes. Changes apply to
+                    your next conversation.
+                  </span>
+                </label>
+              )}
               <div className={styles.idleFields}>
                 <label className="block">
                   Idle timeout (seconds)
@@ -760,9 +1117,16 @@ export function LiveVoice({
               <div className="flex flex-wrap gap-2">
                 <Button
                   variant="outline"
-                  onClick={() => setDraft({ ...DEFAULT_LIVE_SETTINGS })}
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      greeting: DEFAULT_LIVE_SETTINGS.greeting,
+                      instructions: DEFAULT_LIVE_SETTINGS.instructions,
+                      goodbye: DEFAULT_LIVE_SETTINGS.goodbye,
+                    })
+                  }
                 >
-                  Reset to baseline
+                  Reset prompts to default
                 </Button>
                 {active && (
                   <Button
@@ -794,7 +1158,59 @@ export function LiveVoice({
                   ? "Save a conversation before closing or reloading this tab."
                   : "Your session captions will appear here. Save them to a document when you want to keep them."}
               </p>
+              <p className={styles.help}>
+                {latestTiming?.retention === "memory_only"
+                  ? "Timing storage is unavailable. Download the timing before refreshing."
+                  : "Timing stays in this tab through refresh for up to 24 hours. A new voice session replaces it. No audio or caption text is stored with timing."}
+                {latestTiming?.captureState === "interrupted_by_refresh"
+                  ? " This recording stopped at refresh; it does not include later activity."
+                  : ""}
+              </p>
               <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  disabled={!latestTiming}
+                  onClick={() => {
+                    const record = voiceTimingRecord(canvasId, userId);
+                    if (record)
+                      setTimingPreview(JSON.stringify(record, null, 2));
+                  }}
+                >
+                  View latest timing
+                </Button>
+                <Button
+                  variant="outline"
+                  disabled={!latestTiming}
+                  onClick={() => {
+                    const record = voiceTimingRecord(canvasId, userId);
+                    if (!record) return;
+                    const url = URL.createObjectURL(
+                      new Blob([JSON.stringify(record, null, 2)], {
+                        type: "application/json",
+                      }),
+                    );
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = "voice-timing.json";
+                    document.body.append(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                  }}
+                >
+                  Download latest timing
+                </Button>
+                <Button
+                  variant="outline"
+                  disabled={active || connecting || !latestTiming}
+                  onClick={() => {
+                    clearVoiceTiming(canvasId, userId);
+                    refreshTiming((value) => value + 1);
+                    setTimingPreview(null);
+                  }}
+                >
+                  Clear timing
+                </Button>
                 <Button
                   variant="outline"
                   aria-expanded={captions}
@@ -812,6 +1228,17 @@ export function LiveVoice({
                   Save selected conversation
                 </Button>
               </div>
+              {timingPreview && (
+                <label className="block">
+                  Latest timing record — no audio or caption text
+                  <textarea
+                    aria-label="Latest timing record"
+                    readOnly
+                    value={timingPreview}
+                    className="mt-1 h-48 w-full rounded border p-2 font-mono text-xs"
+                  />
+                </label>
+              )}
               {captionSessions.length > 0 && (
                 <label className="block">
                   Conversation
@@ -903,14 +1330,27 @@ export function LiveVoice({
               <div className={styles.detailsBody}>
                 <p className={styles.help}>
                   {availability.enabled
-                    ? `Daily test budget: $${((availability.spentCents ?? 0) / 100).toFixed(2)} charged · $${((availability.reservedCents ?? 0) / 100).toFixed(2)} reserved · $20 limit.`
+                    ? availability.usagePolicy === "owner_managed"
+                      ? `Usage estimate: $${((availability.spentCents ?? 0) / 100).toFixed(2)} today. Spending is managed in OpenAI; no application spending cap.`
+                      : `Daily test budget: $${((availability.spentCents ?? 0) / 100).toFixed(2)} charged · $${((availability.reservedCents ?? 0) / 100).toFixed(2)} reserved · $20 limit.`
                     : "Usage is available when voice access is connected."}
                 </p>
+                {availability.enabled && availability.viewOriginVerified && (
+                  <p className={styles.help}>Canvas connection checked.</p>
+                )}
                 <p className={styles.help}>
-                  Ten-minute conversations with up to two minutes to wrap up.
-                  Budget resets at midnight Pacific. Silence and mute count
-                  toward voice usage.
+                  {availability.renewable
+                    ? "No fixed conversation limit unless you set a timeout above. Background connections renew automatically."
+                    : "Ten-minute conversations with up to two minutes to wrap up."}{" "}
+                  Silence and mute count toward voice usage.
                 </p>
+                {availability.enabled && availability.decisionsMode && (
+                  <p className={styles.help}>
+                    {availability.decisionsMode === "native"
+                      ? "Native OpenAI Decisions handoff enabled."
+                      : "Server-mediated OpenAI Decisions handoff."}
+                  </p>
+                )}
                 <details>
                   <summary>Historical Realtime presets and records</summary>
                   <p>
@@ -1104,8 +1544,12 @@ export function LiveVoice({
           role="status"
           className="absolute top-24 right-4 z-40 rounded-lg bg-amber-50 p-3"
         >
-          {windingDown ? "Wrapping up — voice ends" : "Wrapping up starts"} in{" "}
-          {remaining} seconds.
+          {untimedConversation
+            ? "This voice connection expires"
+            : windingDown
+              ? "Wrapping up — voice ends"
+              : "Wrapping up starts"}{" "}
+          in {remaining} seconds.
         </p>
       )}
     </>

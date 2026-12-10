@@ -1,0 +1,178 @@
+{
+  "exitCode": 0,
+  "entryCount": 62,
+  "eventFields": [
+    "source",
+    "name",
+    "timestamp",
+    "level",
+    "message"
+  ],
+  "routing": [
+    {
+      "timestamp": "2026-10-08T05:43:29.274Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EWbCbs5FTbFuw9rM9zago"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:30.296Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EWbCbs5FTbFuw9rM9zago"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:34.471Z",
+      "reason": "direct_action",
+      "taskId": "c1a9abb2-b8b2-4278-9f71-4cf56f9618a9",
+      "eligibilityProbability": 0.96,
+      "eligibilityThreshold": 0.9,
+      "durationMs": 430
+    },
+    {
+      "timestamp": "2026-10-08T05:43:36.377Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EWbCbs5FTbFuw9rM9zago"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:37.212Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EWbCbs5FTbFuw9rM9zago"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:41.653Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EWbCnMMf93fSNPKx8LkQk"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:42.803Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EWbCnMMf93fSNPKx8LkQk"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:46.296Z",
+      "reason": "direct_action",
+      "taskId": "86d4ab95-ab7f-4e5f-8b01-090cc2f9205d",
+      "eligibilityProbability": 0.94,
+      "eligibilityThreshold": 0.9,
+      "durationMs": 241
+    },
+    {
+      "timestamp": "2026-10-08T05:43:48.352Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 811.2257790000003
+        },
+        {
+          "phase": "run_owner_verified",
+          "elapsedMs": 1496.1709850000043
+        },
+        {
+          "phase": "access_verified",
+          "elapsedMs": 1736.3101020000177
+        },
+        {
+          "phase": "context_loaded",
+          "elapsedMs": 2272.4868629999983
+        },
+        {
+          "phase": "state_reconstructed",
+          "elapsedMs": 2440.218488000013
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 2534.104351999995
+        },
+        {
+          "phase": "budget_reserved",
+          "elapsedMs": 2654.0662400000147
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 2898.626092999999
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 2899.3443430000043
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 4768.423435000004
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-08T05:43:48.376Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EWbCnMMf93fSNPKx8LkQk"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:51.123Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EWbCnMMf93fSNPKx8LkQk"
+    },
+    {
+      "timestamp": "2026-10-08T05:43:53.065Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 379.0745809999935
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 466.77287099999376
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 4192.133373000019
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-08T05:43:57.192Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 357.67608399999153
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 456.70354399998905
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3124.7375389999943
+        }
+      ]
+    }
+  ],
+  "accessLimited": false,
+  "sessionId": "b33c283b-ef5b-47ac-b71b-a41d3fff5b0b",
+  "deployId": "6ac4a0a5c447b7f4fce7ec95",
+  "measurementLimits": [
+    "Handoff timestamps are server wall clock, not acoustic utterance end or browser rendering.",
+    "Only undo has a complete persisted server phase trace in retrieved logs.",
+    "Historical Luna comparison uses different builds and requests; it is not a paired performance benchmark."
+  ],
+  "handoffIntervals": [
+    {
+      "delegationId": "item_EWbCbs5FTbFuw9rM9zago",
+      "receivedToExecutingMs": 1022,
+      "executingToResultQueuedMs": 6081,
+      "resultQueuedToContextAcknowledgedMs": 835
+    },
+    {
+      "delegationId": "item_EWbCnMMf93fSNPKx8LkQk",
+      "receivedToExecutingMs": 1150,
+      "executingToResultQueuedMs": 5573,
+      "resultQueuedToContextAcknowledgedMs": 2747
+    }
+  ]
+}

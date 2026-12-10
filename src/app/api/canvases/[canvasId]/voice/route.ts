@@ -1,5 +1,30 @@
+import {
+  renewableVoiceEnabled,
+  renewableWorkerLost,
+} from "@/voice/conversation-timeout";
+import { ownerManagedVoiceUsage } from "@/voice/usage-policy";
+import { loadCustomVoices } from "@/voice/custom-voices-server";
+import { resolveVoice, type CustomVoice } from "@/voice/custom-voices";
+import {
+  isSameOriginVoiceRequest,
+  voiceOriginDiagnostics,
+} from "@/voice/request-origin";
+import { ScriptVoiceError, selectScriptVoice } from "@/voice/script-voice";
+import type { SessionInstructions } from "@/voice/session-instructions";
+import { previewAccessRenewalUrl } from "@/voice/preview-access";
+import { canvasViewSchema } from "@/voice/canvas-view";
+import { publishInstructionView } from "@/voice/view-broadcast";
+import { DEFAULT_LIVE_SETTINGS } from "@/voice/live-protocol";
+import { loadSessionInstructions } from "@/voice/load-session-instructions";
 import { previousConversationSchema } from "@/voice/previous-conversation";
 import { z } from "zod";
+import { nativeDecisionsEnabled } from "@/voice/native-decisions";
+import {
+  nativeCanvasSnapshot,
+  nativeDelegation,
+} from "@/voice/native-decisions-contract";
+import { nativeUsageSummary } from "@/voice/native-decisions-usage";
+import type { LiveCreateResponse } from "openai/resources/live/live";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { endVoiceCall } from "@/voice/end-voice-call";
 import { VOICE_DAILY_CENTS } from "@/voice/voice-settings";
@@ -50,13 +75,17 @@ export async function GET(request: Request, context: Context) {
     const { data, error } = await voiceService()
       .from("voice_test_sessions")
       .select(
-        "supervisor_ready,ended_at,expires_at,worker_started_at,end_reason,charged_cents,voice_usage_final,idle_warning_at,backend_reserved_units,backend_charged_units,backend_usage_final,voice_usage_units,provider_closed_at,describe_requested_at,backend_cancel_at",
+        "supervisor_ready,ended_at,expires_at,worker_started_at,worker_protocol,heartbeat_at,end_reason,charged_cents,voice_usage_final,idle_warning_at,backend_reserved_units,backend_charged_units,backend_usage_final,voice_usage_units,provider_closed_at,describe_requested_at,backend_cancel_at",
       )
       .eq("id", sessionId)
       .eq("canvas_id", canvasId)
       .eq("user_id", user.id)
       .maybeSingle();
     if (error || !data) return new Response(null, { status: 404 });
+    const nativeUsage = nativeDecisionsEnabled(process.env)
+      ? await nativeUsageSummary(voiceService(), sessionId)
+      : { units: 0, final: true };
+    const workerLost = renewableWorkerLost(data);
     // A later running/completed task must not hide an earlier failure. Ending
     // checks are internal conversation control, not requested canvas work.
     const [latestTask, latestFailure] = await Promise.all([
@@ -79,11 +108,18 @@ export async function GET(request: Request, context: Context) {
     ]);
     return Response.json(
       {
-        ready: data.supervisor_ready && !data.ended_at,
+        ready: data.supervisor_ready && !data.ended_at && !workerLost,
         settled: Boolean(data.ended_at),
-        reason: data.end_reason,
-        chargedCents: data.charged_cents,
-        finalUsage: data.voice_usage_final && data.backend_usage_final,
+        reason:
+          data.end_reason ?? (workerLost ? "worker_supervision_lost" : null),
+        chargedCents:
+          data.charged_cents === null
+            ? null
+            : data.charged_cents + Math.ceil(nativeUsage.units / 12000),
+        finalUsage:
+          data.voice_usage_final &&
+          data.backend_usage_final &&
+          nativeUsage.final,
         backendPending: data.backend_reserved_units > 0,
         failedTaskId: latestFailure.data?.id ?? null,
         taskStatus:
@@ -96,11 +132,11 @@ export async function GET(request: Request, context: Context) {
               Date.parse(data.describe_requested_at))
             ? "cancelled"
             : (latestTask.data?.status ?? null),
-        backendUnits: data.backend_charged_units,
+        backendUnits: data.backend_charged_units + nativeUsage.units,
         voiceUnits: data.voice_usage_units,
         idleWarningAt: data.idle_warning_at,
         ended:
-          Boolean(data.ended_at || data.provider_closed_at) ||
+          Boolean(data.ended_at || data.provider_closed_at || workerLost) ||
           Date.parse(data.expires_at) <= Date.now(),
       },
       { headers: { "Cache-Control": "no-store" } },
@@ -134,11 +170,21 @@ export async function GET(request: Request, context: Context) {
     .maybeSingle();
   return Response.json({
     enabled: true,
+    viewOriginCheck: true,
+    previewAccessUrl: previewAccessRenewalUrl(
+      request.url,
+      process.env.VOICE_NETLIFY_SITE_ID ?? process.env.SITE_ID,
+    ),
     pendingSessionId: pending?.id,
     model: VOICE_MODEL,
+    decisionsMode: nativeDecisionsEnabled(process.env) ? "native" : "server",
+    renewable: renewableVoiceEnabled(process.env),
     spentCents: data?.spent_cents ?? 0,
     reservedCents: data?.reserved_cents ?? 0,
-    dailyCents: VOICE_DAILY_CENTS,
+    usagePolicy: ownerManagedVoiceUsage(process.env)
+      ? "owner_managed"
+      : "capped",
+    dailyCents: ownerManagedVoiceUsage(process.env) ? null : VOICE_DAILY_CENTS,
     resetTimezone: "America/Los_Angeles",
     build: process.env.VOICE_BUILD_REF ?? "unknown",
   });
@@ -164,7 +210,9 @@ export async function POST(request: Request, context: Context) {
       restartOf: z.uuid().optional(),
       restartContext: z.string().max(1500).optional(),
       previousConversation: previousConversationSchema.optional(),
+      selectedObjectIds: z.array(z.uuid()).max(100).default([]),
       settings: liveSettingsSchema,
+      canvasView: canvasViewSchema.optional(),
     })
     .safeParse(await request.json().catch(() => null));
   if (!parsed.success)
@@ -175,6 +223,42 @@ export async function POST(request: Request, context: Context) {
   const user = await authorizeVoice(canvasId);
   if (!user)
     return Response.json({ error: "Voice access changed." }, { status: 403 });
+  let voices: CustomVoice[] = [];
+  let instructionState: SessionInstructions;
+  let voiceSelection: ReturnType<typeof selectScriptVoice>;
+  try {
+    instructionState = await loadSessionInstructions(
+      canvasId,
+      parsed.data.settings,
+      parsed.data.canvasView,
+    );
+    voices = await loadCustomVoices(user.id);
+    voiceSelection = selectScriptVoice(
+      parsed.data.settings.voice,
+      instructionState,
+      voices,
+    );
+    try {
+      resolveVoice(voiceSelection.voice, voices);
+    } catch (error) {
+      throw new ScriptVoiceError(
+        error instanceof Error ? error.message : "Saved voice unavailable",
+      );
+    }
+  } catch (error) {
+    return Response.json(
+      {
+        error:
+          error instanceof ScriptVoiceError
+            ? error.message
+            : "The canvas instructions could not be read. Try again before starting voice.",
+      },
+      {
+        status: error instanceof ScriptVoiceError ? 400 : 503,
+        headers: { "Cache-Control": "no-store" },
+      },
+    );
+  }
   const db = voiceService();
   // A setup that never published readiness cannot have returned SDP or accepted
   // browser media. Recover only expired, unclaimed setups with a known call ID,
@@ -229,19 +313,42 @@ export async function POST(request: Request, context: Context) {
     }
   }
   const id = crypto.randomUUID();
-  const { data: reserved, error } = await db.rpc("reserve_live_voice_test", {
-    target_id: id,
-    target_canvas: canvasId,
-    target_user: user.id,
-    target_previous: parsed.data.restartOf ?? null,
-  });
+  const { data: reserved, error } = await db.rpc(
+    renewableVoiceEnabled(process.env)
+      ? "reserve_renewable_live_voice"
+      : ownerManagedVoiceUsage(process.env)
+        ? "reserve_owner_managed_live_voice"
+        : "reserve_live_voice_test",
+    {
+      target_id: id,
+      target_canvas: canvasId,
+      target_user: user.id,
+      target_previous: parsed.data.restartOf ?? null,
+      ...(renewableVoiceEnabled(process.env)
+        ? {
+            target_timeout_minutes:
+              parsed.data.settings.conversationTimeoutMinutes ?? null,
+          }
+        : {}),
+    },
+  );
   if (error || !reserved)
     return Response.json(
       {
-        error:
-          "The shared voice allowance is reserved by another test or exhausted. Try after that test ends; the allowance resets at midnight Pacific.",
+        error: ownerManagedVoiceUsage(process.env)
+          ? "The voice session could not be started. Check canvas access and try again."
+          : "The shared voice allowance is reserved by another test or exhausted. Try after that test ends; the allowance resets at midnight Pacific.",
       },
       { status: 409 },
+    );
+  if (
+    ownerManagedVoiceUsage(process.env) &&
+    (reserved.accounting_version !== 3 ||
+      (renewableVoiceEnabled(process.env) && reserved.worker_protocol !== 2))
+  )
+    return Response.json(
+      { error: "Voice usage policy migration is unavailable." },
+      { status: 503 },
     );
   let callId: string | undefined;
   let providerAttempted = false;
@@ -257,9 +364,16 @@ export async function POST(request: Request, context: Context) {
     const session = buildLiveSession(
       parsed.data.settings,
       preference?.preferred_name,
+      instructionState,
+      voices,
     );
+    const nativeSnapshot =
+      nativeDecisionsEnabled(process.env) && renewableVoiceEnabled(process.env)
+        ? nativeCanvasSnapshot(instructionState, parsed.data.selectedObjectIds)
+        : undefined;
     if (parsed.data.restartOf && parsed.data.restartContext)
       session.input = [
+        ...(session.input ?? []),
         {
           role: "user",
           content: [
@@ -276,10 +390,32 @@ export async function POST(request: Request, context: Context) {
     providerAttempted = true;
     let answer;
     try {
-      answer = await voiceProvider().live.create({
-        session,
-        transport: { type: "webrtc", sdp: parsed.data.sdp },
-      });
+      const provider = voiceProvider();
+      const transport = { type: "webrtc" as const, sdp: parsed.data.sdp };
+      answer = nativeSnapshot
+        ? await provider.post<LiveCreateResponse>("/live/sessions", {
+            body: {
+              session: {
+                ...session,
+                delegation: nativeDelegation(nativeSnapshot),
+                client: {
+                  data_channel: {
+                    ...session.client?.data_channel,
+                    allowed_server_events: [
+                      ...(session.client?.data_channel?.allowed_server_events ??
+                        []),
+                      { type: "decision.event" },
+                    ],
+                  },
+                },
+              },
+              transport,
+            },
+          })
+        : await provider.live.create({
+            session,
+            transport,
+          });
     } catch (error) {
       // Explicit 4xx rejection proves no successful handshake; transport/5xx errors do not.
       const status =
@@ -298,6 +434,7 @@ export async function POST(request: Request, context: Context) {
       .from("voice_test_sessions")
       .update({
         call_id: callId,
+        selected_object_ids: [...new Set(parsed.data.selectedObjectIds)],
         idle_seconds: parsed.data.settings.idleSeconds,
         idle_warning_seconds: parsed.data.settings.idleWarningSeconds,
       })
@@ -316,6 +453,8 @@ export async function POST(request: Request, context: Context) {
           "x-voice-signature": supervisorSignature(
             id,
             parsed.data.previousConversation,
+            instructionState,
+            nativeSnapshot,
           ),
           // The configured deploy belongs to this same application. Preserve
           // visitor access credentials for Netlify's protected preview gate.
@@ -324,6 +463,8 @@ export async function POST(request: Request, context: Context) {
         body: JSON.stringify({
           id,
           previousConversation: parsed.data.previousConversation,
+          instructionState,
+          nativeSnapshot,
         }),
         redirect: "error",
         signal: AbortSignal.timeout(10000),
@@ -331,22 +472,45 @@ export async function POST(request: Request, context: Context) {
     );
     supervisorStatus = supervisor.status;
     if (supervisor.status !== 202) throw new Error("supervisor");
+    // Return SDP once the worker is running and its real provider expiry is known.
+    // The timeline probe needs the browser's negotiated media clock; waiting for
+    // supervisor_ready here deadlocks before setRemoteDescription. The client
+    // verifies readiness with GET while microphone and playback remain muted.
     stage = "supervisor_readiness";
     for (let attempt = 0; attempt < 40; attempt++) {
       const { data } = await db
         .from("voice_test_sessions")
-        .select("worker_started_at,ended_at")
+        .select(
+          "started_at,worker_started_at,ended_at,supervisor_ready,expires_at,wrap_up_at,conversation_end_at,provider_expires_at",
+        )
         .eq("id", id)
         .single();
       if (data?.ended_at) throw new Error("supervisor-ended");
-      if (data?.worker_started_at)
+      if (
+        data?.worker_started_at &&
+        (!renewableVoiceEnabled(process.env) || data.provider_expires_at)
+      )
         return Response.json(
           {
             id,
             sdp,
-            expiresAt: reserved.expires_at,
-            wrapUpAt: reserved.wrap_up_at,
+            startedAt: data.started_at ?? reserved.started_at,
+            expiresAt: renewableVoiceEnabled(process.env)
+              ? new Date(
+                  Math.min(
+                    Date.parse(data.expires_at),
+                    data.conversation_end_at
+                      ? Date.parse(data.conversation_end_at)
+                      : Infinity,
+                  ),
+                ).toISOString()
+              : reserved.expires_at,
+            renewable: renewableVoiceEnabled(process.env),
+            wrapUpAt: data.wrap_up_at ?? reserved.wrap_up_at,
             model: VOICE_MODEL,
+            voice: voiceSelection.voice,
+            voiceLabel: resolveVoice(voiceSelection.voice, voices).name,
+            voiceSource: voiceSelection.source,
             reservedCents: reserved.reserved_cents,
           },
           { headers: { "Cache-Control": "no-store" } },
@@ -374,7 +538,11 @@ export async function POST(request: Request, context: Context) {
         error:
           supervisorStatus === 401 || supervisorStatus === 403
             ? "Preview access blocked the voice supervisor. Refresh the preview and retry."
-            : "Voice could not establish a supervised connection. Microphone access will be released. Unconfirmed usage remains reserved.",
+            : ownerManagedVoiceUsage(process.env)
+              ? terminated
+                ? "Voice could not establish a supervised connection. Microphone access will be released. The failed session has been closed."
+                : "Voice could not establish a supervised connection. Microphone access will be released. Session cleanup could not yet be confirmed."
+              : "Voice could not establish a supervised connection. Microphone access will be released. Unconfirmed usage remains reserved.",
       },
       { status: 502 },
     );
@@ -457,29 +625,119 @@ export async function DELETE(request: Request, context: Context) {
 }
 
 export async function PATCH(request: Request, context: Context) {
+  const receivedAt = Date.now();
   const { canvasId } = await context.params;
   const user = await authorizeVoice(canvasId);
   const body = z
     .union([
+      z.strictObject({
+        id: z.uuid(),
+        canvasView: canvasViewSchema,
+        viewRevision: z.number().int().nonnegative(),
+      }),
       z.strictObject({ id: z.uuid(), keepTalking: z.literal(true) }),
       z.strictObject({ id: z.uuid(), describeThisCanvas: z.literal(true) }),
       z.strictObject({ id: z.uuid(), cancelTask: z.literal(true) }),
+      z.strictObject({
+        id: z.uuid(),
+        selectedObjectIds: z.array(z.uuid()).max(100),
+      }),
     ])
     .safeParse(await request.json().catch(() => null));
-  if (!user || !body.success) return new Response(null, { status: 403 });
+  // A malformed view or an already-ended session is not revoked access.
+  // Keep diagnostics content-free: never log cookies, view geometry or prompts.
+  const rejected = (status: number, code: string) => {
+    console.warn("Live voice update rejected", {
+      status,
+      code,
+      sessionId: body.success ? body.data.id : undefined,
+    });
+    return Response.json({ error: code }, { status });
+  };
+  if (!user) return rejected(403, "voice_access_denied");
+  if (!body.success) return rejected(400, "invalid_voice_update");
+  if ("canvasView" in body.data) {
+    if (!isSameOriginVoiceRequest(request))
+      return rejected(403, "voice_origin_rejected");
+    const db = voiceService();
+    const own = await db
+      .from("voice_test_sessions")
+      .select("id,ended_at,selected_object_ids")
+      .eq("id", body.data.id)
+      .eq("canvas_id", canvasId)
+      .eq("user_id", user.id)
+      .eq("api_kind", "live")
+      .maybeSingle();
+    if (own.error) return rejected(503, "voice_session_check_unavailable");
+    if (!own.data) return rejected(403, "voice_session_not_owned");
+    if (own.data.ended_at) return rejected(410, "voice_session_ended");
+    try {
+      const snapshot = await loadSessionInstructions(
+        canvasId,
+        DEFAULT_LIVE_SETTINGS,
+        body.data.canvasView,
+        body.data.viewRevision,
+      );
+      if (!snapshot.view) throw new Error("View unavailable");
+      await publishInstructionView(
+        db,
+        process.env.OPENAI_API_KEY!,
+        body.data.id,
+        snapshot.view,
+        { cookie: request.headers.get("cookie") ?? "", at: receivedAt },
+        nativeDecisionsEnabled(process.env)
+          ? nativeCanvasSnapshot(snapshot, own.data.selected_object_ids ?? [])
+          : undefined,
+      );
+      return Response.json(
+        {
+          revision: snapshot.view.revision,
+          visibleCount: snapshot.view.fullyVisibleNoteIds.length,
+          complete: snapshot.view.complete,
+        },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
   const { error } = await voiceService()
     .from("voice_test_sessions")
-    .update({
-      ["keepTalking" in body.data
-        ? "idle_keepalive_at"
-        : "cancelTask" in body.data
-          ? "backend_cancel_at"
-          : "describe_requested_at"]: new Date().toISOString(),
-    })
+    .update(
+      "selectedObjectIds" in body.data
+        ? {
+            selected_object_ids: [...new Set(body.data.selectedObjectIds)],
+          }
+        : {
+            ["keepTalking" in body.data
+              ? "idle_keepalive_at"
+              : "cancelTask" in body.data
+                ? "backend_cancel_at"
+                : "describe_requested_at"]: new Date().toISOString(),
+          },
+    )
     .eq("id", body.data.id)
     .eq("canvas_id", canvasId)
     .eq("user_id", user.id)
     .eq("api_kind", "live")
     .is("ended_at", null);
   return new Response(null, { status: error ? 503 : 204 });
+}
+
+/** Read-only browser control-path check; no microphone, reservation or provider call. */
+export async function OPTIONS(request: Request, context: Context) {
+  const { canvasId } = await context.params;
+  if (!isSameOriginVoiceRequest(request)) {
+    console.warn("Live voice preflight rejected", {
+      code: "voice_origin_rejected",
+      ...voiceOriginDiagnostics(request),
+    });
+    return Response.json({ error: "voice_origin_rejected" }, { status: 403 });
+  }
+  if (!(await authorizeVoice(canvasId)))
+    return Response.json({ error: "voice_access_denied" }, { status: 403 });
+  return new Response(null, {
+    status: 204,
+    headers: { "Cache-Control": "no-store" },
+  });
 }

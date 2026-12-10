@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-21",
+  "scope": "Optional fully visible note instruction sources with viewport and presentation scene replacement",
+  "deploy": {
+    "id": "6ad98be8349c83b48c496ed9",
+    "state": "ready",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "context": "branch-deploy",
+    "commitRef": null,
+    "buildRef": "m11-e56-visible-notes-m11-18-2026-10-21"
+  },
+  "validation": {
+    "fullSuitePassed": 749,
+    "fullSuiteSkipped": 11,
+    "finalComponentTestsPassed": 12,
+    "finalSourceLoadingTestsPassed": 2,
+    "typecheck": "passed",
+    "lint": "full passed and final changed files passed",
+    "format": "changed files passed",
+    "build": "Netlify CLI build and deploy passed",
+    "diffCheck": "passed"
+  },
+  "browser": {
+    "canvas": "Personas",
+    "sourceSequence": 117,
+    "voice": "off",
+    "sceneStatus": "No scenes available",
+    "loaded": true,
+    "browserErrors": [],
+    "originalTab": "left untouched",
+    "temporaryTab": "closed"
+  },
+  "pending": [
+    "Live microphone adherence to visible-only instructions",
+    "Scene replacement during active voice",
+    "Partial-note exclusion during active voice"
+  ],
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "unchanged": true
+  },
+  "limits": [
+    "Model-mediated instruction-source scope, not a privacy or access-control boundary",
+    "Dirty working source; no exact-head CI claim",
+    "No paid synthetic evaluation or hosted schema/admin data write",
+    "Key rotation still required before milestone closure"
+  ]
+}

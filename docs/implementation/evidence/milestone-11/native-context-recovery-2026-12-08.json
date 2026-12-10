@@ -1,0 +1,40 @@
+{
+  "datePacific": "2026-12-08",
+  "feature": "Recoverable native Decisions context refresh",
+  "deployId": "6b18fee68a2c59285adb257f",
+  "state": "ready",
+  "region": "sfo",
+  "productionUnchanged": true,
+  "build": "m11-e56-context-recovery-m11-37-2026-12-08",
+  "browser": {
+    "surface": "Codex internal browser",
+    "authenticatedBuildConfirmed": true,
+    "nativeEnabled": true,
+    "renewable": true,
+    "originalTabPreserved": true,
+    "microphoneStarted": false
+  },
+  "changes": [
+    "Post-readiness context rejection/send failure/timeout retries with 1/2/4/8/15-second capped backoff",
+    "Independent four-second acknowledgment deadline for each phase",
+    "Fresh correlation IDs; late errors cannot end media",
+    "New actions with uncertain context cannot execute native answers",
+    "Signed recovery receipts without native answers use regular executor with fresh server grounding",
+    "Recovery/quarantine survives worker renewal",
+    "Initial readiness, usage recording and capacity failures retain distinct fatal stop reasons"
+  ],
+  "checks": {
+    "fullPassed": 1022,
+    "skipped": 11,
+    "focusedPassed": 118,
+    "typecheck": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "diff": "pass",
+    "deployBuild": "pass"
+  },
+  "hostedWrites": 0,
+  "paidProviderChecks": 0,
+  "sourceReference": "https://developers.openai.com/api/reference/resources/live/sideband-websocket",
+  "acceptance": "Short fresh voice/document regression and extended acoustic continuity remain pending. Exact historical Dec 8 failure subtype unproven."
+}

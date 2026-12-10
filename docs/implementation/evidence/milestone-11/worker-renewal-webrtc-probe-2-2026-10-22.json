@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-22",
+  "transport": "webrtc",
+  "attempt": 2,
+  "microphone": false,
+  "participantData": false,
+  "syntheticSilentMedia": true,
+  "events": [
+    {
+      "role": "primary",
+      "type": "session.started"
+    },
+    {
+      "role": "old",
+      "type": "socket_open"
+    },
+    {
+      "role": "old",
+      "type": "session.started"
+    },
+    {
+      "role": "replacement",
+      "type": "socket_open"
+    },
+    {
+      "role": "replacement",
+      "type": "session.started"
+    },
+    {
+      "role": "primary",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-boundary"
+    },
+    {
+      "role": "old",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-boundary"
+    },
+    {
+      "role": "replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-boundary"
+    },
+    {
+      "role": "old",
+      "type": "socket_closed",
+      "code": 1005
+    },
+    {
+      "role": "primary",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-successor"
+    },
+    {
+      "role": "replacement",
+      "type": "session.thinking.appended",
+      "clientEventId": "worker-probe-successor"
+    },
+    {
+      "role": "replacement",
+      "type": "session.closed"
+    }
+  ],
+  "result": "overlap_and_detach_confirmed",
+  "creationStatus": 201,
+  "hangupStatus": 200,
+  "finalAudioSeconds": 15,
+  "providerCloseConfirmed": true
+}

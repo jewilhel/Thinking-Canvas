@@ -1,0 +1,55 @@
+{
+  "promptVersion": "m11-11",
+  "thresholdVersion": "m11-performance-preview-1",
+  "previewEligibility": 0.9,
+  "argumentThreshold": 0.95,
+  "trialActions": [
+    "select",
+    "fill",
+    "outline",
+    "undo"
+  ],
+  "productionEligibility": 0.95,
+  "qualification": false,
+  "sourceIsDirtyLocalTree": true,
+  "sourceSha256": {
+    "src/ai/jev-config.ts": "3bf350c979a918aa8d35a3a1c44436bbb41bd25914c1359cae9f8b85433eea57",
+    "src/ai/jev-primary-gateway.ts": "e1eb56ba87da20913c4b474d7fbc461a69781f21445abf3c5dcd6cc42c189081",
+    "src/voice/live-delegation-contract.ts": "43e7289131819a6fc4d0ab5ebab2fca20b3683eccb59db5dcb2c5f4c2f9023b0",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "5dec2c0f7650af60cca2c7abf00f2088928a9405dd410252c16e588dcbef319a",
+    "src/ai/jev-primary-gateway.test.ts": "7acfb6c71cc03ca5bf78337c258af1a1ad895dcb75273cd9205083ebc38e8e28",
+    "src/voice/live-canvas-request.test.ts": "f31b4e81f52d563ec7cc160412f71b645cdcbc12779573d1291a5054f7c0bdc6",
+    "scripts/diagnose-jev-live-routing.mts": "0acdcb6f75a57ce7b6cad675e3c00e6be82d12d920dd7cba5e414786f489ea8d"
+  },
+  "deploy": {
+    "id": "6ac3e83e2c72fa5b3d81dc16",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "validation": {
+    "unitPassed": 677,
+    "existingSkipped": 11,
+    "focusedPassed": 19,
+    "typecheck": true,
+    "lint": true,
+    "formattingTargeted": true,
+    "build": "Netlify deploy command completed successfully",
+    "microphonePerformance": "pending"
+  },
+  "diagnosticSourceNote": "Provider diagnostic preceded numeric telemetry-only addition; source hashes are separate.",
+  "browser": {
+    "canvasLoaded": true,
+    "savedThroughSequence": 27,
+    "voice": "off",
+    "screenshot": "fragment-performance-preview-ready-2026-10-05.png"
+  }
+}

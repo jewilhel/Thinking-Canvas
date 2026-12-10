@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-22",
+  "environment": "local Supabase Docker only",
+  "privateWebsocketCheckpoint": true,
+  "privateWebsocketReceipt": true,
+  "hostedWrite": false,
+  "participantData": false
+}

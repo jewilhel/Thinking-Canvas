@@ -1,0 +1,218 @@
+{
+  "recordedAt": "2026-10-05T06:15:04.804220+00:00",
+  "sourceDeployment": "6ac33862daeb02dcd7dfab43",
+  "sessionId": "0a9e0c6a-480e-408f-b4e3-8a6f0604d79c",
+  "handoffEvents": [
+    {
+      "timestamp": "2026-10-05T05:59:03.437Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EVW11Xqa9IOwL6n4T4abZ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:04.492Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EVW11Xqa9IOwL6n4T4abZ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:07.881Z",
+      "reason": "invalid_decision",
+      "taskId": "0673375f-1cef-49f1-9998-f987db01fb94",
+      "durationMs": 235
+    },
+    {
+      "timestamp": "2026-10-05T05:59:11.657Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EVW11Xqa9IOwL6n4T4abZ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:12.282Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EVW11Xqa9IOwL6n4T4abZ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:17.169Z",
+      "stage": "observed_canvas_request",
+      "origin": "recovery",
+      "id": "control:canvas-observer:50177be6-cbbb-47c0-b982-f393c044e572"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:17.252Z",
+      "stage": "executing",
+      "origin": "recovery",
+      "id": "control:canvas-observer:50177be6-cbbb-47c0-b982-f393c044e572"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:19.521Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "5c52fd5d-325c-4b3a-a64f-974a52a330cc",
+      "durationMs": 394
+    },
+    {
+      "timestamp": "2026-10-05T05:59:19.580Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EVW1HxqxwHeh8yTiIrjOQ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:23.499Z",
+      "stage": "result_queued",
+      "origin": "recovery",
+      "id": "control:canvas-observer:50177be6-cbbb-47c0-b982-f393c044e572"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:23.503Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EVW1HxqxwHeh8yTiIrjOQ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:24.173Z",
+      "stage": "report_context_acknowledged",
+      "origin": "recovery",
+      "id": "control:canvas-observer:50177be6-cbbb-47c0-b982-f393c044e572"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:25.134Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "8cf3dec7-a493-4075-9de6-e7788591bf1e",
+      "durationMs": 273
+    },
+    {
+      "timestamp": "2026-10-05T05:59:26.368Z",
+      "stage": "observed_canvas_request",
+      "origin": "recovery",
+      "id": "control:canvas-observer:7bcf58cb-c2f2-4cec-b05a-3136a8132a63"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:31.351Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EVW1HxqxwHeh8yTiIrjOQ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:31.509Z",
+      "stage": "executing",
+      "origin": "recovery",
+      "id": "control:canvas-observer:7bcf58cb-c2f2-4cec-b05a-3136a8132a63"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:32.025Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EVW1HxqxwHeh8yTiIrjOQ"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:33.343Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "a539d28e-874e-4952-96bc-0a01c4612f83",
+      "durationMs": 405
+    },
+    {
+      "timestamp": "2026-10-05T05:59:36.037Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EVW1YxMwA6mTttsGgrgNA"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:37.770Z",
+      "stage": "result_queued",
+      "origin": "recovery",
+      "id": "control:canvas-observer:7bcf58cb-c2f2-4cec-b05a-3136a8132a63"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:38.013Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EVW1YxMwA6mTttsGgrgNA"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:38.538Z",
+      "stage": "report_context_acknowledged",
+      "origin": "recovery",
+      "id": "control:canvas-observer:7bcf58cb-c2f2-4cec-b05a-3136a8132a63"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:39.774Z",
+      "reason": "direct_action",
+      "taskId": "9fa15803-bd7c-406a-82c3-f73a9f942011",
+      "durationMs": 269
+    },
+    {
+      "timestamp": "2026-10-05T05:59:41.028Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EVW1YxMwA6mTttsGgrgNA"
+    },
+    {
+      "timestamp": "2026-10-05T05:59:50.289Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EVW1YxMwA6mTttsGgrgNA"
+    }
+  ],
+  "finding": "The already-blue no-op was a recovery review queued while the native styling task ran, and executed after its success receipt.",
+  "fixes": [
+    "Receipt-aware recovery checks wait for active execution.",
+    "Task settlement invalidates queued recovery judgments and allows same-user-version semantic reassessment.",
+    "Completed receipts in the handoff preserve original participant request wording."
+  ],
+  "verifiedFiles": {
+    "src/voice/live-delegation-owner.ts": "970e38102b5acb72e3a7ed18b95c07c18c7b0fb83f12cd622eac2af0e8ad9177",
+    "src/voice/live-ending-observer.ts": "ae8bd714a538bf413534314033dd878d55d25b6cae19601f4233d89d151da49b",
+    "src/voice/live-delegation-owner.test.ts": "2eae55812b57ae6c06df1b97d78351dbdd5b0fb17ae051cda92931dd8c82576b",
+    "src/voice/live-ending-observer.test.ts": "8356cedb44bbbf01bd981a6e78185ae0117b7534af0fc61d663435778b9e4647"
+  },
+  "checks": {
+    "focusedTestsPassed": 71,
+    "unitTestsPassed": 675,
+    "unitTestsSkipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "formatting": "passed",
+    "diffWhitespace": "passed"
+  },
+  "microphoneAcceptance": {
+    "reportedOn": "2026-10-05",
+    "source": "owner report",
+    "scenario": "Pine color change followed by undo",
+    "functionalOutcome": "pass",
+    "redundantNarration": "none reported",
+    "perceivedSpeed": "felt quicker than before",
+    "numericLatency": "unmeasured",
+    "providerAttribution": "not independently checked for this retest",
+    "scope": "specific redundant-report regression accepted; broader qualification unchanged"
+  },
+  "qualification": "unchanged; not qualified",
+  "credentialRotation": "owner deferred until before closeout; outstanding",
+  "limits": [
+    "No exact acoustic-order or apology-cause claim.",
+    "No hosted Supabase writes, new paid comparison, merge or production adoption."
+  ],
+  "deployment": {
+    "id": "6ac3402f05839cc9a6f2e934",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "productionAfter": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "productionUnchanged": true,
+  "browserVerification": {
+    "authenticatedCanvasReloaded": true,
+    "savedThroughSequence": 23,
+    "voiceOff": true,
+    "microphoneStarted": false,
+    "screenshot": "recovery-preview-ready-2026-10-04.png"
+  }
+}

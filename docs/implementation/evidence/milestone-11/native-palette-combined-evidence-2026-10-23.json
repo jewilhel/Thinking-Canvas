@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-23",
+  "status": "ready_in_E56",
+  "approval": "Owner approved risk-sensitive action and color admission for simple reversible palette requests",
+  "policy": {
+    "version": "literal_palette_combined_evidence_v1",
+    "scope": "complete supported fresh literal paired-palette request with all selected/prior targets verified and undo capability",
+    "judgmentSupport": "min(confidence, chosen probability)",
+    "actionMinimum": 0.85,
+    "colorMinimum": 0.85,
+    "actionColorRunnerUpMargin": 0.65,
+    "completeMinimum": 0.95,
+    "combinedMeanMinimum": 0.95,
+    "meanDefinition": "mean(complete, action support, color support, literal+verified target corroboration1); final term only available when all syntax/target/state/capability guards pass",
+    "strictOtherwise": 0.95,
+    "notCalibratedAccuracy": true
+  },
+  "observedExamplePolicyReplay": {
+    "actionSupport": 1,
+    "colorSupport": 0.87,
+    "complete": 1,
+    "mean": 0.9675,
+    "eligibleOnlyWithExactPaletteAndVerifiedTarget": true
+  },
+  "verification": {
+    "testsPassed": 991,
+    "skipped": 11,
+    "focusedGatewayPassed": 88,
+    "types": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "whitespace": "passed"
+  },
+  "unchanged": [
+    "native schema and full distributions",
+    "canonical permission/source/state/history/member checks",
+    "freshness/cancellation",
+    "paired palette transaction and undo",
+    "strict handling for unsupported/ambiguous/conflicting/higher-risk operations"
+  ],
+  "paidProbes": 0,
+  "hostedSchemaWrites": false,
+  "liveAcceptance": "pending",
+  "rollout": {
+    "checkedAt": "2026-10-23T22:44:46.155Z",
+    "status": "deployed_preview",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "siteRegion": "us-west-1",
+    "preview": {
+      "id": "6adbe31c2719ee5dc935f3d6",
+      "state": "ready",
+      "region": "sfo",
+      "overrides": [],
+      "functions": [
+        {
+          "name": "voice-supervisor-background"
+        },
+        {
+          "name": "___netlify-server-handler"
+        }
+      ],
+      "context": "branch-deploy",
+      "commitRef": null,
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "build": "m11-e56-palette-evidence-m11-31-2026-10-23"
+    },
+    "production": {
+      "id": "6aba0c619ea4800008a55579",
+      "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+      "region": "sfo",
+      "changed": false
+    },
+    "databaseMoved": false,
+    "paidSyntheticChecks": 0,
+    "liveLatencyVerified": false
+  },
+  "browserVerification": {
+    "build": "m11-e56-palette-evidence-m11-31-2026-10-23",
+    "enabled": true,
+    "nativeMode": true,
+    "originalTabRefreshed": false
+  }
+}

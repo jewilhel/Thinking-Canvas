@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-27",
+  "feature": "Optional gentle voice connection tone",
+  "defaultEnabled": false,
+  "settingsScope": "account",
+  "schemaMigration": false,
+  "deploy": {
+    "deployId": "6ae053d1b1ce0fc072c62ac6",
+    "state": "ready",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "region": "sfo",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "productionUnchanged": true,
+    "publishedDeploy": "6aba0c619ea4800008a55579"
+  },
+  "build": "m11-e56-gentle-connection-tone-m11-34-2026-10-27",
+  "checks": {
+    "testsPassed": 1007,
+    "testsSkipped": 11,
+    "typecheck": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "diff": "pass"
+  },
+  "browser": {
+    "surface": "Codex internal browser",
+    "canvas": "Personas",
+    "toggle": "Play a gentle tone while connecting",
+    "observedChecked": false,
+    "buildVerified": true,
+    "originalTabPreserved": true,
+    "microphoneSessionStarted": false,
+    "settingsMutated": false,
+    "screenshot": "gentle-connection-tone-settings-2026-10-27.png"
+  },
+  "acceptance": {
+    "audibleComfort": "pending owner listening",
+    "actualGreetingOverlap": "pending owner listening"
+  },
+  "behavior": {
+    "cadenceMs": 3600,
+    "stops": [
+      "playback ready",
+      "connected",
+      "failure",
+      "cancel",
+      "disabled",
+      "unmount"
+    ],
+    "reconnectTone": false,
+    "workerRenewalTone": false
+  }
+}

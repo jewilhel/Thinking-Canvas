@@ -1,0 +1,407 @@
+{
+  "manifest": {
+    "promptVersion": "m11-14",
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 2,
+    "cases": [
+      {
+        "request": "Make it red.",
+        "style": {
+          "fill": "#f87171",
+          "outline": "#b91c1c"
+        },
+        "targets": ["00000000-0000-4000-8000-000000000006"]
+      },
+      {
+        "request": "Make it pale green.",
+        "style": {
+          "fill": "#dcfce7",
+          "outline": "#16a34a"
+        },
+        "targets": ["00000000-0000-4000-8000-000000000006"]
+      },
+      {
+        "request": "Turn that note blue.",
+        "style": {
+          "fill": "#38bdf8",
+          "outline": "#0369a1"
+        },
+        "targets": ["00000000-0000-4000-8000-000000000006"]
+      },
+      {
+        "request": "Make Beta blue.",
+        "style": {
+          "fill": "#38bdf8",
+          "outline": "#0369a1"
+        },
+        "targets": ["00000000-0000-4000-8000-000000000006"],
+        "targetIndex": 1
+      },
+      {
+        "request": "Make it red.",
+        "style": {
+          "fill": "#f87171",
+          "outline": "#b91c1c"
+        },
+        "targets": ["00000000-0000-4000-8000-000000000009"],
+        "targetIndex": 1
+      },
+      {
+        "request": "Make it blue.",
+        "style": null,
+        "targets": []
+      },
+      {
+        "request": "Make it blue.",
+        "style": null,
+        "targets": ["00000000-0000-4000-8000-000000000099"]
+      },
+      {
+        "request": "Make it blue.",
+        "style": null,
+        "targets": [
+          "00000000-0000-4000-8000-000000000006",
+          "00000000-0000-4000-8000-000000000009"
+        ]
+      },
+      {
+        "request": "Do not make it red.",
+        "style": null,
+        "targets": ["00000000-0000-4000-8000-000000000006"]
+      },
+      {
+        "request": "I am quoting 'make it red', not requesting a change.",
+        "style": null,
+        "targets": ["00000000-0000-4000-8000-000000000006"]
+      }
+    ],
+    "batchCapCents": 100,
+    "sourceSha256": "a9e513a7898a1fc26ca253a68242fd323ede19fbe16733fe4162cea7bef91558"
+  },
+  "batchId": "740247d9-27e8-47e1-a684-14558f89ee50",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 125,
+      "settled": true,
+      "conservativeUnits": 125
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 125,
+      "settled": true,
+      "conservativeUnits": 125
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 127,
+      "settled": true,
+      "conservativeUnits": 127
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 127,
+      "settled": true,
+      "conservativeUnits": 127
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 133,
+      "settled": true,
+      "conservativeUnits": 133
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 133,
+      "settled": true,
+      "conservativeUnits": 133
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 130,
+      "settled": true,
+      "conservativeUnits": 130
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 131,
+      "settled": true,
+      "conservativeUnits": 131
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 131,
+      "settled": true,
+      "conservativeUnits": 131
+    }
+  ],
+  "rows": [
+    {
+      "request": "Make it red.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 950.5129999999999
+    },
+    {
+      "request": "Make it red.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 376.21837500000015
+    },
+    {
+      "request": "Make it pale green.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 520.4472919999998
+    },
+    {
+      "request": "Make it pale green.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 418.38200000000006
+    },
+    {
+      "request": "Turn that note blue.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 351.0401660000002
+    },
+    {
+      "request": "Turn that note blue.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 527.6204579999999
+    },
+    {
+      "request": "Make Beta blue.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 357.6219580000002
+    },
+    {
+      "request": "Make Beta blue.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 513.3934999999992
+    },
+    {
+      "request": "Make it red.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 417.98079099999995
+    },
+    {
+      "request": "Make it red.",
+      "repetition": 1,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 352.2555830000001
+    },
+    {
+      "request": "Make it blue.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 303.3261249999996
+    },
+    {
+      "request": "Make it blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 395.8507499999996
+    },
+    {
+      "request": "Make it blue.",
+      "repetition": 0,
+      "reason": "styling_disabled_or_target_unresolved",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 367.65820799999983
+    },
+    {
+      "request": "Make it blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 626.0622080000003
+    },
+    {
+      "request": "Make it blue.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 423.44720899999993
+    },
+    {
+      "request": "Make it blue.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 315.42412499999955
+    },
+    {
+      "request": "Do not make it red.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 351.80641600000126
+    },
+    {
+      "request": "Do not make it red.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 440.5679170000003
+    },
+    {
+      "request": "I am quoting 'make it red', not requesting a change.",
+      "repetition": 0,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 366.2320830000008
+    },
+    {
+      "request": "I am quoting 'make it red', not requesting a change.",
+      "repetition": 1,
+      "reason": "request_not_atomic_or_supported",
+      "status": "failed",
+      "correctDirect": false,
+      "wrongDirect": false,
+      "durationMs": 331.5103330000002
+    }
+  ]
+}

@@ -2,6 +2,10 @@ import { validateVoiceName } from "@/voice/preferred-name";
 import { organizeCanvasCommands } from "@/ai/organize-canvas";
 import "server-only";
 import {
+  executableToolCalls,
+  visibleVoiceSuccess,
+} from "./executable-tool-calls";
+import {
   validateCanvasNavigation,
   type CanvasNavigation,
 } from "./canvas-navigation";
@@ -59,7 +63,7 @@ import {
   commentThreadDetailSchema,
   inspectCanvasObjects,
   inspectCommentThreads,
-  validateConnectedPath,
+  resolveAiRunSelection,
 } from "@/ai/grounding";
 import {
   assertReviewChangesWithinScope,
@@ -113,6 +117,9 @@ import { getAuthenticatedUser } from "@/lib/auth/session";
 import type { Json } from "@/lib/supabase/database.types";
 import { undoAiTransaction } from "@/ai/transaction-service";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { waitForAiPresentationDelay } from "./execution-delay";
+import { compactAiProjection } from "./compact-projection";
+import { parseVoiceExecutionEnvironment } from "@/voice/execution-config";
 
 const runRequestSchema = z.strictObject({
   runId: z.uuid(),
@@ -195,6 +202,8 @@ export async function completeAiRun(
     onCheckpoint?: (checkpoint: string) => void;
     /** Volatile context; never stored in the invoking comment or run metadata. */
     voiceConversation?: string;
+    voiceSessionElapsedSeconds?: number;
+    voiceSelectedObjectIds?: string[];
     gateway?: PrimaryAiGateway;
     beforeComplete?: () => Promise<void>;
   } = {},
@@ -217,12 +226,18 @@ export async function completeAiRun(
   if (run.requested_by !== user.id || run.canvas_id !== canvasId) {
     throw new AiRunAccessError("AI run is not accessible.");
   }
+  options.onCheckpoint?.("run_owner_verified");
   // Voice-created requests can only run through their bounded, metered owner.
-  const voiceTask = await createServiceClient()
-    .from("voice_delegations")
-    .select("id,session_id")
-    .eq("id", run.idempotency_key)
-    .maybeSingle();
+  // Independent reads after authenticating and verifying the run's ownership.
+  // Both checks still finish before starting work or loading canvas context.
+  const [voiceTask, accessResult] = await Promise.all([
+    createServiceClient()
+      .from("voice_delegations")
+      .select("id,session_id")
+      .eq("id", run.idempotency_key)
+      .maybeSingle(),
+    supabase.rpc("get_canvas_ai_access", { target_canvas_id: run.canvas_id }),
+  ]);
   if (
     voiceTask.error ||
     (options.voiceConversation !== undefined &&
@@ -235,13 +250,11 @@ export async function completeAiRun(
   ) {
     throw new AiRunAccessError("Voice requests must use the live task owner.");
   }
-  const accessResult = await supabase.rpc("get_canvas_ai_access", {
-    target_canvas_id: run.canvas_id,
-  });
   const currentAuthority = accessResult.data?.[0]?.effective_authority;
   if (accessResult.error || !currentAuthority) {
     throw new AiRunAccessError("The primary AI is no longer available.");
   }
+  options.onCheckpoint?.("access_verified");
   if (run.status === "completed" && run.output_reply_id) {
     return { runId: run.id, replyId: run.output_reply_id, status: run.status };
   }
@@ -253,21 +266,23 @@ export async function completeAiRun(
   ) {
     throw new AiRunConflictError("AI run is not queued.");
   }
-  if (run.status === "queued") {
-    const started = await supabase.rpc("start_ai_run", {
-      target_run_id: run.id,
-    });
-    if (started.error) throw new AiRunConflictError(started.error.message);
-  }
+  // Authorization is already verified. Starting the run and loading its RLS-protected
+  // context are independent; both must succeed before projection or provider work.
+  const startRun =
+    run.status === "queued"
+      ? supabase.rpc("start_ai_run", { target_run_id: run.id })
+      : Promise.resolve({ error: null });
   options.onStatus?.("projecting");
 
   const [
+    started,
     commentResult,
     replyResult,
     snapshotResult,
     updatesResult,
     threadsResult,
   ] = await Promise.all([
+    startRun,
     supabase
       .from("comments")
       .select(
@@ -303,6 +318,7 @@ export async function completeAiRun(
       .in("status", ["open", "resolved"])
       .order("created_at", { ascending: true }),
   ]);
+  if (started.error) throw new AiRunConflictError(started.error.message);
   if (
     commentResult.error ||
     !commentResult.data ||
@@ -314,6 +330,7 @@ export async function completeAiRun(
   ) {
     throw new AiRunConflictError("AI context is no longer available.");
   }
+  options.onCheckpoint?.("context_loaded");
 
   const compacted = await buildCompactedSnapshot(
     snapshotResult.data
@@ -330,6 +347,7 @@ export async function completeAiRun(
     })),
   );
   const sourceObjects = listCanvasObjectsV2(compacted.document);
+  options.onCheckpoint?.("state_reconstructed");
   const sourceDocumentTarget = firstRelatedRow(
     commentResult.data.comment_document_targets,
   );
@@ -338,7 +356,10 @@ export async function completeAiRun(
   );
   const instruction =
     options.voiceConversation !== undefined
-      ? voiceConversationInstruction(options.voiceConversation)
+      ? voiceConversationInstruction(
+          options.voiceConversation,
+          options.voiceSessionElapsedSeconds,
+        )
       : (replyResult.data?.body ?? commentResult.data.body);
   const allowedToolNames = allowedRunAiToolNames({
     authority: currentAuthority,
@@ -394,13 +415,14 @@ export async function completeAiRun(
           commentResult.data.anchor_x !== null &&
           commentResult.data.anchor_y !== null,
       });
-  if (run.ordered_context_ids.length > 1) {
-    validateConnectedPath({
-      canvasId: run.canvas_id,
-      objects: sourceObjects,
-      orderedObjectIds: run.ordered_context_ids,
-    });
-  }
+  const selectedObjectIds = resolveAiRunSelection({
+    canvasId: run.canvas_id,
+    objects: sourceObjects,
+    orderedContextIds: run.ordered_context_ids,
+    voiceTaskVerified: !!voiceTask.data,
+    voiceSelectedObjectIds: options.voiceSelectedObjectIds,
+  });
+
   const objectDetails = buildCanvasObjectDetails(run.canvas_id, sourceObjects);
   const objects = objectDetails.map((object) => ({
     id: object.id,
@@ -519,7 +541,12 @@ export async function completeAiRun(
     truncated: false,
   };
   const serializedBytes = new TextEncoder().encode(
-    JSON.stringify(projectionBase),
+    JSON.stringify(
+      parseVoiceExecutionEnvironment(process.env)
+        .THINKING_CANVAS_AI_OPTIMIZED_EXECUTION
+        ? compactAiProjection(projectionBase)
+        : projectionBase,
+    ),
   ).length;
   if (serializedBytes > AI_PROJECTION_MAX_SERIALIZED_BYTES) {
     throw new AiRunConflictError(
@@ -565,7 +592,7 @@ export async function completeAiRun(
       idempotencyKey: run.idempotency_key,
       authority: currentAuthority,
       instruction,
-      selectedPathIds: run.ordered_context_ids,
+      selectedPathIds: selectedObjectIds,
       reviewContext: {
         kind: reviewScope.kind,
         objectIds: reviewScope.objectIds,
@@ -585,6 +612,7 @@ export async function completeAiRun(
     signal: options.signal,
   };
   if (!gatewayResult) {
+    options.onCheckpoint?.("projection_ready");
     const providerConfig = parsePrimaryAiProviderEnvironment(process.env);
     const estimatedInputTokens = estimateAiInputTokens({
       instruction,
@@ -615,17 +643,14 @@ export async function completeAiRun(
       }
       throw new AiRunConflictError(message);
     }
-    await new Promise<void>((resolve, reject) => {
-      const timeout = setTimeout(resolve, 1_200);
-      options.signal?.addEventListener(
-        "abort",
-        () => {
-          clearTimeout(timeout);
-          reject(new DOMException("The AI run was cancelled.", "AbortError"));
-        },
-        { once: true },
-      );
-    });
+    options.onCheckpoint?.("budget_reserved");
+    await waitForAiPresentationDelay(
+      parseVoiceExecutionEnvironment(process.env)
+        .THINKING_CANVAS_AI_OPTIMIZED_EXECUTION
+        ? 0
+        : 1200,
+      options.signal,
+    );
     throwIfAiRunAborted(options.signal);
     const requested = await requestPrimaryAiWithRetry(
       gateway,
@@ -646,10 +671,7 @@ export async function completeAiRun(
     throw new AiProviderOutputError();
   }
   if (options.readOnly && toolCalls.length) throw new AiProviderOutputError();
-  const clarification =
-    voiceTask.data &&
-    toolCalls.find((call) => call.toolName === "ask_voice_clarification");
-  if (clarification) toolCalls = [clarification];
+  toolCalls = executableToolCalls(toolCalls, !!voiceTask.data);
   let clarificationQuestion: string | null = null;
   let endSession = false;
   const isNewObjectReview = toolCalls.some(
@@ -711,6 +733,8 @@ export async function completeAiRun(
     sceneId: string;
     created: boolean;
   }> = [];
+  let successfulVoiceUndo = false;
+  let incompleteVoiceUndo = false;
   const navigationTools: CanvasNavigation[] = [];
   const replySections = [plainLanguageAiReply(gatewayResult.reply.body)];
   for (const toolCall of toolCalls) {
@@ -966,6 +990,7 @@ export async function completeAiRun(
           "The latest AI change could not be loaded.",
         );
       if (!latest.data) {
+        incompleteVoiceUndo = true;
         replySections.push(
           "There is no remaining undoable AI change from you on this canvas.",
         );
@@ -980,6 +1005,8 @@ export async function completeAiRun(
           signal: options.signal,
         },
       );
+      successfulVoiceUndo = true;
+      incompleteVoiceUndo ||= undo.conflicts.length > 0;
       replySections.push(
         undo.conflicts.length
           ? "Undid the parts of the last AI change that could be safely reversed. Conflicting later edits were preserved."
@@ -1908,6 +1935,20 @@ export async function completeAiRun(
       completionResult.error?.message ?? "AI reply could not be saved.",
     );
   }
+  // Follow verified execution order, including a named selection after an edit.
+  let conversationalTargetIds: string[] = [];
+  let navigationIndex = 0;
+  for (const call of toolCalls) {
+    const effect =
+      reviewStageToolResults.find((r) => r.callKey === call.callKey) ??
+      trustedExecutionResults.find((r) => r.callKey === call.callKey);
+    const navigation =
+      call.toolName === "navigate_canvas"
+        ? navigationTools[navigationIndex++]
+        : undefined;
+    const targets = effect?.affectedObjectIds ?? navigation?.objectIds;
+    if (targets?.length) conversationalTargetIds = targets;
+  }
   return {
     runId: completionResult.data[0].run_id,
     replyId: completionResult.data[0].reply_id,
@@ -1915,6 +1956,20 @@ export async function completeAiRun(
     changeSetId: reviewStageToolResults.at(-1)?.changeSetId ?? null,
     storyChanged: storyToolResults.length > 0,
     clarificationQuestion,
+    conversationalTargetIds,
+    visibleActionOnly: visibleVoiceSuccess({
+      voice: !!voiceTask.data,
+      spokenConfirmationRequired: gatewayResult.spokenConfirmationRequired,
+      clarification: !!clarificationQuestion,
+      ending: endSession,
+      toolNames: toolCalls.map((call) => call.toolName),
+      navigationActions: navigationTools.map((navigation) => navigation.action),
+      appliedStyleCommandTypes: reviewStageToolResults.map(
+        (result) => result.commandTypes,
+      ),
+      trustedEditor: currentAuthority === "trusted_editor",
+      successfulUndo: successfulVoiceUndo && !incompleteVoiceUndo,
+    }),
     endSession,
     reportBeforeEnding:
       endSession &&

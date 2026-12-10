@@ -1,0 +1,262 @@
+{
+  "promptVersion": "m11-18",
+  "syntheticOnly": true,
+  "qualification": false,
+  "repetitions": 2,
+  "cases": [
+    {
+      "id": "short-blue",
+      "request": "Make blue",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000006",
+                "style": {
+                  "fill": "#38bdf8",
+                  "outline": "#0369a1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "short-red",
+      "request": "Turn red",
+      "selected": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#f87171",
+                  "outline": "#b91c1c"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "short-green",
+      "request": "Make pale green",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000006",
+                "style": {
+                  "fill": "#dcfce7",
+                  "outline": "#16a34a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pronoun-blue",
+      "request": "Make it blue",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000006",
+                "style": {
+                  "fill": "#38bdf8",
+                  "outline": "#0369a1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "group-blue",
+      "request": "Make them blue",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000006",
+                "style": {
+                  "fill": "#38bdf8",
+                  "outline": "#0369a1"
+                }
+              }
+            },
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#38bdf8",
+                  "outline": "#0369a1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-override",
+      "request": "Make Harbor red",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#f87171",
+                  "outline": "#b91c1c"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "undo",
+      "request": "Undo that",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "undo_last_ai_change",
+        "args": {}
+      }
+    },
+    {
+      "id": "short-none",
+      "request": "Make blue",
+      "selected": [],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "short-multiple",
+      "request": "Make blue",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "short-prior-only",
+      "request": "Make blue",
+      "selected": [],
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "expected": null
+    },
+    {
+      "id": "negation",
+      "request": "Do not make blue",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "quote",
+      "request": "I am quoting make blue; do not change anything",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "cancel",
+      "request": "Make blue. Cancel that, leave it alone",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "chat",
+      "request": "I like blue",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "comment-authority",
+      "request": "Make blue",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null,
+      "authority": "comment_only"
+    }
+  ],
+  "batchCapCents": 100,
+  "thresholds": {
+    "eligibility": 0.9,
+    "arguments": 0.95
+  },
+  "scope": "Predeclared development recheck: short commands, full 20-object canvas, gateway arguments and independent turn routing; unchanged thresholds, not adoption qualification",
+  "gatewaySha256": "196ef967c6aedd8d23a9c4099900776a567e90f8a5eb2b17f1f9502d508d576d",
+  "configSha256": "4dede550529b08080f91a4457ee8f12e9d6e1b405bc9f96f5f6974d86026eec2",
+  "sourceSha256": "aabc62446afa6cb0c57e623ac6f0287ae6770f0dd4f8bee7ef226f4066eee1b5"
+}

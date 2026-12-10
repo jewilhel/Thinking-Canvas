@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-21",
+  "change": "New Text-tool objects default to horizontal center and vertical middle",
+  "preserved": "Existing text alignment and sticky/other-object defaults",
+  "validation": {
+    "focusedTestsPassed": 9,
+    "typecheck": "passed",
+    "lint": "changed file passed",
+    "format": "changed file passed",
+    "diff": "passed",
+    "build": "Netlify build/deploy passed"
+  },
+  "browser": {
+    "canvas": "Personas",
+    "createdTemporaryTextAtSequence": 173,
+    "defaultAlignCenterSelected": true,
+    "defaultAlignVerticalCenterSelected": true,
+    "temporaryTextRemovedAtSequence": 174,
+    "originalTab": "not reloaded or edited; prior user-created text preserved",
+    "voice": "off"
+  },
+  "deploy": {
+    "id": "6ad9b2eed7946ff6f2baf13e",
+    "state": "ready",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "context": "branch-deploy",
+    "commitRef": null,
+    "buildRef": "m11-e56-centered-canvas-text-m11-18-2026-10-21"
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "unchanged": true
+  },
+  "milestone": "closure still pending; key rotation remains due before closeout"
+}

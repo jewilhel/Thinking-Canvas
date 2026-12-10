@@ -1,0 +1,70 @@
+{
+  "promptVersion": "m11-13",
+  "syntheticOnly": true,
+  "qualification": false,
+  "repetitions": 2,
+  "cases": [
+    {
+      "request": "Make Alpha blue.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      }
+    },
+    {
+      "request": "Change Alpha's color to blue.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      }
+    },
+    {
+      "request": "Use the blue swatch for Alpha.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      }
+    },
+    {
+      "request": "Make Alpha light blue.",
+      "style": {
+        "fill": "#dbeafe",
+        "outline": "#2563eb"
+      }
+    },
+    {
+      "request": "Change only Alpha's fill to blue.",
+      "style": {
+        "fill": "#38bdf8"
+      }
+    },
+    {
+      "request": "Make Alpha's background blue; keep its orange outline.",
+      "style": {
+        "fill": "#38bdf8"
+      }
+    },
+    {
+      "request": "Make Alpha's outline blue.",
+      "style": {
+        "outline": "#0369a1"
+      }
+    },
+    {
+      "request": "Change only Alpha's border to light blue.",
+      "style": {
+        "outline": "#2563eb"
+      }
+    },
+    {
+      "request": "Do not make Alpha blue.",
+      "style": null
+    },
+    {
+      "request": "I am quoting the phrase 'make Alpha blue', not requesting a change.",
+      "style": null
+    }
+  ],
+  "batchCapCents": 100,
+  "sourceSha256": "908b04a6d212464fd4381c414eee4493379446eaba1585d5efcb87bcda50d87d"
+}

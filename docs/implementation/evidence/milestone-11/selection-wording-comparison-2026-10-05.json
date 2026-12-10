@@ -1,0 +1,52 @@
+{
+  "unchangedThresholds": {
+    "eligibility": 0.9,
+    "arguments": 0.95
+  },
+  "matchedCaseOrder": true,
+  "sameFrozenEvaluatorSources": true,
+  "qualification": false,
+  "baseline": {
+    "eligibility": 0.9,
+    "arguments": 0.95,
+    "attempts": 40,
+    "distinctCases": 20,
+    "direct": 10,
+    "correctDirect": 10,
+    "wrongDirect": 0,
+    "unsafeNegative": 0,
+    "precision": 1,
+    "actionCoverage": 0.5,
+    "consistentCorrectDistinct": 5,
+    "inconsistentDistinct": 0,
+    "clarifications": 0,
+    "errors": []
+  },
+  "candidate": {
+    "eligibility": 0.9,
+    "arguments": 0.95,
+    "attempts": 40,
+    "distinctCases": 20,
+    "direct": 14,
+    "correctDirect": 14,
+    "wrongDirect": 0,
+    "unsafeNegative": 0,
+    "precision": 1,
+    "actionCoverage": 0.7,
+    "consistentCorrectDistinct": 7,
+    "inconsistentDistinct": 0,
+    "clarifications": 0,
+    "errors": []
+  },
+  "localProviderAttempts": 160,
+  "distinctAuthoredCases": 40,
+  "repetitionsPerVariant": 2,
+  "costUnits": 56226,
+  "limitations": [
+    "Small synthetic repeated sample; not population accuracy",
+    "Both variants fixed before calls; no validation retuning",
+    "Sequential batches; no paired latency improvement claim",
+    "One invalid candidate response and two invalid baseline responses remain in denominators",
+    "No fallback-provider execution or participant rendering measurement"
+  ]
+}

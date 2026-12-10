@@ -478,3 +478,179 @@ it("holds silence through a final acknowledgment and releases it after a verifie
     "session.commentary.append",
   );
 });
+
+it("rejects an old receipt-dependent decision and rechecks changed task evidence", async () => {
+  let resolveFirst!: (decision: {
+    end: boolean;
+    canvasAction: boolean;
+  }) => void;
+  const check = vi
+    .fn()
+    .mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveFirst = resolve;
+        }),
+    )
+    .mockResolvedValue({ end: true, canvasAction: false });
+  const approved = vi.fn();
+  const observer = new LiveEndingObserver(
+    check,
+    vi.fn(),
+    undefined,
+    undefined,
+    approved,
+  );
+  observer.receive(input("Once it's saved, let's stop."), 0);
+  observer.receive(output("Talk soon!"), 1000);
+  observer.tick(false, true, 2600);
+  observer.taskEvidenceChanged();
+  resolveFirst({ end: true, canvasAction: false });
+  await vi.waitFor(() => expect(observer.busy).toBe(false));
+  expect(approved).not.toHaveBeenCalled();
+  observer.tick(false, true, 3000);
+  await vi.waitFor(() => expect(approved).toHaveBeenCalledOnce());
+  expect(check).toHaveBeenCalledTimes(2);
+});
+
+it("waits for active execution before receipt-aware recovery, then checks the new result", async () => {
+  const check = vi.fn(async (text: string) => {
+    const state = JSON.parse(text);
+    return { end: false, canvasAction: state.completedTasks.length === 0 };
+  });
+  const requestCanvas = vi.fn();
+  let completedTasks: { id: string; text: string }[] = [];
+  const observer = new LiveEndingObserver(
+    check,
+    vi.fn(),
+    undefined,
+    requestCanvas,
+    undefined,
+    undefined,
+    (context) => JSON.stringify({ turns: JSON.parse(context), completedTasks }),
+  );
+  observer.receive(input("Make Pine blue"), 0);
+  observer.receive(output("Checking"), 100);
+  observer.tick(true, true, 2000, true, true);
+  expect(check).not.toHaveBeenCalled();
+  completedTasks = [{ id: "style", text: "Pine changed to blue" }];
+  observer.taskEvidenceChanged();
+  observer.tick(true, true, 2300, true, false);
+  await vi.waitFor(() => expect(observer.busy).toBe(false));
+  expect(check).toHaveBeenCalledOnce();
+  expect(requestCanvas).not.toHaveBeenCalled();
+});
+
+it("requests one farewell for a met instructed condition and waits for its delivery", async () => {
+  const farewell = vi.fn(),
+    end = vi.fn();
+  const check = vi
+    .fn()
+    .mockResolvedValueOnce({
+      end: false,
+      canvasAction: false,
+      readyToEnd: true,
+    })
+    .mockResolvedValueOnce({
+      end: false,
+      canvasAction: false,
+      readyToEnd: true,
+    })
+    .mockResolvedValueOnce({
+      end: true,
+      canvasAction: false,
+      readyToEnd: false,
+    });
+  const observer = new LiveEndingObserver(
+    check,
+    end,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    farewell,
+  );
+  observer.receive(input("When my question is answered, end the session."), 0);
+  observer.receive(output("Here is the answer."), 100);
+  observer.tick(false, true, 2000);
+  await vi.waitFor(() => expect(farewell).toHaveBeenCalledOnce());
+  expect(end).not.toHaveBeenCalled();
+  observer.receive(output("That completes the answer."), 2100);
+  observer.tick(false, true, 4000);
+  await vi.waitFor(() => expect(observer.busy).toBe(false));
+  expect(farewell).toHaveBeenCalledOnce();
+  observer.receive(output("Take care, see you next time."), 4100);
+  observer.tick(false, true, 6000);
+  await vi.waitFor(() => expect(observer.busy).toBe(false));
+  observer.tick(false, true, 6200);
+  expect(end).toHaveBeenCalledOnce();
+});
+it("discards a stale ready-to-close decision after participant correction", async () => {
+  let resolve!: (value: {
+    end: boolean;
+    canvasAction: boolean;
+    readyToEnd: boolean;
+  }) => void;
+  const farewell = vi.fn();
+  const observer = new LiveEndingObserver(
+    () => new Promise((r) => (resolve = r)),
+    vi.fn(),
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    farewell,
+  );
+  observer.receive(input("Looks good"), 0);
+  observer.receive(output("All set"), 100);
+  observer.tick(false, true, 2000);
+  observer.receive(input("Actually change the last item first"), 2100);
+  resolve({ end: false, canvasAction: false, readyToEnd: true });
+  await vi.waitFor(() => expect(observer.busy).toBe(false));
+  expect(farewell).not.toHaveBeenCalled();
+});
+it("can route an instructed startup action without requiring participant speech", async () => {
+  const route = vi.fn();
+  const observer = new LiveEndingObserver(
+    async () => ({ end: false, canvasAction: true }),
+    vi.fn(),
+    undefined,
+    route,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    true,
+  );
+  observer.receive(output("I'll read your designated note."), 100);
+  observer.tick(false, true, 2000);
+  await vi.waitFor(() => expect(route).toHaveBeenCalledOnce());
+});
+
+it("discards an in-flight canvas recovery judgment when native evidence changes and can review missing work again", async () => {
+  let resolve!: (value: { end: boolean; canvasAction: boolean }) => void;
+  const check = vi
+    .fn()
+    .mockImplementationOnce(
+      () =>
+        new Promise((r) => {
+          resolve = r;
+        }),
+    )
+    .mockResolvedValue({ end: false, canvasAction: true });
+  const request = vi.fn();
+  const observer = new LiveEndingObserver(check, vi.fn(), undefined, request);
+  observer.receive(input("Make them blue"), 0);
+  observer.receive(output("On it"), 100);
+  observer.tick(false, true, 2000);
+  expect(check).toHaveBeenCalledOnce();
+  observer.taskEvidenceChanged();
+  resolve({ end: false, canvasAction: true });
+  await vi.waitFor(() => expect(observer.busy).toBe(false));
+  expect(request).not.toHaveBeenCalled();
+  observer.tick(false, true, 2500);
+  await vi.waitFor(() => expect(request).toHaveBeenCalledOnce());
+  expect(check).toHaveBeenCalledTimes(2);
+});

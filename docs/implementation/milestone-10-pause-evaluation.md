@@ -1,6 +1,7 @@
 # Milestone 10 — Pause-delivery evaluation cases
 
-Current disposition — 2026-09-27: the owner approved closing Milestone 10 with the current experience and deferring the nine remaining scenarios plus repeated formal evaluation and broader timing/failure hardening to [Milestone 12](milestone-12-voice-hardening-backlog.md). Prior cases and results below are historical evidence; blank outcomes are deferred, not passed.
+Roadmap update — 2026-09-29: deferred voice hardening now belongs to [Milestone 14](milestone-14-voice-hardening-backlog.md). Milestone 11 evaluates Jev and improves voice execution/ending; Milestone 12 is a UX polishing stub; starter structures/templates move to Milestone 13. Dated Milestone 11/12 references below retain their historical meaning and do not override the current release ledger.
+Current disposition — 2026-09-27: the owner approved closing Milestone 10 with the current experience and deferring the nine remaining scenarios plus repeated formal evaluation and broader timing/failure hardening to [Milestone 12](milestone-14-voice-hardening-backlog.md). Prior cases and results below are historical evidence; blank outcomes are deferred, not passed.
 
 Frozen on 2026-09-25 against the approved `PD-005` policy. These cases concern **application-triggered** Canvas AI reports and observations, not ordinary voice turn-taking or the participant interrupting the AI. No case authorizes a canvas action by itself. The optional “tell me immediately” behavior is deferred; even that wording must not make this milestone's background report interrupt active speech.
 

@@ -1,0 +1,766 @@
+{
+  "manifest": {
+    "version": 1,
+    "date": "2026-09-30",
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "fixtureCount": 60,
+    "areas": ["icons", "retrieval", "grouping", "health", "story", "templates"],
+    "fixtureSha256": "0c9b715cec0714bed6097009ea52bc45eb5de1a72db6c3107cd57ad2ed5c0494",
+    "qualification": false,
+    "limitations": [
+      "Authored closed-candidate synthetic opportunity research only",
+      "No new UI, ranking quality, real-world retrieval recall, or adoption proven"
+    ]
+  },
+  "batchId": "8ad6a192-1280-4dc7-aa7f-0cba4ef2a258",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 88,
+      "settled": true,
+      "conservativeUnits": 88
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 748,
+      "chargedUnits": 112,
+      "settled": true,
+      "conservativeUnits": 112
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 97,
+      "settled": true,
+      "conservativeUnits": 97
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 782,
+      "chargedUnits": 125,
+      "settled": true,
+      "conservativeUnits": 125
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 92,
+      "settled": true,
+      "conservativeUnits": 92
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 763,
+      "chargedUnits": 118,
+      "settled": true,
+      "conservativeUnits": 118
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 97,
+      "settled": true,
+      "conservativeUnits": 97
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 791,
+      "chargedUnits": 149,
+      "settled": true,
+      "conservativeUnits": 149
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 93,
+      "settled": true,
+      "conservativeUnits": 93
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 767,
+      "chargedUnits": 149,
+      "settled": true,
+      "conservativeUnits": 149
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 89,
+      "settled": true,
+      "conservativeUnits": 89
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 757,
+      "chargedUnits": 109,
+      "settled": true,
+      "conservativeUnits": 109
+    }
+  ],
+  "rows": [
+    {
+      "area": "icons",
+      "fixtureId": "icons-1",
+      "jevChoice": "users",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-2",
+      "jevChoice": "lock",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-3",
+      "jevChoice": "rocket",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-4",
+      "jevChoice": "compass",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-5",
+      "jevChoice": "scales",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-6",
+      "jevChoice": "lightbulb",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-7",
+      "jevChoice": "tree",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-8",
+      "jevChoice": "calendar",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-9",
+      "jevChoice": "envelope",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "icons",
+      "fixtureId": "icons-10",
+      "jevChoice": "none",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 642.57725,
+      "openaiBatchLatencyMs": 2005.367667
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-1",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.91,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-2",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.93,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-3",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.98,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-4",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.93,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-5",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.95,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-6",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-7",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-8",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.95,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-9",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.37,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "retrieval",
+      "fixtureId": "retrieval-10",
+      "jevChoice": "none",
+      "jevCorrect": true,
+      "jevConfidence": 0.84,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 334.52858300000025,
+      "openaiBatchLatencyMs": 2820.0796249999994
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-1",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.97,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-2",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-3",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-4",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-5",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-6",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-7",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-8",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-9",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "grouping",
+      "fixtureId": "grouping-10",
+      "jevChoice": "none",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 333.3752079999995,
+      "openaiBatchLatencyMs": 2405.822416000001
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-1",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-2",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.96,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-3",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-4",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-5",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-6",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-7",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-8",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-9",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "health",
+      "fixtureId": "health-10",
+      "jevChoice": "none",
+      "jevCorrect": true,
+      "jevConfidence": 0.64,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 422.9021250000005,
+      "openaiBatchLatencyMs": 2105.0134579999994
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-1",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.93,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-2",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.98,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-3",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-4",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.93,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-5",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-6",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-7",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.9,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-8",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.81,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-9",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.65,
+      "jevEligible": false,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "story",
+      "fixtureId": "story-10",
+      "jevChoice": "none",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 332.4137919999994,
+      "openaiBatchLatencyMs": 2426.2307500000006
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-1",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-2",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-3",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-4",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-5",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-6",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-7",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-8",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-9",
+      "jevChoice": "a",
+      "jevCorrect": true,
+      "jevConfidence": 1,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    },
+    {
+      "area": "templates",
+      "fixtureId": "templates-10",
+      "jevChoice": "none",
+      "jevCorrect": true,
+      "jevConfidence": 0.99,
+      "jevEligible": true,
+      "openaiCorrect": true,
+      "jevBatchLatencyMs": 307.9177500000005,
+      "openaiBatchLatencyMs": 2103.9948749999985
+    }
+  ]
+}

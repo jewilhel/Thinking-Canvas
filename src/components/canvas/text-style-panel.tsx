@@ -4,6 +4,9 @@ import {
   AlignCenter,
   AlignLeft,
   AlignRight,
+  AlignVerticalJustifyStart,
+  AlignVerticalJustifyCenter,
+  AlignVerticalJustifyEnd,
   Bold,
   ExternalLink,
   Link2,
@@ -20,6 +23,7 @@ export type TextStylePatch = {
   fontSize?: number;
   fontWeight?: "normal" | "bold";
   textAlign?: "left" | "center" | "right";
+  verticalAlign?: "top" | "middle" | "bottom";
   listStyle?: "none" | "bullet" | "numbered";
   linkUrl?: string | null;
   textColor?: string;
@@ -30,6 +34,7 @@ type Props = {
   fontSize?: number;
   fontWeight?: "normal" | "bold";
   textAlign?: "left" | "center" | "right";
+  verticalAlign?: "top" | "middle" | "bottom" | null;
   listStyle?: "none" | "bullet" | "numbered";
   linkUrl?: string | null;
   textColor?: string;
@@ -76,6 +81,7 @@ export function TextStylePanel({
   fontSize,
   fontWeight,
   textAlign,
+  verticalAlign = "middle",
   listStyle,
   linkUrl,
   textColor,
@@ -233,8 +239,38 @@ export function TextStylePanel({
             </Button>
           );
         })}
+        <span
+          role="group"
+          aria-label="Vertical text alignment"
+          className="flex gap-2"
+        >
+          {(
+            [
+              ["top", "Align top", AlignVerticalJustifyStart],
+              ["middle", "Align vertical center", AlignVerticalJustifyCenter],
+              ["bottom", "Align bottom", AlignVerticalJustifyEnd],
+            ] as const
+          ).map(([alignment, label, Icon]) => (
+            <Button
+              key={alignment}
+              type="button"
+              size="icon-sm"
+              variant="outline"
+              aria-label={label}
+              title={label}
+              aria-pressed={verticalAlign === alignment}
+              onClick={() => onApply({ verticalAlign: alignment })}
+            >
+              <Icon aria-hidden="true" />
+            </Button>
+          ))}
+        </span>
         {allowLists ? (
-          <>
+          <div
+            className="flex basis-full gap-2"
+            role="group"
+            aria-label="List formatting"
+          >
             <Button
               type="button"
               size="icon-sm"
@@ -265,7 +301,7 @@ export function TextStylePanel({
             >
               <ListOrdered aria-hidden="true" />
             </Button>
-          </>
+          </div>
         ) : null}
       </div>
 

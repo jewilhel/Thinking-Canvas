@@ -4,6 +4,7 @@ import * as Y from "yjs";
 import {
   createProductCanvasDocument,
   listCanvasObjectsV2,
+  migrateLegacyShapeLabels,
   putCanvasObjectV2,
   readCanvasGroupV2,
   readCanvasObjectV2,
@@ -1784,4 +1785,44 @@ describe("product canvas command boundary", () => {
       childLayout: null,
     });
   });
+});
+
+it("persists vertical alignment on first-class labels through shape style commands, replay and undo", () => {
+  const document = createProductCanvasDocument(canvasId);
+  executeProductCanvasCommand(
+    document,
+    baseCommand("object.create", { object: shape() }),
+  );
+  migrateLegacyShapeLabels(document);
+  const label = listCanvasObjectsV2(document).find(
+    (o) => o.type === "text" && o.parentId === shapeId,
+  )!;
+  expect(label).toBeDefined();
+  const command = baseCommand("object.style", {
+    objectId: shapeId,
+    style: { verticalAlign: "bottom" },
+  });
+  const undo = new Y.UndoManager(document.getMap("canvas-objects-v2"), {
+    trackedOrigins: new Set([command.commandId]),
+  });
+  executeProductCanvasCommand(document, command);
+  expect(readCanvasObjectV2(document, label.id)!.style.verticalAlign).toBe(
+    "bottom",
+  );
+  const replay = createProductCanvasDocument(canvasId);
+  Y.applyUpdate(replay, Y.encodeStateAsUpdate(document));
+  expect(readCanvasObjectV2(replay, label.id)!.style.verticalAlign).toBe(
+    "bottom",
+  );
+  undo.undo();
+  expect(
+    readCanvasObjectV2(document, label.id)!.style.verticalAlign,
+  ).toBeUndefined();
+  undo.redo();
+  expect(readCanvasObjectV2(document, label.id)!.style.verticalAlign).toBe(
+    "bottom",
+  );
+  undo.destroy();
+  document.destroy();
+  replay.destroy();
 });

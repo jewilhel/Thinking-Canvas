@@ -297,3 +297,32 @@ export const READ_ONLY_GROUNDING_TOOLS = {
   inspect_canvas_objects: inspectCanvasObjectsSchema,
   inspect_comment_threads: inspectCommentThreadsSchema,
 } as const;
+
+/** A verified voice selection is an object set, not an ordered connected path. */
+export function resolveAiRunSelection(input: {
+  canvasId: string;
+  objects: CanvasObjectV2[];
+  orderedContextIds: string[];
+  voiceTaskVerified: boolean;
+  voiceSelectedObjectIds?: string[];
+}) {
+  if (!input.voiceTaskVerified)
+    return input.orderedContextIds.length > 1
+      ? validateConnectedPath({
+          ...input,
+          orderedObjectIds: input.orderedContextIds,
+        })
+      : input.orderedContextIds;
+  const selected = z
+    .array(z.uuid())
+    .max(100)
+    .parse(input.voiceSelectedObjectIds ?? []);
+  if (new Set(selected).size !== selected.length)
+    throw new Error("Voice selection contains duplicate objects.");
+  for (const id of selected) {
+    const object = input.objects.find((object) => object.id === id);
+    if (!object || object.canvasId !== input.canvasId)
+      throw new Error("Voice selection references an unavailable object.");
+  }
+  return selected;
+}
