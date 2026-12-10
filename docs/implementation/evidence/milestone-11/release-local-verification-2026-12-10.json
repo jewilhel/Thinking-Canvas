@@ -1,0 +1,31 @@
+{
+  "datePacific": "2026-12-10",
+  "purpose": "Owner-authorized M11 commit and merge verification",
+  "pullRequest": "https://github.com/jewilhel/Thinking-Canvas/pull/18",
+  "runtimeSourceCommit": "bf30ab880948fd2331bc285722fafaa3a2838872",
+  "localChecks": {
+    "unitPassed": 1037,
+    "unitSkippedUntilSeparatelyEnabled": 11,
+    "sqlRlsPassed": 593,
+    "databaseVoicePassed": 11,
+    "types": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "build": "pass",
+    "secretsAndJwtScan": "no findings",
+    "generatedReceiptBytes": "preserved"
+  },
+  "requiredRemoteCheck": "quality on exact PR head before protected merge; final receipt linked from PR",
+  "guardrails": [
+    "No hosted migration/account change",
+    "Production voice setting remains off",
+    "No paid provider evaluation",
+    "No blind staging of .env.local",
+    "Merge only reviewed exact head without admin bypass"
+  ],
+  "preparationCorrections": [
+    "30-second timeout only for existing 20,000-fragment lossless checkpoint fixture; assertions unchanged",
+    "Legacy SQL ledger-cap expectation reconciled with approved owner-managed migration, capped RPC rejection still tested",
+    "Generated historical JSON receipts excluded from reformatting to preserve original checksums"
+  ]
+}
