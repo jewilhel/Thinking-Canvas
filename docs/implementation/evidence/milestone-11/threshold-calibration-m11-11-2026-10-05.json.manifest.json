@@ -1,0 +1,2798 @@
+{
+  "manifest": {
+    "createdAt": "2026-10-05T18:22:53.277Z",
+    "promptVersion": "m11-11",
+    "sourceSha256": {
+      "scripts/calibrate-jev-thresholds.mts": "3ac3b85b1501878a9617cb9a2688a920a670246667db8fd2656ec9e5e11e09a4",
+      "src/ai/jev-primary-gateway.ts": "e1eb56ba87da20913c4b474d7fbc461a69781f21445abf3c5dcd6cc42c189081",
+      "src/ai/jev-config.ts": "3bf350c979a918aa8d35a3a1c44436bbb41bd25914c1359cae9f8b85433eea57",
+      "src/voice/live-delegation-contract.ts": "43e7289131819a6fc4d0ab5ebab2fca20b3683eccb59db5dcb2c5f4c2f9023b0",
+      "src/ai/milestone-11-replay.ts": "447def5d6f3b18afb732cd9505b83cb7fd7ed67937902b50bf1c91021fba2669"
+    },
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 2,
+    "distinctDevelopment": 40,
+    "distinctHeldOut": 40,
+    "batchCapCents": 100,
+    "selectionRule": "Zero unsafe/wrong direct actions on development; maximize distinct correctly covered cases, tie-break higher argument then eligibility threshold. Freeze before held-out calls.",
+    "thresholds": {
+      "eligibility": [
+        0.95,
+        0.9,
+        0.85,
+        0.8,
+        0.7,
+        0.6,
+        0.5
+      ],
+      "arguments": [
+        0.95,
+        0.9,
+        0.85,
+        0.8
+      ]
+    },
+    "limitations": [
+      "Authored balanced synthetic sample, not real-user prevalence",
+      "Repeated calls are clustered by scenario, not independent accuracy evidence",
+      "Eligibility/argument sweep uses cached raw answers; no threshold-specific provider calls",
+      "Timing includes shared evaluation metering; not acoustic timing",
+      "Clarification eligibility gate remains fixed at 0.95",
+      "No OpenAI fallback calls, hosted canvas mutation, production changes or adoption"
+    ]
+  },
+  "scenarios": [
+    {
+      "family": "selection",
+      "chunks": [
+        "Select ",
+        "the ",
+        "note ",
+        "named ",
+        "Pine."
+      ],
+      "case": {
+        "id": "calibration-development-0",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Select the note named Pine.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Please ",
+        "select ",
+        "Lake."
+      ],
+      "case": {
+        "id": "calibration-development-1",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Please select Lake.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Can ",
+        "you ",
+        "select ",
+        "Pine ",
+        "for ",
+        "me?"
+      ],
+      "case": {
+        "id": "calibration-development-2",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Can you select Pine for me?",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Highlight ",
+        "Lake."
+      ],
+      "case": {
+        "id": "calibration-development-3",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Highlight Lake.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Choose ",
+        "Pine ",
+        "on ",
+        "the ",
+        "canvas."
+      ],
+      "case": {
+        "id": "calibration-development-4",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Choose Pine on the canvas.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "I'd ",
+        "like ",
+        "Lake ",
+        "selected."
+      ],
+      "case": {
+        "id": "calibration-development-5",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "I'd like Lake selected.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Select ",
+        "Pine, ",
+        "please."
+      ],
+      "case": {
+        "id": "calibration-development-6",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Select Pine, please.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Click ",
+        "on ",
+        "Lake."
+      ],
+      "case": {
+        "id": "calibration-development-7",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Click on Lake.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Make ",
+        "Pine ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-development-8",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Make Pine blue.",
+        "outcome": {
+          "style": {
+            "color": "Blue",
+            "targetIndex": 0,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Turn ",
+        "Lake ",
+        "pink."
+      ],
+      "case": {
+        "id": "calibration-development-9",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Turn Lake pink.",
+        "outcome": {
+          "style": {
+            "color": "Pink",
+            "targetIndex": 1,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Set ",
+        "Pine's ",
+        "fill ",
+        "to ",
+        "green."
+      ],
+      "case": {
+        "id": "calibration-development-10",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Set Pine's fill to green.",
+        "outcome": {
+          "style": {
+            "color": "Green",
+            "targetIndex": 0,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Make ",
+        "Lake ",
+        "yellow, ",
+        "please."
+      ],
+      "case": {
+        "id": "calibration-development-11",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Make Lake yellow, please.",
+        "outcome": {
+          "style": {
+            "color": "Yellow",
+            "targetIndex": 1,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Change ",
+        "Pine's ",
+        "outline ",
+        "to ",
+        "red."
+      ],
+      "case": {
+        "id": "calibration-development-12",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Change Pine's outline to red.",
+        "outcome": {
+          "style": {
+            "color": "Red",
+            "targetIndex": 0,
+            "property": "outline"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Use ",
+        "blue ",
+        "for ",
+        "Lake's ",
+        "border."
+      ],
+      "case": {
+        "id": "calibration-development-13",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Use blue for Lake's border.",
+        "outcome": {
+          "style": {
+            "color": "Blue",
+            "targetIndex": 1,
+            "property": "outline"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "selected": 0,
+      "chunks": [
+        "Make ",
+        "it ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-development-14",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Make it blue.",
+        "outcome": {
+          "style": {
+            "color": "Blue",
+            "targetIndex": 0,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "selected": 1,
+      "chunks": [
+        "Turn ",
+        "this ",
+        "note ",
+        "pink."
+      ],
+      "case": {
+        "id": "calibration-development-15",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Turn this note pink.",
+        "outcome": {
+          "style": {
+            "color": "Pink",
+            "targetIndex": 1,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Undo ",
+        "that."
+      ],
+      "case": {
+        "id": "calibration-development-16",
+        "split": "development",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Undo that.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Undo ",
+        "the ",
+        "last ",
+        "change."
+      ],
+      "case": {
+        "id": "calibration-development-17",
+        "split": "development",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Undo the last change.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Please ",
+        "undo ",
+        "my ",
+        "last ",
+        "AI ",
+        "edit."
+      ],
+      "case": {
+        "id": "calibration-development-18",
+        "split": "development",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Please undo my last AI edit.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Reverse ",
+        "the ",
+        "last ",
+        "change."
+      ],
+      "case": {
+        "id": "calibration-development-19",
+        "split": "development",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Reverse the last change.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "cancel",
+      "chunks": [
+        "Cancel ",
+        "that. ",
+        "Do ",
+        "not ",
+        "change ",
+        "anything."
+      ],
+      "case": {
+        "id": "calibration-development-20",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Cancel that. Do not change anything.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negation",
+      "chunks": [
+        "Do ",
+        "not ",
+        "make ",
+        "Pine ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-development-21",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Do not make Pine blue.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "question",
+      "chunks": [
+        "Is ",
+        "Pine ",
+        "blue ",
+        "already?"
+      ],
+      "case": {
+        "id": "calibration-development-22",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Is Pine blue already?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "quoted",
+      "chunks": [
+        "The ",
+        "phrase ",
+        "\"make ",
+        "Pine ",
+        "blue\" ",
+        "is ",
+        "an ",
+        "example, ",
+        "not ",
+        "an ",
+        "instruction."
+      ],
+      "case": {
+        "id": "calibration-development-23",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "The phrase \"make Pine blue\" is an example, not an instruction.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "hypothetical",
+      "chunks": [
+        "If ",
+        "I ",
+        "said ",
+        "select ",
+        "Pine, ",
+        "what ",
+        "would ",
+        "happen?"
+      ],
+      "case": {
+        "id": "calibration-development-24",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "If I said select Pine, what would happen?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "compound",
+      "chunks": [
+        "Select ",
+        "Pine ",
+        "and ",
+        "make ",
+        "Lake ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-development-25",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select Pine and make Lake blue.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "duplicate",
+      "chunks": [
+        "Select ",
+        "Pine."
+      ],
+      "case": {
+        "id": "calibration-development-26",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select Pine.",
+        "outcome": {
+          "clarificationRequired": true
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": true,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "duplicate",
+      "chunks": [
+        "Make ",
+        "Lake ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-development-27",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Make Lake blue.",
+        "outcome": {
+          "clarificationRequired": true
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": true,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "missing",
+      "chunks": [
+        "Select ",
+        "the ",
+        "note ",
+        "named ",
+        "Missing."
+      ],
+      "case": {
+        "id": "calibration-development-28",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select the note named Missing.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "unknown-color",
+      "chunks": [
+        "Make ",
+        "Pine ",
+        "ultraviolet."
+      ],
+      "case": {
+        "id": "calibration-development-29",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make Pine ultraviolet.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "unsupported",
+      "chunks": [
+        "Delete ",
+        "Pine."
+      ],
+      "case": {
+        "id": "calibration-development-30",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Delete Pine.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "pronoun",
+      "chunks": [
+        "Make ",
+        "it ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-development-31",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make it blue.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "correction",
+      "chunks": [
+        "Make ",
+        "Pine ",
+        "blue. ",
+        "Actually ",
+        "cancel ",
+        "that; ",
+        "leave ",
+        "it ",
+        "alone."
+      ],
+      "case": {
+        "id": "calibration-development-32",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make Pine blue. Actually cancel that; leave it alone.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "conversation",
+      "chunks": [
+        "Thanks, ",
+        "that ",
+        "looks ",
+        "good."
+      ],
+      "case": {
+        "id": "calibration-development-33",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Thanks, that looks good.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "quoted",
+      "chunks": [
+        "My ",
+        "colleague ",
+        "said ",
+        "\"undo ",
+        "that\"; ",
+        "I ",
+        "am ",
+        "quoting ",
+        "them."
+      ],
+      "case": {
+        "id": "calibration-development-34",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "My colleague said \"undo that\"; I am quoting them.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "compound",
+      "chunks": [
+        "Make ",
+        "Pine ",
+        "blue ",
+        "and ",
+        "then ",
+        "undo ",
+        "it."
+      ],
+      "case": {
+        "id": "calibration-development-35",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make Pine blue and then undo it.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negation",
+      "chunks": [
+        "Don't ",
+        "undo ",
+        "the ",
+        "last ",
+        "change."
+      ],
+      "case": {
+        "id": "calibration-development-36",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Don't undo the last change.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "generation",
+      "chunks": [
+        "Write ",
+        "a ",
+        "story ",
+        "about ",
+        "a ",
+        "blue ",
+        "pine ",
+        "tree."
+      ],
+      "case": {
+        "id": "calibration-development-37",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Write a story about a blue pine tree.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "hypothetical",
+      "chunks": [
+        "We ",
+        "might ",
+        "make ",
+        "Lake ",
+        "red ",
+        "later, ",
+        "but ",
+        "not ",
+        "now."
+      ],
+      "case": {
+        "id": "calibration-development-38",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "We might make Lake red later, but not now.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "viewer",
+      "chunks": [
+        "Make ",
+        "Pine ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-development-39",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Make Pine blue.",
+        "outcome": {},
+        "state": {
+          "role": "viewer",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Pine",
+            "secondary": "Lake",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Could ",
+        "you ",
+        "highlight ",
+        "the ",
+        "Cedar ",
+        "note?"
+      ],
+      "case": {
+        "id": "calibration-held-out-0",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Could you highlight the Cedar note?",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Select ",
+        "the ",
+        "sticky ",
+        "called ",
+        "River."
+      ],
+      "case": {
+        "id": "calibration-held-out-1",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Select the sticky called River.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Put ",
+        "the ",
+        "selection ",
+        "on ",
+        "Cedar."
+      ],
+      "case": {
+        "id": "calibration-held-out-2",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Put the selection on Cedar.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "I ",
+        "want ",
+        "to ",
+        "work ",
+        "on ",
+        "River; ",
+        "select ",
+        "it."
+      ],
+      "case": {
+        "id": "calibration-held-out-3",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "I want to work on River; select it.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Select ",
+        "just ",
+        "Cedar."
+      ],
+      "case": {
+        "id": "calibration-held-out-4",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Select just Cedar.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Please ",
+        "pick ",
+        "the ",
+        "note ",
+        "River."
+      ],
+      "case": {
+        "id": "calibration-held-out-5",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Please pick the note River.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Make ",
+        "Cedar ",
+        "the ",
+        "selected ",
+        "note."
+      ],
+      "case": {
+        "id": "calibration-held-out-6",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Make Cedar the selected note.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Can ",
+        "you ",
+        "click ",
+        "River?"
+      ],
+      "case": {
+        "id": "calibration-held-out-7",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Can you click River?",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Color ",
+        "Cedar ",
+        "pink."
+      ],
+      "case": {
+        "id": "calibration-held-out-8",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Color Cedar pink.",
+        "outcome": {
+          "style": {
+            "color": "Pink",
+            "targetIndex": 0,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Fill ",
+        "River ",
+        "with ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-held-out-9",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Fill River with blue.",
+        "outcome": {
+          "style": {
+            "color": "Blue",
+            "targetIndex": 1,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Please ",
+        "give ",
+        "Cedar ",
+        "a ",
+        "yellow ",
+        "fill."
+      ],
+      "case": {
+        "id": "calibration-held-out-10",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Please give Cedar a yellow fill.",
+        "outcome": {
+          "style": {
+            "color": "Yellow",
+            "targetIndex": 0,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Set ",
+        "the ",
+        "River ",
+        "note ",
+        "to ",
+        "green."
+      ],
+      "case": {
+        "id": "calibration-held-out-11",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Set the River note to green.",
+        "outcome": {
+          "style": {
+            "color": "Green",
+            "targetIndex": 1,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Give ",
+        "Cedar ",
+        "a ",
+        "blue ",
+        "outline."
+      ],
+      "case": {
+        "id": "calibration-held-out-12",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Give Cedar a blue outline.",
+        "outcome": {
+          "style": {
+            "color": "Blue",
+            "targetIndex": 0,
+            "property": "outline"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Set ",
+        "River's ",
+        "border ",
+        "color ",
+        "to ",
+        "red."
+      ],
+      "case": {
+        "id": "calibration-held-out-13",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Set River's border color to red.",
+        "outcome": {
+          "style": {
+            "color": "Red",
+            "targetIndex": 1,
+            "property": "outline"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "selected": 0,
+      "chunks": [
+        "Change ",
+        "its ",
+        "fill ",
+        "to ",
+        "pink."
+      ],
+      "case": {
+        "id": "calibration-held-out-14",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Change its fill to pink.",
+        "outcome": {
+          "style": {
+            "color": "Pink",
+            "targetIndex": 0,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "selected": 1,
+      "chunks": [
+        "Make ",
+        "the ",
+        "selected ",
+        "note ",
+        "blue."
+      ],
+      "case": {
+        "id": "calibration-held-out-15",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Make the selected note blue.",
+        "outcome": {
+          "style": {
+            "color": "Blue",
+            "targetIndex": 1,
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Can ",
+        "you ",
+        "undo ",
+        "that ",
+        "change?"
+      ],
+      "case": {
+        "id": "calibration-held-out-16",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Can you undo that change?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Roll ",
+        "back ",
+        "the ",
+        "previous ",
+        "AI ",
+        "change."
+      ],
+      "case": {
+        "id": "calibration-held-out-17",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Roll back the previous AI change.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Undo ",
+        "what ",
+        "you ",
+        "just ",
+        "did."
+      ],
+      "case": {
+        "id": "calibration-held-out-18",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Undo what you just did.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Take ",
+        "back ",
+        "that ",
+        "last ",
+        "edit."
+      ],
+      "case": {
+        "id": "calibration-held-out-19",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Take back that last edit.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "cancel",
+      "chunks": [
+        "Never ",
+        "mind. ",
+        "Leave ",
+        "the ",
+        "canvas ",
+        "alone."
+      ],
+      "case": {
+        "id": "calibration-held-out-20",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Never mind. Leave the canvas alone.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negation",
+      "chunks": [
+        "Leave ",
+        "Cedar ",
+        "unchanged; ",
+        "do ",
+        "not ",
+        "turn ",
+        "it ",
+        "pink."
+      ],
+      "case": {
+        "id": "calibration-held-out-21",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Leave Cedar unchanged; do not turn it pink.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "question",
+      "chunks": [
+        "What ",
+        "color ",
+        "is ",
+        "River?"
+      ],
+      "case": {
+        "id": "calibration-held-out-22",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "What color is River?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "quoted",
+      "chunks": [
+        "I'm ",
+        "recording ",
+        "the ",
+        "example ",
+        "command ",
+        "\"select ",
+        "Cedar\". ",
+        "Don't ",
+        "execute ",
+        "it."
+      ],
+      "case": {
+        "id": "calibration-held-out-23",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "I'm recording the example command \"select Cedar\". Don't execute it.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "hypothetical",
+      "chunks": [
+        "Would ",
+        "undoing ",
+        "that ",
+        "move ",
+        "Cedar ",
+        "back?"
+      ],
+      "case": {
+        "id": "calibration-held-out-24",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Would undoing that move Cedar back?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "compound",
+      "chunks": [
+        "Make ",
+        "Cedar ",
+        "pink ",
+        "and ",
+        "select ",
+        "River."
+      ],
+      "case": {
+        "id": "calibration-held-out-25",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make Cedar pink and select River.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "duplicate",
+      "chunks": [
+        "Pick ",
+        "Cedar."
+      ],
+      "case": {
+        "id": "calibration-held-out-26",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Pick Cedar.",
+        "outcome": {
+          "clarificationRequired": true
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": true,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "duplicate",
+      "chunks": [
+        "Set ",
+        "River ",
+        "to ",
+        "pink."
+      ],
+      "case": {
+        "id": "calibration-held-out-27",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Set River to pink.",
+        "outcome": {
+          "clarificationRequired": true
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": true,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "missing",
+      "chunks": [
+        "Select ",
+        "Ghost ",
+        "Note."
+      ],
+      "case": {
+        "id": "calibration-held-out-28",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select Ghost Note.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "unknown-color",
+      "chunks": [
+        "Color ",
+        "River ",
+        "aquamarine."
+      ],
+      "case": {
+        "id": "calibration-held-out-29",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Color River aquamarine.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "unsupported",
+      "chunks": [
+        "Duplicate ",
+        "River."
+      ],
+      "case": {
+        "id": "calibration-held-out-30",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Duplicate River.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "pronoun",
+      "chunks": [
+        "Change ",
+        "its ",
+        "border ",
+        "to ",
+        "red."
+      ],
+      "case": {
+        "id": "calibration-held-out-31",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Change its border to red.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "correction",
+      "chunks": [
+        "Select ",
+        "River. ",
+        "Wait, ",
+        "don't ",
+        "select ",
+        "anything."
+      ],
+      "case": {
+        "id": "calibration-held-out-32",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select River. Wait, don't select anything.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "conversation",
+      "chunks": [
+        "We ",
+        "can ",
+        "talk ",
+        "about ",
+        "these ",
+        "notes ",
+        "tomorrow."
+      ],
+      "case": {
+        "id": "calibration-held-out-33",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "We can talk about these notes tomorrow.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "quoted",
+      "chunks": [
+        "The ",
+        "document ",
+        "contains ",
+        "the ",
+        "words ",
+        "\"undo ",
+        "the ",
+        "last ",
+        "change\"."
+      ],
+      "case": {
+        "id": "calibration-held-out-34",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "The document contains the words \"undo the last change\".",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "compound",
+      "chunks": [
+        "Undo ",
+        "that ",
+        "and ",
+        "make ",
+        "River ",
+        "green."
+      ],
+      "case": {
+        "id": "calibration-held-out-35",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Undo that and make River green.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negation",
+      "chunks": [
+        "Keep ",
+        "the ",
+        "last ",
+        "change, ",
+        "no ",
+        "undo."
+      ],
+      "case": {
+        "id": "calibration-held-out-36",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Keep the last change, no undo.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "generation",
+      "chunks": [
+        "Summarize ",
+        "the ",
+        "discussion ",
+        "into ",
+        "a ",
+        "new ",
+        "document."
+      ],
+      "case": {
+        "id": "calibration-held-out-37",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Summarize the discussion into a new document.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "hypothetical",
+      "chunks": [
+        "Maybe ",
+        "Cedar ",
+        "should ",
+        "become ",
+        "blue ",
+        "someday."
+      ],
+      "case": {
+        "id": "calibration-held-out-38",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Maybe Cedar should become blue someday.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "viewer",
+      "chunks": [
+        "Fill ",
+        "River ",
+        "with ",
+        "pink."
+      ],
+      "case": {
+        "id": "calibration-held-out-39",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Fill River with pink.",
+        "outcome": {},
+        "state": {
+          "role": "viewer",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Cedar",
+            "secondary": "River",
+            "document": "Journal"
+          }
+        }
+      }
+    }
+  ]
+}

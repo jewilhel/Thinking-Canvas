@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-21",
+  "feature": "Vertical text alignment and stable measurement while editing",
+  "ownerDefaults": {
+    "newStickyNotes": "top",
+    "otherShapes": "middle",
+    "standaloneCanvasText": "middle",
+    "existingObjects": "Unmarked records preserve previous centered display; explicit values are retained"
+  },
+  "storage": "Optional style.verticalAlign in canonical Yjs object and command schemas; shape-label forwarding; no hosted migration",
+  "preview": {
+    "id": "6ad937fd2a9415df95d9e536",
+    "state": "ready",
+    "context": "branch-deploy",
+    "commit_ref": null,
+    "deploy_ssl_url": "https://m11-followup-e56--thinking-canvas.netlify.app"
+  },
+  "buildRef": "m11-e56-vertical-text-m11-18-2026-10-21",
+  "productionUnchanged": true,
+  "checks": {
+    "unit": "741 passed, 11 skipped; 135 files (132 passed, 3 skipped)",
+    "types": "passed",
+    "lint": "passed, no warnings",
+    "changedFormatting": "passed",
+    "diffCheck": "passed",
+    "previewBuild": "passed"
+  },
+  "browser": {
+    "surface": "Codex in-app browser",
+    "canvasId": "daa5e127-d007-41e1-8cf3-016dfb971eb6",
+    "initialSequence": 97,
+    "finalSequence": 107,
+    "zoom": "68%",
+    "observations": [
+      "A temporary new sticky displayed its label at the top and the Align top icon was selected.",
+      "Choosing bottom moved displayed text to the bottom; entering editing kept that position with scrollTop 0 (top 538.643px, world height 18px).",
+      "Choosing center moved displayed text to the center; entering editing kept that position with scrollTop 0 (top 498.567px, world height 18px).",
+      "Two ordinary alignment undos returned the temporary sticky to its top default.",
+      "A temporary new standalone text object showed Align vertical center selected.",
+      "Temporary sticky and text objects were removed through the ordinary object-delete path. Navigator then showed only original Agent Script and Logged Meal containers and their intrinsic labels.",
+      "Reload completed at sequence 107 with voice off, no selection, original 68% zoom."
+    ],
+    "screenshot": "vertical-text-controls-2026-10-21.png"
+  },
+  "focusedRegressions": [
+    "Hidden-copy measurement does not change active editor height, scroll or selection",
+    "Top, middle and bottom block positioning",
+    "Icon-only controls, centered fallback and mixed selection state",
+    "Intrinsic-label style forwarding and persistence through replay/undo/redo"
+  ],
+  "limits": [
+    "No production deployment, merge, provider adoption or milestone closure",
+    "Preview is from dirty local worktree; commit_ref null",
+    "No paid provider calls or administrative Supabase writes",
+    "Owner acceptance pending"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Single no-audio synthetic sideband renewal feasibility check",
+  "microphone": false,
+  "participantData": false,
+  "events": [
+    {
+      "role": "primary",
+      "type": "socket_open"
+    },
+    {
+      "role": "primary",
+      "type": "session.started",
+      "client_event_id": "renewal-spike-start"
+    },
+    {
+      "role": "old",
+      "type": "http_rejected",
+      "status": 503
+    },
+    {
+      "role": "primary",
+      "type": "session.closed",
+      "client_event_id": "renewal-spike-close"
+    },
+    {
+      "role": "old",
+      "type": "socket_closed",
+      "code": 1006
+    },
+    {
+      "role": "primary",
+      "type": "socket_closed",
+      "code": 1006
+    }
+  ],
+  "result": "overlap_not_confirmed",
+  "failure": "old handshake rejected",
+  "finalUsageSeconds": 0
+}

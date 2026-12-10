@@ -1,0 +1,40 @@
+{
+  "datePacific": "2026-12-09",
+  "feature": "Visible and spoken conversation elapsed timer",
+  "deployId": "6b1910f42369c8285996d21b",
+  "state": "ready",
+  "region": "sfo",
+  "productionUnchanged": true,
+  "build": "m11-e56-session-elapsed-m11-39-2026-12-09",
+  "clock": "Original authorized voice_test_sessions.started_at; wall-clock elapsed includes pauses and mute; worker renewal does not replace the start time",
+  "implementation": [
+    "Startup response carries existing session start through WebRTC into the active button",
+    "Existing one-second UI tick updates compact MM:SS; total minutes continue beyond an hour",
+    "Atomic fresh duration question is answered by supervisor from original start, without another Canvas AI request",
+    "Other phrasing and compound requests retain normal executor with server-measured clock grounding",
+    "Voice prompt delegates duration questions before answering; no transcript-based estimate",
+    "Inactive button hides timer; accessible control name remains unchanged and ticking is not announced"
+  ],
+  "checks": {
+    "fullPassed": 1037,
+    "skipped": 11,
+    "focusedPassed": 49,
+    "typecheck": "pass",
+    "changedCodeLint": "pass",
+    "format": "pass",
+    "diff": "pass",
+    "deploymentBuild": "pass"
+  },
+  "browser": {
+    "surface": "Codex internal browser",
+    "exactBuildConfirmed": true,
+    "nativeEnabled": true,
+    "renewable": true,
+    "originalTabPreserved": true,
+    "visual": "Actual VoiceControlButton static render with deployed production CSS; active 12:04, muted 100:00, reconnecting 24:11, inactive; compact clock fits original 28px button",
+    "microphoneStarted": false
+  },
+  "hostedWrites": 0,
+  "paidProviderChecks": 0,
+  "acceptance": "Owner spoken answer and live ticking observation pending; no long call required for this feature"
+}

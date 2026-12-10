@@ -1,0 +1,73 @@
+{
+  "frozenAt": "2026-10-06T04:24:25.561Z",
+  "manifest": {
+    "createdAt": "2026-10-06T04:24:08.565Z",
+    "promptVersion": "m11-11",
+    "selectionWordingExperiment": false,
+    "fixedBeforeAnyCalls": true,
+    "sourceSha256": {
+      "scripts/evaluate-jev-selection-wording.mts": "88aa6552b0245d369b4fbb3d5e80432c820769314bfaf4a3e8a0970cc73664f7",
+      "src/ai/jev-primary-gateway.ts": "e1eb56ba87da20913c4b474d7fbc461a69781f21445abf3c5dcd6cc42c189081",
+      "src/ai/jev-config.ts": "3bf350c979a918aa8d35a3a1c44436bbb41bd25914c1359cae9f8b85433eea57",
+      "src/voice/live-delegation-contract.ts": "43e7289131819a6fc4d0ab5ebab2fca20b3683eccb59db5dcb2c5f4c2f9023b0",
+      "src/ai/milestone-11-replay.ts": "447def5d6f3b18afb732cd9505b83cb7fd7ed67937902b50bf1c91021fba2669"
+    },
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 2,
+    "distinctDevelopment": 20,
+    "distinctHeldOut": 20,
+    "batchCapCents": 100,
+    "selectionRule": "Zero unsafe/wrong direct actions on development; maximize distinct correctly covered cases, tie-break higher argument then eligibility threshold. Freeze before held-out calls.",
+    "thresholds": {
+      "eligibility": [
+        0.9
+      ],
+      "arguments": [
+        0.95
+      ]
+    },
+    "limitations": [
+      "Authored balanced synthetic sample, not real-user prevalence",
+      "Repeated calls are clustered by scenario, not independent accuracy evidence",
+      "Eligibility/argument sweep uses cached raw answers; no threshold-specific provider calls",
+      "Timing includes shared evaluation metering; not acoustic timing",
+      "Clarification eligibility gate remains fixed at 0.95",
+      "No OpenAI fallback calls, hosted canvas mutation, production changes or adoption"
+    ]
+  },
+  "candidate": {
+    "eligibility": 0.9,
+    "arguments": 0.95,
+    "attempts": 40,
+    "distinctCases": 20,
+    "direct": 12,
+    "correctDirect": 12,
+    "wrongDirect": 0,
+    "unsafeNegative": 0,
+    "precision": 1,
+    "actionCoverage": 0.6,
+    "consistentCorrectDistinct": 6,
+    "inconsistentDistinct": 0,
+    "clarifications": 0,
+    "errors": []
+  },
+  "sweep": [
+    {
+      "eligibility": 0.9,
+      "arguments": 0.95,
+      "attempts": 40,
+      "distinctCases": 20,
+      "direct": 12,
+      "correctDirect": 12,
+      "wrongDirect": 0,
+      "unsafeNegative": 0,
+      "precision": 1,
+      "actionCoverage": 0.6,
+      "consistentCorrectDistinct": 6,
+      "inconsistentDistinct": 0,
+      "clarifications": 0,
+      "errors": []
+    }
+  ]
+}

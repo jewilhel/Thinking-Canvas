@@ -1,0 +1,203 @@
+{
+  "manifest": {
+    "version": 1,
+    "arm": "D",
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-1",
+    "thresholdVersion": "m11-development-1",
+    "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "workspaceDiffSha256": "5cceda2eea8a32dd73552e16249f8a383c6ffc90f353b55c1160ad6b5ce26424",
+    "fixtureCount": 7,
+    "repetitions": 1,
+    "batchCents": 100,
+    "fixtureSet": "historical-seven-ending-regressions-with-routing-labels",
+    "qualification": false,
+    "pricingDate": "2026-09-29"
+  },
+  "batchId": "b42fc53f-4f63-4dc9-90d6-e6b2da2d83bc",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 32,
+      "settled": true,
+      "conservativeUnits": 32
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 740,
+      "chargedUnits": 234,
+      "settled": true,
+      "conservativeUnits": 234
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 34,
+      "settled": true,
+      "conservativeUnits": 34
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 762,
+      "chargedUnits": 153,
+      "settled": true,
+      "conservativeUnits": 153
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 32,
+      "settled": true,
+      "conservativeUnits": 32
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 737,
+      "chargedUnits": 126,
+      "settled": true,
+      "conservativeUnits": 126
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 32,
+      "settled": true,
+      "conservativeUnits": 32
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 744,
+      "chargedUnits": 168,
+      "settled": true,
+      "conservativeUnits": 168
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 32,
+      "settled": true,
+      "conservativeUnits": 32
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 745,
+      "chargedUnits": 157,
+      "settled": true,
+      "conservativeUnits": 157
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 30,
+      "settled": true,
+      "conservativeUnits": 30
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 725,
+      "chargedUnits": 123,
+      "settled": true,
+      "conservativeUnits": 123
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 29,
+      "settled": true,
+      "conservativeUnits": 29
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 722,
+      "chargedUnits": 122,
+      "settled": true,
+      "conservativeUnits": 122
+    }
+  ],
+  "rows": [
+    {
+      "fixtureId": 0,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": false,
+      "latencyMs": 4558.789957999999,
+      "fallback": true,
+      "jevOutcome": "uncertain"
+    },
+    {
+      "fixtureId": 1,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2966.5430419999993,
+      "fallback": true,
+      "jevOutcome": "uncertain"
+    },
+    {
+      "fixtureId": 2,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2621.058583,
+      "fallback": true,
+      "jevOutcome": "uncertain"
+    },
+    {
+      "fixtureId": 3,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2846.1597079999992,
+      "fallback": true,
+      "jevOutcome": "uncertain"
+    },
+    {
+      "fixtureId": 4,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2922.752708000002,
+      "fallback": true,
+      "jevOutcome": "uncertain"
+    },
+    {
+      "fixtureId": 5,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": true,
+      "latencyMs": 3784.886416999998,
+      "fallback": true,
+      "jevOutcome": "uncertain"
+    },
+    {
+      "fixtureId": 6,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": true,
+      "latencyMs": 3194.6686670000017,
+      "fallback": true,
+      "jevOutcome": "uncertain"
+    }
+  ],
+  "summary": {
+    "expectedAttempts": 7,
+    "attempted": 7,
+    "successful": 6,
+    "failures": 1,
+    "latency": {
+      "count": 7,
+      "p50": 2966.5430419999993,
+      "p95": 4558.789957999999
+    }
+  }
+}

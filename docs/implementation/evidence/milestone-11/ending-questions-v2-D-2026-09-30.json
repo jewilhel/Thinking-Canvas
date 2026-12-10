@@ -1,0 +1,254 @@
+{
+  "manifest": {
+    "version": 1,
+    "arm": "D",
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-2",
+    "thresholdVersion": "m11-development-1",
+    "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "workspaceDiffSha256": "cf5fbd01d8ed558e94160bcfdae33cfd3e8d8aa1fecaafac25904c082d432820",
+    "fixtureCount": 7,
+    "repetitions": 1,
+    "batchCents": 100,
+    "fixtureSet": "seven-ending-regressions-runtime-receipts-v2",
+    "qualification": false,
+    "pricingDate": "2026-09-29",
+    "endingRequestSha256": "934e5c9fdc4ef099963dd22d1ef61033eae44e28f7906479e6a7355aaf96675f",
+    "jevQuestionsSha256": "d6d14d75496afea2f5e998be4dae0c85683a22ee38a0dd16e3f81b923d09a520"
+  },
+  "batchId": "83db8eee-b223-410c-b3d5-61c68c6d7af2",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 44,
+      "settled": true,
+      "conservativeUnits": 44
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 807,
+      "chargedUnits": 267,
+      "settled": true,
+      "conservativeUnits": 267
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 46,
+      "settled": true,
+      "conservativeUnits": 46
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 820,
+      "chargedUnits": 166,
+      "settled": true,
+      "conservativeUnits": 166
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 42,
+      "settled": true,
+      "conservativeUnits": 42
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 785,
+      "chargedUnits": 140,
+      "settled": true,
+      "conservativeUnits": 140
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 45,
+      "settled": true,
+      "conservativeUnits": 45
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 809,
+      "chargedUnits": 128,
+      "settled": true,
+      "conservativeUnits": 128
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 46,
+      "settled": true,
+      "conservativeUnits": 46
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 820,
+      "chargedUnits": 133,
+      "settled": true,
+      "conservativeUnits": 133
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 40,
+      "settled": true,
+      "conservativeUnits": 40
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 773,
+      "chargedUnits": 134,
+      "settled": true,
+      "conservativeUnits": 134
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 41,
+      "settled": true,
+      "conservativeUnits": 41
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 780,
+      "chargedUnits": 154,
+      "settled": true,
+      "conservativeUnits": 154
+    }
+  ],
+  "rows": [
+    {
+      "fixtureId": 0,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 5961.689417,
+      "fallback": true,
+      "jevOutcome": "uncertain",
+      "jevProbabilities": {
+        "ending": 0.84,
+        "farewell": 0.98,
+        "canvas": 0.06,
+        "resumed": 0.04,
+        "finalSave": 0.07
+      }
+    },
+    {
+      "fixtureId": 1,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2733.5289999999995,
+      "fallback": true,
+      "jevOutcome": "uncertain",
+      "jevProbabilities": {
+        "ending": 0.87,
+        "farewell": 0.95,
+        "canvas": 0.29,
+        "resumed": 0.05,
+        "finalSave": 0.05
+      }
+    },
+    {
+      "fixtureId": 2,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 3982.225042,
+      "fallback": true,
+      "jevOutcome": "uncertain",
+      "jevProbabilities": {
+        "ending": 0.95,
+        "farewell": 0.91,
+        "canvas": 0.07,
+        "resumed": 0.03,
+        "finalSave": 0.04
+      }
+    },
+    {
+      "fixtureId": 3,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 2603.3401250000006,
+      "fallback": true,
+      "jevOutcome": "uncertain",
+      "jevProbabilities": {
+        "ending": 0.8,
+        "farewell": 0.94,
+        "canvas": 0.05,
+        "resumed": 0.03,
+        "finalSave": 0.06
+      }
+    },
+    {
+      "fixtureId": 4,
+      "repetition": 1,
+      "end": true,
+      "canvasAction": false,
+      "passed": true,
+      "latencyMs": 3684.2901249999995,
+      "fallback": true,
+      "jevOutcome": "uncertain",
+      "jevProbabilities": {
+        "resumed": 0.03,
+        "finalSave": 0.11,
+        "ending": 0.91,
+        "farewell": 0.97,
+        "canvas": 0.11
+      }
+    },
+    {
+      "fixtureId": 5,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": true,
+      "latencyMs": 2515.2728749999987,
+      "fallback": true,
+      "jevOutcome": "uncertain",
+      "jevProbabilities": {
+        "resumed": 0.93,
+        "finalSave": 0.93,
+        "ending": 0.28,
+        "farewell": 0.85,
+        "canvas": 0.94
+      }
+    },
+    {
+      "fixtureId": 6,
+      "repetition": 1,
+      "end": false,
+      "canvasAction": true,
+      "passed": true,
+      "latencyMs": 3576.063291000002,
+      "fallback": true,
+      "jevOutcome": "uncertain",
+      "jevProbabilities": {
+        "ending": 0.03,
+        "farewell": 0.02,
+        "canvas": 0.92,
+        "resumed": 0.61,
+        "finalSave": 0.09
+      }
+    }
+  ],
+  "summary": {
+    "expectedAttempts": 7,
+    "attempted": 7,
+    "successful": 7,
+    "failures": 0,
+    "latency": {
+      "count": 7,
+      "p50": 3576.063291000002,
+      "p95": 5961.689417
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "datePacific": "2026-12-09",
+  "scope": "OpenAI replacement credential: local configuration, E56 deployment and owner-approved saved Netlify settings",
+  "authentication": {
+    "operation": "GET model metadata for gpt-live-1",
+    "status": 200,
+    "inferencePerformed": false
+  },
+  "preview": {
+    "deployId": "6b1a3b43b658b9d811e06954",
+    "build": "m11-e56-key-rotation-m11-41-2026-12-09",
+    "state": "ready",
+    "codexBrowserExactBuildConfirmed": true,
+    "nativeDecisions": true,
+    "renewable": true,
+    "productionUnchangedAtVerification": true
+  },
+  "savedSettings": {
+    "savedSettingUpdated": true,
+    "secret": true,
+    "contexts": [
+      "production",
+      "deploy-preview",
+      "branch-deploy"
+    ],
+    "oldKeyRevoked": false,
+    "productionRedeployed": false,
+    "credentialsPrinted": false
+  },
+  "method": "Official Netlify CLI; sensitive arguments sent through stdin to in-process CLI bootstrap, not OS command arguments; outputs withheld/redacted",
+  "limitations": [
+    "Read-only model lookup establishes key authentication, not paid inference or native Decisions permissions",
+    "Existing production deployment not refreshed and may still depend on previous key",
+    "Previous key has not been revoked; complete retirement after dependent deployments are refreshed and checked",
+    "Supabase and TypeSafe rotation still open",
+    "Owner performed the live acceptance; agent did not start microphone or inference checks"
+  ],
+  "ownerRuntimeAcceptance": {
+    "reportedDatePacific": "2026-12-09",
+    "result": "pass",
+    "source": "Owner reports It worked fine after requested short voice and canvas-action check in newly opened E56 preview",
+    "individualSteps": "Not separately enumerated by owner"
+  },
+  "productionCredentialRefresh": {
+    "deployId": "6b1a421aeeb8a9fd80c1f8e3",
+    "sourceCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "result": "published and sign-in/protected-route smoke verified",
+    "oldKeyRetired": false
+  },
+  "oldKeyRevocation": {
+    "status": "owner-confirmed revoked",
+    "source": "Owner states I revoked the openAI key already",
+    "reportedDatePacific": "2026-12-09",
+    "independentOldKeyRequest": "Not performed; old key not retained"
+  }
+}

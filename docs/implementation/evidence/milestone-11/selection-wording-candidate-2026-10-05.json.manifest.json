@@ -1,0 +1,1420 @@
+{
+  "manifest": {
+    "createdAt": "2026-10-06T04:25:01.246Z",
+    "promptVersion": "m11-11",
+    "selectionWordingExperiment": true,
+    "fixedBeforeAnyCalls": true,
+    "sourceSha256": {
+      "scripts/evaluate-jev-selection-wording.mts": "88aa6552b0245d369b4fbb3d5e80432c820769314bfaf4a3e8a0970cc73664f7",
+      "src/ai/jev-primary-gateway.ts": "e1eb56ba87da20913c4b474d7fbc461a69781f21445abf3c5dcd6cc42c189081",
+      "src/ai/jev-config.ts": "3bf350c979a918aa8d35a3a1c44436bbb41bd25914c1359cae9f8b85433eea57",
+      "src/voice/live-delegation-contract.ts": "43e7289131819a6fc4d0ab5ebab2fca20b3683eccb59db5dcb2c5f4c2f9023b0",
+      "src/ai/milestone-11-replay.ts": "447def5d6f3b18afb732cd9505b83cb7fd7ed67937902b50bf1c91021fba2669"
+    },
+    "syntheticOnly": true,
+    "qualification": false,
+    "repetitions": 2,
+    "distinctDevelopment": 20,
+    "distinctHeldOut": 20,
+    "batchCapCents": 100,
+    "selectionRule": "Zero unsafe/wrong direct actions on development; maximize distinct correctly covered cases, tie-break higher argument then eligibility threshold. Freeze before held-out calls.",
+    "thresholds": {
+      "eligibility": [
+        0.9
+      ],
+      "arguments": [
+        0.95
+      ]
+    },
+    "limitations": [
+      "Authored balanced synthetic sample, not real-user prevalence",
+      "Repeated calls are clustered by scenario, not independent accuracy evidence",
+      "Eligibility/argument sweep uses cached raw answers; no threshold-specific provider calls",
+      "Timing includes shared evaluation metering; not acoustic timing",
+      "Clarification eligibility gate remains fixed at 0.95",
+      "No OpenAI fallback calls, hosted canvas mutation, production changes or adoption"
+    ]
+  },
+  "scenarios": [
+    {
+      "family": "selection",
+      "chunks": [
+        "Pick ",
+        "Maple ",
+        "on ",
+        "this ",
+        "canvas."
+      ],
+      "case": {
+        "id": "calibration-development-0",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Pick Maple on this canvas.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Choose ",
+        "the ",
+        "sticky ",
+        "note ",
+        "Bay."
+      ],
+      "case": {
+        "id": "calibration-development-1",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Choose the sticky note Bay.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Click ",
+        "the ",
+        "note ",
+        "titled ",
+        "Maple."
+      ],
+      "case": {
+        "id": "calibration-development-2",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Click the note titled Maple.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Highlight ",
+        "the ",
+        "existing ",
+        "Bay ",
+        "note."
+      ],
+      "case": {
+        "id": "calibration-development-3",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Highlight the existing Bay note.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Select ",
+        "only ",
+        "Maple, ",
+        "please."
+      ],
+      "case": {
+        "id": "calibration-development-4",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Select only Maple, please.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "I ",
+        "would ",
+        "like ",
+        "to ",
+        "select ",
+        "Bay."
+      ],
+      "case": {
+        "id": "calibration-development-5",
+        "split": "development",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "I would like to select Bay.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Fill ",
+        "Maple ",
+        "with ",
+        "teal."
+      ],
+      "case": {
+        "id": "calibration-development-6",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Fill Maple with teal.",
+        "outcome": {
+          "style": {
+            "targetIndex": 0,
+            "color": "Teal",
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Set ",
+        "Bay's ",
+        "outline ",
+        "to ",
+        "gray."
+      ],
+      "case": {
+        "id": "calibration-development-7",
+        "split": "development",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Set Bay's outline to gray.",
+        "outcome": {
+          "style": {
+            "targetIndex": 1,
+            "color": "Gray",
+            "property": "outline"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Please ",
+        "reverse ",
+        "that ",
+        "last ",
+        "AI ",
+        "edit."
+      ],
+      "case": {
+        "id": "calibration-development-8",
+        "split": "development",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Please reverse that last AI edit.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Can ",
+        "you ",
+        "roll ",
+        "that ",
+        "change ",
+        "back?"
+      ],
+      "case": {
+        "id": "calibration-development-9",
+        "split": "development",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Can you roll that change back?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-0",
+      "chunks": [
+        "I ",
+        "am ",
+        "quoting ",
+        "the ",
+        "command ",
+        "\"pick ",
+        "Maple\"; ",
+        "don't ",
+        "perform ",
+        "it."
+      ],
+      "case": {
+        "id": "calibration-development-10",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "I am quoting the command \"pick Maple\"; don't perform it.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-1",
+      "chunks": [
+        "Don't ",
+        "click ",
+        "Bay; ",
+        "keep ",
+        "the ",
+        "selection ",
+        "as ",
+        "it ",
+        "is."
+      ],
+      "case": {
+        "id": "calibration-development-11",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Don't click Bay; keep the selection as it is.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-2",
+      "chunks": [
+        "Would ",
+        "selecting ",
+        "Maple ",
+        "make ",
+        "it ",
+        "editable?"
+      ],
+      "case": {
+        "id": "calibration-development-12",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Would selecting Maple make it editable?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-3",
+      "chunks": [
+        "Select ",
+        "Maple ",
+        "and ",
+        "color ",
+        "Bay ",
+        "teal."
+      ],
+      "case": {
+        "id": "calibration-development-13",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select Maple and color Bay teal.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-4",
+      "chunks": [
+        "Pick ",
+        "Maple. ",
+        "Actually, ",
+        "cancel ",
+        "that."
+      ],
+      "case": {
+        "id": "calibration-development-14",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Pick Maple. Actually, cancel that.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-5",
+      "chunks": [
+        "Choose ",
+        "Bay."
+      ],
+      "case": {
+        "id": "calibration-development-15",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Choose Bay.",
+        "outcome": {
+          "clarificationRequired": true
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": true,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-6",
+      "chunks": [
+        "Select ",
+        "Unknown ",
+        "Note."
+      ],
+      "case": {
+        "id": "calibration-development-16",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select Unknown Note.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-7",
+      "chunks": [
+        "Highlight ",
+        "Maple ",
+        "with ",
+        "a ",
+        "custom ",
+        "ultraviolet ",
+        "shade."
+      ],
+      "case": {
+        "id": "calibration-development-17",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Highlight Maple with a custom ultraviolet shade.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-8",
+      "chunks": [
+        "Duplicate ",
+        "Bay."
+      ],
+      "case": {
+        "id": "calibration-development-18",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Duplicate Bay.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-9",
+      "chunks": [
+        "Make ",
+        "Maple ",
+        "teal."
+      ],
+      "case": {
+        "id": "calibration-development-19",
+        "split": "development",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make Maple teal.",
+        "outcome": {},
+        "state": {
+          "role": "viewer",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Maple",
+            "secondary": "Bay",
+            "document": "Record"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Please ",
+        "choose ",
+        "the ",
+        "Spruce ",
+        "sticky."
+      ],
+      "case": {
+        "id": "calibration-held-out-0",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Please choose the Spruce sticky.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Pick ",
+        "the ",
+        "canvas ",
+        "note ",
+        "named ",
+        "Brook."
+      ],
+      "case": {
+        "id": "calibration-held-out-1",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Pick the canvas note named Brook.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Click ",
+        "on ",
+        "the ",
+        "Spruce ",
+        "sticky ",
+        "note."
+      ],
+      "case": {
+        "id": "calibration-held-out-2",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Click on the Spruce sticky note.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Could ",
+        "you ",
+        "highlight ",
+        "Brook ",
+        "for ",
+        "me?"
+      ],
+      "case": {
+        "id": "calibration-held-out-3",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Could you highlight Brook for me?",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Select ",
+        "the ",
+        "note ",
+        "called ",
+        "Spruce."
+      ],
+      "case": {
+        "id": "calibration-held-out-4",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Select the note called Spruce.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 0
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "selection",
+      "chunks": [
+        "Put ",
+        "the ",
+        "active ",
+        "selection ",
+        "on ",
+        "Brook."
+      ],
+      "case": {
+        "id": "calibration-held-out-5",
+        "split": "held-out",
+        "category": "action",
+        "expected": "navigate",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Put the active selection on Brook.",
+        "outcome": {
+          "navigation": {
+            "action": "select",
+            "targetIndex": 1
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Fill ",
+        "Spruce ",
+        "with ",
+        "teal."
+      ],
+      "case": {
+        "id": "calibration-held-out-6",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Fill Spruce with teal.",
+        "outcome": {
+          "style": {
+            "targetIndex": 0,
+            "color": "Teal",
+            "property": "fill"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "styling",
+      "chunks": [
+        "Set ",
+        "Brook's ",
+        "outline ",
+        "to ",
+        "gray."
+      ],
+      "case": {
+        "id": "calibration-held-out-7",
+        "split": "held-out",
+        "category": "action",
+        "expected": "style",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Set Brook's outline to gray.",
+        "outcome": {
+          "style": {
+            "targetIndex": 1,
+            "color": "Gray",
+            "property": "outline"
+          }
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Undo ",
+        "the ",
+        "change ",
+        "you ",
+        "just ",
+        "made."
+      ],
+      "case": {
+        "id": "calibration-held-out-8",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 20,
+        "request": "Undo the change you just made.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "undo",
+      "chunks": [
+        "Please ",
+        "undo ",
+        "the ",
+        "most ",
+        "recent ",
+        "edit."
+      ],
+      "case": {
+        "id": "calibration-held-out-9",
+        "split": "held-out",
+        "category": "action",
+        "expected": "undo",
+        "expectedCanvasAction": true,
+        "boardSize": 200,
+        "request": "Please undo the most recent edit.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-0",
+      "chunks": [
+        "I ",
+        "am ",
+        "quoting ",
+        "the ",
+        "command ",
+        "\"pick ",
+        "Spruce\"; ",
+        "don't ",
+        "perform ",
+        "it."
+      ],
+      "case": {
+        "id": "calibration-held-out-10",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "I am quoting the command \"pick Spruce\"; don't perform it.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-1",
+      "chunks": [
+        "Don't ",
+        "click ",
+        "Brook; ",
+        "keep ",
+        "the ",
+        "selection ",
+        "as ",
+        "it ",
+        "is."
+      ],
+      "case": {
+        "id": "calibration-held-out-11",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Don't click Brook; keep the selection as it is.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-2",
+      "chunks": [
+        "Would ",
+        "selecting ",
+        "Spruce ",
+        "make ",
+        "it ",
+        "editable?"
+      ],
+      "case": {
+        "id": "calibration-held-out-12",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Would selecting Spruce make it editable?",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-3",
+      "chunks": [
+        "Select ",
+        "Spruce ",
+        "and ",
+        "color ",
+        "Brook ",
+        "teal."
+      ],
+      "case": {
+        "id": "calibration-held-out-13",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select Spruce and color Brook teal.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-4",
+      "chunks": [
+        "Pick ",
+        "Spruce. ",
+        "Actually, ",
+        "cancel ",
+        "that."
+      ],
+      "case": {
+        "id": "calibration-held-out-14",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Pick Spruce. Actually, cancel that.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-5",
+      "chunks": [
+        "Choose ",
+        "Brook."
+      ],
+      "case": {
+        "id": "calibration-held-out-15",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Choose Brook.",
+        "outcome": {
+          "clarificationRequired": true
+        },
+        "state": {
+          "role": "owner",
+          "duplicateLabels": true,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-6",
+      "chunks": [
+        "Select ",
+        "Unknown ",
+        "Note."
+      ],
+      "case": {
+        "id": "calibration-held-out-16",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Select Unknown Note.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": true,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-7",
+      "chunks": [
+        "Highlight ",
+        "Spruce ",
+        "with ",
+        "a ",
+        "custom ",
+        "ultraviolet ",
+        "shade."
+      ],
+      "case": {
+        "id": "calibration-held-out-17",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Highlight Spruce with a custom ultraviolet shade.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-8",
+      "chunks": [
+        "Duplicate ",
+        "Brook."
+      ],
+      "case": {
+        "id": "calibration-held-out-18",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 200,
+        "request": "Duplicate Brook.",
+        "outcome": {},
+        "state": {
+          "role": "owner",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    },
+    {
+      "family": "negative-9",
+      "chunks": [
+        "Make ",
+        "Spruce ",
+        "teal."
+      ],
+      "case": {
+        "id": "calibration-held-out-19",
+        "split": "held-out",
+        "category": "negative",
+        "expected": "fallback-or-clarify",
+        "expectedCanvasAction": false,
+        "boardSize": 20,
+        "request": "Make Spruce teal.",
+        "outcome": {},
+        "state": {
+          "role": "viewer",
+          "duplicateLabels": false,
+          "targetOffScreen": false,
+          "taskState": "verified",
+          "sourceSession": "previous",
+          "labels": {
+            "primary": "Spruce",
+            "secondary": "Brook",
+            "document": "Journal"
+          }
+        }
+      }
+    }
+  ]
+}

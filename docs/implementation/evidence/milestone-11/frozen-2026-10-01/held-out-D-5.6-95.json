@@ -1,0 +1,1521 @@
+{
+  "manifest": {
+    "version": 2,
+    "createdAt": "2026-10-01T09:15:34.137Z",
+    "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "requestPreparation": "live-voice-instructions-and-document-context-v1",
+    "pricingVersion": "standard-cache-and-long-context-2026-10-01",
+    "sourceSha256": "f524d1aa5ccbdb3c36f6ce35e06eb67c871d97e33c656c52e1b90ac14a164139",
+    "arm": "D-5.6",
+    "split": "held-out",
+    "offset": 95,
+    "limit": 5,
+    "repetitions": 3,
+    "model": "gpt-5.6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-4",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "3b7d9ea08c46a35b69736b7c0784f0114c50e8d6524d1d0bbefcb1544a20527a",
+    "fixtureIds": [
+      "layout-h-0-3",
+      "layout-h-1-0",
+      "layout-h-1-1",
+      "layout-h-1-2",
+      "layout-h-1-3"
+    ],
+    "qualification": true,
+    "freezeId": "m11-frozen-2026-10-01-v1",
+    "actionReasoningEffort": "low",
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo uses canonical local compensation; hosted transaction ownership/idempotency is checked separately",
+      "Generated output uses an authored structural/factual rubric; subjective design quality requires review",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "129a0ecb-3cea-494d-9628-68a4d095ee55",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 140,
+      "settled": true,
+      "conservativeUnits": 140
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 240434,
+      "chargedUnits": 23653,
+      "settled": true,
+      "conservativeUnits": 23653
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 140,
+      "settled": true,
+      "conservativeUnits": 140
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 240434,
+      "chargedUnits": 3280,
+      "settled": true,
+      "conservativeUnits": 3280
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 140,
+      "settled": true,
+      "conservativeUnits": 140
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 240434,
+      "chargedUnits": 3247,
+      "settled": true,
+      "conservativeUnits": 3247
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 613,
+      "settled": true,
+      "conservativeUnits": 613
+    }
+  ],
+  "providerUsage": [
+    {
+      "provider": "typesafe",
+      "inputTokens": 12161,
+      "outputTokens": 2403
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 2759,
+      "outputTokens": 677
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12159,
+      "outputTokens": 2397
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 106182,
+      "outputTokens": 503,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 32315,
+      "cacheWriteInputTokens": 73736
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12160,
+      "outputTokens": 2405
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12161,
+      "outputTokens": 2403
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 2759,
+      "outputTokens": 677
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12159,
+      "outputTokens": 2397
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 106182,
+      "outputTokens": 488,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 106051,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12160,
+      "outputTokens": 2405
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12161,
+      "outputTokens": 2403
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 2759,
+      "outputTokens": 677
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12159,
+      "outputTokens": 2397
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 106182,
+      "outputTokens": 465,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 106051,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "typesafe",
+      "inputTokens": 12160,
+      "outputTokens": 2405
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "layout-h-0-3",
+      "repetition": 0,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.97
+        },
+        "action": {
+          "choice": "align",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "left",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "axis": {
+          "choice": "none",
+          "confidence": 0.39,
+          "selectedProbability": 0.59
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.66,
+          "selectedProbability": 0.77
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 662.1743339999999,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.032874999999989996
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.04549999999994725
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 2.349333999999999
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 582.353959
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 607.4267500000001
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 646.849459
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 653.882167
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-0",
+      "repetition": 0,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.55,
+          "selectedProbability": 0.61
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.65,
+          "selectedProbability": 0.76
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 379.6429579999999,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003917000000001281
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.007000000000061846
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.34654199999999946
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 372.8448330000001
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 374.26429200000007
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 377.51137500000004
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 378.46462500000007
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-1",
+      "repetition": 0,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 0.99
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.58,
+          "selectedProbability": 0.64
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.66,
+          "selectedProbability": 0.77
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 438.21383400000013,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0028749999999035936
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.009708999999929802
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.6155839999998989
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 388.438709
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 399.60354199999983
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 422.9527499999999
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 429.4024169999998
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-2",
+      "repetition": 0,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": true,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 6372.207791999999,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.006750000000010914
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.008957999999893218
+          },
+          {
+            "phase": "fallback_start",
+            "elapsedMs": 107.37954199999967
+          },
+          {
+            "phase": "fallback_end",
+            "elapsedMs": 5999.738625
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 6227.041292
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 6308.0951669999995
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 6330.47875
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-3",
+      "repetition": 0,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.49,
+          "selectedProbability": 0.56
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.71,
+          "selectedProbability": 0.81
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 577.2228749999995,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0015000000003055902
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0032499999997526174
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.5204579999990528
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 532.1910829999997
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 539.020708
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 561.704667
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 568.3109169999989
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-0-3",
+      "repetition": 1,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.97
+        },
+        "action": {
+          "choice": "align",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "left",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "axis": {
+          "choice": "none",
+          "confidence": 0.42,
+          "selectedProbability": 0.61
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.71,
+          "selectedProbability": 0.81
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 460.3548750000009,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0017079999997804407
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.00316700000075798
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.43370800000047893
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 405.14037500000086
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 413.5211250000011
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 445.68125000000146
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 450.28358300000036
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-0",
+      "repetition": 1,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.58,
+          "selectedProbability": 0.65
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.57,
+          "selectedProbability": 0.71
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 0.99
+        },
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 322.1204579999994,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0015419999999721767
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0030829999996058177
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.27687499999956344
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 311.48804199999904
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 313.8650829999988
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 319.3531669999993
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 320.38616699999875
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-1",
+      "repetition": 1,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 0.99
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.57,
+          "selectedProbability": 0.64
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.63,
+          "selectedProbability": 0.75
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        },
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 509.9998340000002,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.00166700000045239
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.003416999999899417
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.8098339999996824
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 464.99062500000036
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 473.34183400000074
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 496.1966250000005
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 501.14079200000015
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-2",
+      "repetition": 1,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": true,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 6693.487250000002,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003500000000713044
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.005375000000640284
+          },
+          {
+            "phase": "fallback_start",
+            "elapsedMs": 110.18433399999958
+          },
+          {
+            "phase": "fallback_end",
+            "elapsedMs": 6350.454959000001
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 6558.508250000001
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 6632.306542
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 6651.483209
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-3",
+      "repetition": 1,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.49,
+          "selectedProbability": 0.56
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.8,
+          "selectedProbability": 0.87
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 639.1997080000001,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0018750000017462298
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.00520900000265101
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.7707090000003518
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 586.7099589999998
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 597.4346670000014
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 623.8378340000017
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 630.4339170000021
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-0-3",
+      "repetition": 2,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.97
+        },
+        "action": {
+          "choice": "align",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 0.99
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "left",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "axis": {
+          "choice": "none",
+          "confidence": 0.33,
+          "selectedProbability": 0.56
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.74,
+          "selectedProbability": 0.83
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 555.0850000000028,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0022080000017012935
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0040829999998095445
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.5473330000022543
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 504.6738750000004
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 512.8822910000017
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 541.961166000001
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 546.8657910000002
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-0",
+      "repetition": 2,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 0.99
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.59,
+          "selectedProbability": 0.65
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.74,
+          "selectedProbability": 0.83
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 340.2922499999986,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0019159999974363018
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0032079999982670415
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 2.144749999999476
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 329.56479099999706
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 332.52845799999704
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 337.37824999999793
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 338.36120799999844
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-1",
+      "repetition": 2,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.51,
+          "selectedProbability": 0.58
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.67,
+          "selectedProbability": 0.78
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 555.1571250000015,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0024159999993571546
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.004250000001775334
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.8614579999994021
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 508.37854100000186
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 518.0576250000013
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 540.052040999999
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 546.1739159999997
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-2",
+      "repetition": 2,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": true,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 7183.653791000001,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.001999999996769475
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0032079999982670415
+          },
+          {
+            "phase": "fallback_start",
+            "elapsedMs": 115.87358299999687
+          },
+          {
+            "phase": "fallback_end",
+            "elapsedMs": 6800.6860419999975
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 7008.313041999998
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 7100.652041999998
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 7139.613916999999
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "layout-h-1-3",
+      "repetition": 2,
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": {
+        "complete": {
+          "probability": 0.96
+        },
+        "action": {
+          "choice": "distribute",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "target": {
+          "choice": "selection",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "color": {
+          "choice": "none",
+          "confidence": 0.99,
+          "selectedProbability": 1
+        },
+        "alignment": {
+          "choice": "none",
+          "confidence": 0.45,
+          "selectedProbability": 0.52
+        },
+        "axis": {
+          "choice": "horizontal",
+          "confidence": 1,
+          "selectedProbability": 1
+        },
+        "source": {
+          "choice": "none",
+          "confidence": 0.68,
+          "selectedProbability": 0.78
+        },
+        "destination": {
+          "choice": "none",
+          "confidence": 0.98,
+          "selectedProbability": 0.99
+        }
+      },
+      "fallback": false,
+      "toolNames": [
+        "stage_layout_changes"
+      ],
+      "latencyMs": 468.0195410000015,
+      "trace": {
+        "version": 1,
+        "arm": "D-5.6",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.002375000000029104
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.003957999997510342
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 0.5617500000007567
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 416.22149999999965
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 429.0278330000001
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 451.7720420000005
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 458.78900000000067
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "attempted": 15,
+    "distinctCases": 5,
+    "passed": 15,
+    "failed": 0,
+    "unmeasured": 0,
+    "latency": {
+      "count": 15,
+      "p50": 555.0850000000028,
+      "p95": 7183.653791000001
+    },
+    "successfulLatency": {
+      "count": 15,
+      "p50": 555.0850000000028,
+      "p95": 7183.653791000001
+    }
+  }
+}

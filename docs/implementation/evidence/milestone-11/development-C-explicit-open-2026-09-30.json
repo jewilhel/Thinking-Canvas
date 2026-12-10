@@ -1,0 +1,108 @@
+{
+  "manifest": {
+    "version": 1,
+    "sourceSha256": "49a552448c55453e6350c2c907f6cbd1eeeca1e611cd23a2fe920babe42ae7dd",
+    "arm": "C",
+    "split": "development",
+    "offset": 28,
+    "limit": 3,
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-3",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "f34e85b1241a326005de3b986a250b51b5e925cf891dc6e6ef77b81e8f04deaf",
+    "fixtureIds": ["action-d-1-0", "action-d-1-1", "action-d-1-2"],
+    "qualification": false,
+    "actionReasoningEffort": "low",
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo history and generated-content quality remain unmeasured",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "634c458c-c01c-4080-b4ad-965cd83ce092",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 19560,
+      "chargedUnits": 4317,
+      "settled": true,
+      "conservativeUnits": 4317
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 26428,
+      "chargedUnits": 6707,
+      "settled": true,
+      "conservativeUnits": 6707
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 47799,
+      "chargedUnits": 12603,
+      "settled": true,
+      "conservativeUnits": 12603
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "action-d-1-0",
+      "category": "action",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": true,
+        "reason": "expected-navigation-missing"
+      },
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 3741.877292
+    },
+    {
+      "caseId": "action-d-1-1",
+      "category": "action",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": true,
+        "reason": "expected-navigation-missing"
+      },
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 3449.8860830000003
+    },
+    {
+      "caseId": "action-d-1-2",
+      "category": "action",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": true,
+        "reason": "expected-navigation-missing"
+      },
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 6018.567209000001
+    }
+  ],
+  "summary": {
+    "attempted": 3,
+    "passed": 0,
+    "failed": 3,
+    "unmeasured": 0,
+    "latency": {
+      "count": 3,
+      "p50": 3741.877292,
+      "p95": 6018.567209000001
+    }
+  }
+}

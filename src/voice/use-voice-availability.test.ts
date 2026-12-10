@@ -134,3 +134,63 @@ it("renews preview access in a separate window and closes it after recovery", as
   expect(window.location.href).toBe(originalUrl);
   expect(result.current.accessError).toBe("");
 });
+it("does not admit a paid session when currently valid preview access will expire mid-conversation", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(
+      Response.json(
+        {
+          enabled: true,
+          previewAccessUrl:
+            "https://app.netlify.com/edge-access?domain=preview.netlify.app",
+        },
+        { headers: { "Netlify-Site-Protection-Expires-In": "27" } },
+      ),
+    ),
+  );
+  const result = await readVoiceAvailability(
+    "canvas",
+    new AbortController().signal,
+  );
+  expect(result).toMatchObject({ enabled: false, needsPreviewAccess: true });
+  expect(result.reason).toContain("expire during a voice session");
+  expect(result.previewAccessUrl).toContain("app.netlify.com");
+});
+
+it("verifies the real browser control request before making voice available", async () => {
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ enabled: true, viewOriginCheck: true }),
+    )
+    .mockResolvedValueOnce(new Response(null, { status: 204 }));
+  vi.stubGlobal("fetch", fetch);
+  expect(
+    await readVoiceAvailability("canvas", new AbortController().signal),
+  ).toMatchObject({ enabled: true, viewOriginVerified: true });
+  expect(fetch.mock.calls[1][1]).toMatchObject({
+    method: "OPTIONS",
+    redirect: "manual",
+  });
+  expect(fetch.mock.calls.every((call) => call[1]?.method !== "POST")).toBe(
+    true,
+  );
+});
+it("blocks microphone admission when GET works but the browser control request is rejected", async () => {
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ enabled: true, viewOriginCheck: true }),
+    )
+    .mockResolvedValueOnce(
+      Response.json({ error: "voice_origin_rejected" }, { status: 403 }),
+    );
+  vi.stubGlobal("fetch", fetch);
+  const result = await readVoiceAvailability(
+    "canvas",
+    new AbortController().signal,
+  );
+  expect(result.enabled).toBe(false);
+  expect(result.reason).toContain("Voice has not started");
+  expect(fetch).toHaveBeenCalledTimes(2);
+});

@@ -1,0 +1,42 @@
+{
+  "datePacific": "2026-11-12",
+  "scope": "Offline renewal regression fixes and E56 preview",
+  "deployId": "6af6b6bbe2a4e2e16e4f53a1",
+  "state": "ready",
+  "region": "sfo",
+  "productionUnchanged": true,
+  "build": "m11-e56-worker-retry-recovery-m11-36-2026-11-12",
+  "browserBuildVerified": true,
+  "corrections": [
+    "Recover after withdrawn standby only with verified unchanged ownership and no pending transfer",
+    "Retry transient invocation failures with capped backoff until existing worker deadline"
+  ],
+  "simulation": {
+    "simulatedMinutes": 60,
+    "normalCadenceSeconds": 540,
+    "completedRenewalsAtLeast": 6,
+    "retainedFragmentsPerTranscript": 7200,
+    "syntheticActionsAppliedOnce": 60,
+    "duplicateAndReversedChunks": true,
+    "droppedPartRecovered": true,
+    "transientFailureRecovery": true,
+    "withdrawnStandbyRecovery": true,
+    "ownershipChangeRejected": true,
+    "permanentFailureStopsOnce": true
+  },
+  "checks": {
+    "fullTestsPassed": 1012,
+    "skipped": 11,
+    "renewalTestsPassed": 19,
+    "typecheck": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "diff": "pass",
+    "deploymentBuild": "pass"
+  },
+  "microphoneStarted": false,
+  "paidProviderChecks": 0,
+  "hostedDatabaseWrites": 0,
+  "acousticContinuity": "pending owner long-session acceptance",
+  "historicalFailureCause": "Checkpoint capacity reproduced; exact historical runtime cause not proven"
+}

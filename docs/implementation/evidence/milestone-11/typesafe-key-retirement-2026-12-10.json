@@ -1,0 +1,9 @@
+{
+  "reportedDatePacific": "2026-12-10",
+  "source": "Owner: I revoked the Typesafe key",
+  "status": "owner-confirmed revoked",
+  "replacementNeeded": false,
+  "activeProvider": "OpenAI Decisions with Responses fallback",
+  "providerRevocationRequestPerformedByAgent": false,
+  "independentRevokedKeyTest": "Not performed; no new TypeSafe request made"
+}

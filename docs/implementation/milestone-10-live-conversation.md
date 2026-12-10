@@ -1,5 +1,6 @@
 # Milestone 10 — Live conversation
 
+Roadmap update — 2026-09-29: deferred voice hardening now belongs to [Milestone 14](milestone-14-voice-hardening-backlog.md). Milestone 11 evaluates Jev and improves voice execution/ending; Milestone 12 is a UX polishing stub; starter structures/templates move to Milestone 13. Dated Milestone 11/12 references below retain their historical meaning and do not override the current release ledger.
 Status: Closed — product owner accepted the revised preview scope on 2026-09-27. PR #16 merged after successful exact-head CI; merged production deployment and unauthenticated smoke verified.
 
 Master plan: [`thinking-canvas-implementation-plan.md`](../../thinking-canvas-implementation-plan.md)
@@ -10,7 +11,7 @@ Last updated: 2026-09-27
 
 ## Closure disposition — 2026-09-27
 
-The owner explicitly requested ending Milestone 10 and deferring its remaining nine scenarios to later system hardening, accepting the current experience as sufficient and anticipating future interaction redesign. This supersedes earlier statements that formal repetition, wider latency evidence and hosted failure-path trials block this milestone. The release ledger records the scope change; the [Milestone 12 backlog](milestone-12-voice-hardening-backlog.md) preserves P05/P06/P08/P10/P11/P12/P13/P15/P16, `FR-013`/`FR-014` formal validation, the repeated evaluation and wider timing/production-readiness work. None is reported as passed.
+The owner explicitly requested ending Milestone 10 and deferring its remaining nine scenarios to later system hardening, accepting the current experience as sufficient and anticipating future interaction redesign. This supersedes earlier statements that formal repetition, wider latency evidence and hosted failure-path trials block this milestone. The release ledger records the scope change; the [Milestone 12 backlog](milestone-14-voice-hardening-backlog.md) preserves P05/P06/P08/P10/P11/P12/P13/P15/P16, `FR-013`/`FR-014` formal validation, the repeated evaluation and wider timing/production-readiness work. None is reported as passed.
 
 Accepted scope: accessible single voice control and saved settings; GPT-Live conversation; original-wording Canvas AI handoff; typed/spoken coexistence; object/document/comment actions and undo; requested full-source transcript/summary/brief documents; temporary session-separated text with no audio archive; supervised usage/time limits, recovery and quiet automatic goodbye. Existing owner evidence, final runtime `ba4dfe2`, exact branch deployment `6ab9fca1c11a33a038096e0c`, 617 passing ordinary local tests, 11 passing local database voice regressions and all prior failures/repairs remain linked below.
 

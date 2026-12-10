@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "b5ebda1f-1431-43e8-bd7b-99fc2648b683",
+  "deployId": "6adbc69b3708b83473d11b70",
+  "region": "sfo",
+  "ownerReport": "Color route uncertain to owner; undo felt snappy.",
+  "color": {
+    "taskId": "36906b6c-0685-4c2d-b881-30e920aeb5b1",
+    "nativeIntervalIncludingAccountingMs": 200.539,
+    "path": "native evaluation then Responses fallback",
+    "reason": "native_reference_uncertain",
+    "backendLedgerSeconds": 5.23598,
+    "responsesGenerationSeconds": 3.32138748,
+    "projectionMs": 890.412158,
+    "budgetReservedMs": 984.195002,
+    "mutationMs": 4571.346833,
+    "persistenceAckMs": 5311.319698,
+    "reportEligibleMs": 5374.79693
+  },
+  "undo": {
+    "taskId": "b6837601-0c7c-4f4e-845e-e3f07c5e6fb3",
+    "nativeIntervalIncludingAccountingMs": 118.627,
+    "path": "native completed; no Responses generation recorded",
+    "backendLedgerSeconds": 2.110741,
+    "responsesInputTokens": null,
+    "responsesOutputTokens": null,
+    "aiRunLatencyMs": 0,
+    "detailedRouteLog": "not present in fetched historical log window"
+  },
+  "comparison": {
+    "priorVirginiaColorBackendSeconds": 6.812645,
+    "priorVirginiaUndoBackendSeconds": 3.500593,
+    "caveat": "Two different sessions and code refinements; not a controlled regional benchmark. Backend ledger time excludes speech-to-handoff and final browser render."
+  },
+  "method": "Read-only verified preview Supabase metadata/ledger and Netlify CLI historical server-handler logs; no provider calls, microphone session, hosted writes or changes to runtime."
+}

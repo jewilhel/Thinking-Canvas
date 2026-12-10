@@ -1,0 +1,846 @@
+{
+  "manifest": {
+    "version": 2,
+    "createdAt": "2026-10-01T09:03:15.287Z",
+    "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "requestPreparation": "live-voice-instructions-and-document-context-v1",
+    "pricingVersion": "standard-cache-and-long-context-2026-10-01",
+    "sourceSha256": "f524d1aa5ccbdb3c36f6ce35e06eb67c871d97e33c656c52e1b90ac14a164139",
+    "arm": "A",
+    "split": "held-out",
+    "offset": 25,
+    "limit": 5,
+    "repetitions": 3,
+    "model": "gpt-5.6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-4",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "3b7d9ea08c46a35b69736b7c0784f0114c50e8d6524d1d0bbefcb1544a20527a",
+    "fixtureIds": [
+      "ending-h-8-1",
+      "ending-h-8-2",
+      "ending-h-9-0",
+      "ending-h-9-1",
+      "ending-h-9-2"
+    ],
+    "qualification": true,
+    "freezeId": "m11-frozen-2026-10-01-v1",
+    "actionReasoningEffort": "medium",
+    "actionPresentationWaitMs": 1200,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo uses canonical local compensation; hosted transaction ownership/idempotency is checked separately",
+      "Generated output uses an authored structural/factual rubric; subjective design quality requires review",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "4341324e-def3-4da5-9521-2a08e1d5f0c2",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 1904,
+      "chargedUnits": 246,
+      "settled": true,
+      "conservativeUnits": 246
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1908,
+      "chargedUnits": 250,
+      "settled": true,
+      "conservativeUnits": 250
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1885,
+      "chargedUnits": 230,
+      "settled": true,
+      "conservativeUnits": 230
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1900,
+      "chargedUnits": 247,
+      "settled": true,
+      "conservativeUnits": 247
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1904,
+      "chargedUnits": 264,
+      "settled": true,
+      "conservativeUnits": 264
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1904,
+      "chargedUnits": 272,
+      "settled": true,
+      "conservativeUnits": 272
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1908,
+      "chargedUnits": 259,
+      "settled": true,
+      "conservativeUnits": 259
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1885,
+      "chargedUnits": 230,
+      "settled": true,
+      "conservativeUnits": 230
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1900,
+      "chargedUnits": 246,
+      "settled": true,
+      "conservativeUnits": 246
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1904,
+      "chargedUnits": 322,
+      "settled": true,
+      "conservativeUnits": 322
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1904,
+      "chargedUnits": 259,
+      "settled": true,
+      "conservativeUnits": 259
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1908,
+      "chargedUnits": 268,
+      "settled": true,
+      "conservativeUnits": 268
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1885,
+      "chargedUnits": 234,
+      "settled": true,
+      "conservativeUnits": 234
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1900,
+      "chargedUnits": 246,
+      "settled": true,
+      "conservativeUnits": 246
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 1904,
+      "chargedUnits": 311,
+      "settled": true,
+      "conservativeUnits": 311
+    }
+  ],
+  "providerUsage": [
+    {
+      "provider": "openai",
+      "inputTokens": 686,
+      "outputTokens": 56,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 687,
+      "outputTokens": 59,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 674,
+      "outputTokens": 47,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 685,
+      "outputTokens": 57,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 686,
+      "outputTokens": 69,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 686,
+      "outputTokens": 74,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 687,
+      "outputTokens": 65,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 674,
+      "outputTokens": 47,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 685,
+      "outputTokens": 56,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 686,
+      "outputTokens": 109,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 686,
+      "outputTokens": 65,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 687,
+      "outputTokens": 71,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 674,
+      "outputTokens": 50,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 685,
+      "outputTokens": 56,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 686,
+      "outputTokens": 101,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "ending-h-8-1",
+      "repetition": 0,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1967.028542,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.03870799999992869
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.04891699999996035
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 169.87295800000004
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1882.560333
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-8-2",
+      "repetition": 0,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": false,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1916.856209,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.005250000000160071
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.013792000000194093
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 95.90279199999986
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1845.5457090000004
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-0",
+      "repetition": 0,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1478.8089579999996,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0027079999999841675
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.24420800000007148
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 93.33866699999999
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1397.5952499999994
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-1",
+      "repetition": 0,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1780.8935000000001,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.002749999999650754
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.011666999999761174
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 97.74912499999937
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1699.144292
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-2",
+      "repetition": 0,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": false,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 2090.1756669999995,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0037919999995210674
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.007332999999562162
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 89.8976249999996
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1979.2814170000001
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-8-1",
+      "repetition": 1,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1891.7875829999994,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.004541000000244821
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.009332999999969616
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 97.02408300000025
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1790.6039579999997
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-8-2",
+      "repetition": 1,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": false,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 2148.447582999999,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.006250000000363798
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.009416999999302789
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 116.70533299999988
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 2069.1607920000006
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-0",
+      "repetition": 1,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1433.631292,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.001833000000260654
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0034580000010464573
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 91.2479170000006
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1351.590542
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-1",
+      "repetition": 1,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1593.5901669999985,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.015542000001005363
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.019583999999667867
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 83.0224589999998
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1504.277958999999
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-2",
+      "repetition": 1,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": false,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 2540.1607919999988,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003625000001193257
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.011250000003201421
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 83.31900000000314
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 2453.160791000002
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-8-1",
+      "repetition": 2,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1791.3812919999982,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0049580000013520475
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.007667000001674751
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 107.22616700000071
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1703.7078330000004
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-8-2",
+      "repetition": 2,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": false,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 2012.7075409999998,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.011333999998896616
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.015167000001383713
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 74.40375000000131
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1930.619834000001
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-0",
+      "repetition": 2,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1637.7406250000022,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.006000000001222361
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.010833000000275206
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 97.39641699999993
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1557.2431670000005
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-1",
+      "repetition": 2,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": true,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 1729.5034589999996,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.00225000000136788
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.003333000000566244
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 102.99987500000134
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 1651.1820420000004
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ending-h-9-2",
+      "repetition": 2,
+      "category": "ending",
+      "passed": true,
+      "decision": {
+        "end": false,
+        "canvasAction": false
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "latencyMs": 2202.318166000001,
+      "trace": {
+        "version": 1,
+        "arm": "A",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.018124999998690328
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.02166699999725097
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 81.71620899999834
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 2120.853791999998
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "attempted": 15,
+    "distinctCases": 5,
+    "passed": 15,
+    "failed": 0,
+    "unmeasured": 0,
+    "latency": {
+      "count": 15,
+      "p50": 1891.7875829999994,
+      "p95": 2540.1607919999988
+    },
+    "successfulLatency": {
+      "count": 15,
+      "p50": 1891.7875829999994,
+      "p95": 2540.1607919999988
+    }
+  }
+}

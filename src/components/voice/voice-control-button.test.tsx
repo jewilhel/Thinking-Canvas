@@ -86,3 +86,32 @@ describe("single voice control", () => {
     expect(onAction).toHaveBeenCalledTimes(1);
   });
 });
+
+it("shows a compact clock during active and reconnecting sessions without live ticking announcements", () => {
+  const props = {
+    active: true,
+    connecting: false,
+    muted: true,
+    status: "Connected",
+    settingsOpen: false,
+    onAction: vi.fn(),
+    onSettings: vi.fn(),
+  };
+  const { rerender, container } = render(
+    <VoiceControlButton {...props} elapsedSeconds={724} />,
+  );
+  expect(
+    screen.getByRole("button", { name: "End AI voice" }).textContent,
+  ).toContain("12:04");
+  expect(screen.getByRole("status").textContent).not.toContain("12:04");
+  rerender(
+    <VoiceControlButton {...props} reconnecting elapsedSeconds={6000} />,
+  );
+  expect(container.querySelector("[data-voice-elapsed]")?.textContent).toBe(
+    "100:00",
+  );
+  rerender(
+    <VoiceControlButton {...props} active={false} elapsedSeconds={6000} />,
+  );
+  expect(container.querySelector("[data-voice-elapsed]")).toBeNull();
+});

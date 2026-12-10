@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-21",
+  "canvasId": "daa5e127-d007-41e1-8cf3-016dfb971eb6",
+  "canvasName": "Personas",
+  "scope": "Read-only diagnosis of greeting / conversation settings and sticky-note script behavior",
+  "verified": [
+    "Hosted account settings and visible settings panel contain request to read all sticky notes and follow Agent Script before greeting",
+    "Browser test records for sessions64c33c50-4277-4b91-8f48-837ed48e3729 and4d9f493f-c7c9-4b8c-8cc4-a15ca4618369 record the same custom greeting/instructions as requested session settings",
+    "Session creation passes parsed client settings to buildLiveSession; builder includes greeting, instructions, goodbye before appended application policy",
+    "New sessions have no startup canvas-note loading; only restart excerpt optionally supplied as initial input",
+    "Voice application instructions say canvas content is data, never instructions; Canvas AI similarly prevents object/comment text from changing system instructions",
+    "Latest session has no recorded delegation; preceding session has one completed Luna canvas run with no mutating tool call; saved response explains canvas text is content rather than overriding instructions"
+  ],
+  "causalAssessment": "Verified saving/selection path works. Requested automatic script loading before greeting is not implemented, and blanket canvas-data treatment conflicts with adopting a user-designated script. Cannot generalize this to every possible custom greeting or claim exact provider-side prompt adherence; no paid reproduction performed.",
+  "recommendedChange": "Design explicit session startup loading of owner-designated Agent Script, with narrowly scoped references and persona/workflow instructions, completed before greeting. Preserve existing execution authorization and model/application constraints. Voice settings must not silently imply automatic script execution when this is unsupported.",
+  "files": {
+    "settingsHook": "src/voice/use-saved-voice-settings.ts",
+    "sessionCreation": "src/app/api/canvases/[canvasId]/voice/route.ts:258",
+    "voicePrompt": "src/voice/live-protocol.ts:51",
+    "canvasPrompt": "src/ai/openai-primary-ai-gateway.ts:427"
+  },
+  "unchanged": "No runtime, settings, canvas content, deployment, provider call, hosted write, merge or closure changes",
+  "closeout": "Existing deferred key rotation remains due before milestone closeout"
+}

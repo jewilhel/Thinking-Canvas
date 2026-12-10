@@ -1,6 +1,19 @@
 import { expect, it, vi } from "vitest";
-import { liveAudioActivity } from "./live-audio-activity";
+import { liveAudioActivity, WorkerOutputGap } from "./live-audio-activity";
 import { ConversationEnd } from "./conversation-end";
+
+it("permits renewal during continuous microphone activity after output pauses", () => {
+  const gap = new WorkerOutputGap();
+  gap.observe("output", 1000);
+  for (let at = 1100; at <= 5000; at += 100) gap.observe("input", at);
+  expect(gap.quiet(2999)).toBe(false);
+  expect(gap.quiet(3000)).toBe(true);
+  const successor = new WorkerOutputGap();
+  successor.restoreWorkerState(gap.exportWorkerState());
+  expect(successor.quiet(2999)).toBe(false);
+  successor.observe("output", 5000);
+  expect(successor.quiet(6000)).toBe(false);
+});
 
 it("reads the SDK output delta field and ignores silent PCM during the closing gap", () => {
   const end = vi.fn();

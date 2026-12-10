@@ -1,5 +1,7 @@
 "use client";
 
+import { markVoiceTiming } from "@/voice/voice-timing";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as Y from "yjs";
 
@@ -93,14 +95,22 @@ export function useCanvasRecovery({
     [key],
   );
 
-  const markSequenceApplied = useCallback((sequence: number) => {
-    appliedSequencesRef.current.add(sequence);
-    while (appliedSequencesRef.current.has(lastSequenceRef.current + 1)) {
-      appliedSequencesRef.current.delete(lastSequenceRef.current + 1);
-      lastSequenceRef.current += 1;
-    }
-    setLastSequence(lastSequenceRef.current);
-  }, []);
+  const markSequenceApplied = useCallback(
+    (sequence: number) => {
+      if (
+        sequence > lastSequenceRef.current &&
+        !appliedSequencesRef.current.has(sequence)
+      )
+        markVoiceTiming(canvasId, "durable_sequence_applied", { sequence });
+      appliedSequencesRef.current.add(sequence);
+      while (appliedSequencesRef.current.has(lastSequenceRef.current + 1)) {
+        appliedSequencesRef.current.delete(lastSequenceRef.current + 1);
+        lastSequenceRef.current += 1;
+      }
+      setLastSequence(lastSequenceRef.current);
+    },
+    [canvasId],
+  );
 
   const flushPending = useCallback(async () => {
     const repository = repositoryRef.current;

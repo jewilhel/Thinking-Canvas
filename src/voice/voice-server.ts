@@ -1,3 +1,5 @@
+import type { SessionInstructions } from "./session-instructions";
+import type { NativeCanvasSnapshot } from "./native-decisions-contract";
 import "server-only";
 import {
   supervisorSignatureInput,
@@ -27,9 +29,11 @@ export function voiceProvider() {
 export function supervisorSignature(
   id: string,
   previous?: PreviousConversation,
+  instructions?: SessionInstructions,
+  native?: NativeCanvasSnapshot,
 ) {
   return createHmac("sha256", process.env.OPENAI_API_KEY!)
-    .update(supervisorSignatureInput(id, previous))
+    .update(supervisorSignatureInput(id, previous, instructions, native))
     .digest("hex");
 }
 export async function authorizeVoice(canvasId: string) {

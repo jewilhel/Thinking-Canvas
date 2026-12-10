@@ -1,0 +1,61 @@
+{
+  "date": "2026-09-30",
+  "environment": "local paid synthetic harness with verified shared hosted ledger",
+  "qualification": false,
+  "distinctFixtures": 7,
+  "repetitionsPerArm": 1,
+  "results": [
+    {
+      "arm": "A",
+      "model": "gpt-5.6-luna",
+      "batchId": "f1d6912a-fc37-472b-ba09-9f1589d83223",
+      "passed": 7,
+      "attempted": 7,
+      "settlement": "settled",
+      "chargedUnits": 1675,
+      "ledgerCentsRoundedUp": 1,
+      "fallbackCount": 7,
+      "jevUncertainCount": 0,
+      "latencyMs": {
+        "count": 7,
+        "p50": 2698.7019999999993,
+        "p95": 4271.007165999999
+      }
+    },
+    {
+      "arm": "C",
+      "model": "gpt-6-luna",
+      "batchId": "b6610859-9fc2-4950-ab71-0b0fd7d2cdee",
+      "passed": 6,
+      "attempted": 7,
+      "settlement": "settled",
+      "chargedUnits": 1098,
+      "ledgerCentsRoundedUp": 1,
+      "fallbackCount": 7,
+      "jevUncertainCount": 0,
+      "latencyMs": {
+        "count": 7,
+        "p50": 2320.2772080000004,
+        "p95": 6411.02675
+      }
+    },
+    {
+      "arm": "D",
+      "model": "gpt-6-luna",
+      "batchId": "b42fc53f-4f63-4dc9-90d6-e6b2da2d83bc",
+      "passed": 6,
+      "attempted": 7,
+      "settlement": "settled",
+      "chargedUnits": 1304,
+      "ledgerCentsRoundedUp": 1,
+      "fallbackCount": 7,
+      "jevUncertainCount": 7,
+      "latencyMs": {
+        "count": 7,
+        "p50": 2966.5430419999993,
+        "p95": 4558.789957999999
+      }
+    }
+  ],
+  "conclusion": "GPT-6 Luna failed the first historical ending regression in both C and D. Jev returned valid structured responses but declined all seven at frozen thresholds. No adoption or runtime flag changes."
+}

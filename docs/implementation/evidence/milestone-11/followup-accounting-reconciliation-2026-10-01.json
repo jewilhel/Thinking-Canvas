@@ -1,0 +1,51 @@
+{
+  "days": [
+    {
+      "day": "2026-09-30",
+      "spent_cents": 77,
+      "reserved_cents": 0
+    },
+    {
+      "day": "2026-10-01",
+      "spent_cents": 1621,
+      "reserved_cents": 0
+    }
+  ],
+  "verifiedAt": "2026-10-02T05:12:27.435767+00:00",
+  "batchTotals": [
+    {
+      "day": "2026-09-30",
+      "batches": 23,
+      "charged_units": 751760,
+      "pending_units": 0,
+      "unfinished_batches": 0
+    },
+    {
+      "day": "2026-10-01",
+      "batches": 332,
+      "charged_units": 17227238,
+      "pending_units": 0,
+      "unfinished_batches": 0
+    }
+  ],
+  "unfinishedAttempts": 0,
+  "project": {
+    "name": "thinking-canvas-preview",
+    "ref": "ffkwgtxboqievjnizfjg"
+  },
+  "scope": "Shared ledger includes prior diagnostics and the original study. Metering includes conservative usage and cent rounding, not invoices.",
+  "focusedStudy": {
+    "batches": 28,
+    "attempts": 336,
+    "knownUsageUnits": 562232,
+    "conservativeUnknownUnits": 3226,
+    "accountingUsd": 0.471215
+  },
+  "confirmationStudy": {
+    "batches": 12,
+    "attempts": 144,
+    "knownUsageUnits": 248522,
+    "conservativeUnknownUnits": 26203,
+    "accountingUsd": 0.2289375
+  }
+}

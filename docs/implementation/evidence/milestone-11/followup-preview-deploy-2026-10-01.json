@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-10-02T05:15:34.904Z",
+  "sourceSha256": "76b6fca0c39893365db633d2806720008107995ee101a5bbb99fd868416b66e6",
+  "source": "dirty milestone workspace, evaluated-file hash; manual deploy has no commit reference",
+  "deploys": [
+    {
+      "arm": "B",
+      "id": "6abf3b1718d25adaf0d8dfa1",
+      "state": "ready",
+      "context": "branch-deploy",
+      "url": "https://m11-followup-b--thinking-canvas.netlify.app",
+      "site_id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "commit_ref": null,
+      "published_at": null
+    },
+    {
+      "arm": "C",
+      "id": "6abf3c0a0d67014b53658ea0",
+      "state": "ready",
+      "context": "branch-deploy",
+      "url": "https://m11-followup-c--thinking-canvas.netlify.app",
+      "site_id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "commit_ref": null,
+      "published_at": null
+    },
+    {
+      "arm": "D",
+      "id": "6abf3ca93a59e4d4e5a3cc49",
+      "state": "ready",
+      "context": "branch-deploy",
+      "url": "https://m11-followup-d--thinking-canvas.netlify.app",
+      "site_id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "commit_ref": null,
+      "published_at": null
+    },
+    {
+      "arm": "D-5.6",
+      "id": "6abf3d4c0205c34258872edc",
+      "state": "ready",
+      "context": "branch-deploy",
+      "url": "https://m11-followup-d56--thinking-canvas.netlify.app",
+      "site_id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "commit_ref": null,
+      "published_at": null
+    }
+  ],
+  "canceledAttempts": [
+    {
+      "arm": "C",
+      "id": "6abf374b9b7428b1011e7963",
+      "state": "error",
+      "published_at": null,
+      "reason": "Canceled raw Next output upload; replaced by normal Netlify adapter build."
+    }
+  ]
+}

@@ -1,0 +1,4521 @@
+{
+  "version": 1,
+  "freezeId": "m11-frozen-2026-10-01-v1",
+  "generatedAt": "2026-10-01T10:47:33.063Z",
+  "sourceSha256": "f524d1aa5ccbdb3c36f6ce35e06eb67c871d97e33c656c52e1b90ac14a164139",
+  "batchCount": 280,
+  "arms": {
+    "development/A": {
+      "attempts": 240,
+      "expectedAttempts": 240,
+      "complete": true,
+      "distinctObserved": 80,
+      "passed": 139,
+      "failed": 58,
+      "unmeasured": 43,
+      "distinctAllThreePass": 44,
+      "distinctAllThreePassInterval": {
+        "lower": 0.4411931301173402,
+        "upper": 0.6542248962562025
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 84,
+        "passRate": 0.6904761904761905,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 72,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 19,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 36,
+        "providerOrExecutionFailure": 3,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 60,
+        "canonicalValid": 43,
+        "failed": 17,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 240,
+        "p50": 4032.875833000002,
+        "p95": 8506.473291000002
+      },
+      "latencySuccessful": {
+        "count": 139,
+        "p50": 2695.430291999999,
+        "p95": 8988.564082999997
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 120,
+        "completionRate": 0.5583333333333333,
+        "latencyAll": {
+          "count": 120,
+          "p50": 5014.348000000001,
+          "p95": 9173.484333
+        },
+        "latencySuccessful": {
+          "count": 67,
+          "p50": 5228.741750000001,
+          "p95": 9173.484333
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 201,
+          "p50": 2973.2719169999996,
+          "p95": 7322.648125
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 127,
+          "p50": 9.526624999998603,
+          "p95": 43.922749999997905
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 433570,
+        "maximumUnits": 748957,
+        "exact": false,
+        "measuredSuccesses": 58,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 833116,
+        "conservativeUnknownUnits": 512500,
+        "units": 1345616,
+        "usd": 1.1213466666666667,
+        "usdPerMeasuredSuccess": 0.008067242206235012,
+        "unsettled": 0,
+        "unknownUsage": 3
+      },
+      "families": {
+        "navigate": {
+          "attempts": 18,
+          "passed": 12,
+          "failed": 6,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 18,
+          "passed": 11,
+          "failed": 7,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 24,
+          "passed": 17,
+          "failed": 7,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 12,
+          "passed": 9,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 12,
+          "passed": 9,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 24,
+          "passed": 9,
+          "failed": 15,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "action-d-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-2-0",
+          "repetition": 0,
+          "error": "wrong-style-value"
+        },
+        {
+          "caseId": "action-d-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-2-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-4-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-4-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-5-0",
+          "repetition": 1,
+          "error": "wrong-layout-geometry"
+        },
+        {
+          "caseId": "action-d-4-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-5-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-5-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-5-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-6-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-7-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-6-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-7-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-6-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "action-d-7-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-0-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-1-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-1-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-d-0-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "negative-d-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-d-0-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "negative-d-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "development/B": {
+      "attempts": 240,
+      "expectedAttempts": 240,
+      "complete": true,
+      "distinctObserved": 80,
+      "passed": 166,
+      "failed": 18,
+      "unmeasured": 56,
+      "distinctAllThreePass": 54,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5664032172496735,
+        "upper": 0.7675598750577254
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 84,
+        "passRate": 0.9761904761904762,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 72,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 13,
+        "invalidProviderOutput": 1,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 4,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 60,
+        "canonicalValid": 56,
+        "failed": 4,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 240,
+        "p50": 3216.326874999999,
+        "p95": 7321.354542000001
+      },
+      "latencySuccessful": {
+        "count": 166,
+        "p50": 2944.94225,
+        "p95": 7299.2742910000015
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 120,
+        "completionRate": 0.7833333333333333,
+        "latencyAll": {
+          "count": 120,
+          "p50": 4259.357834000002,
+          "p95": 9771.209959
+        },
+        "latencySuccessful": {
+          "count": 94,
+          "p50": 3986.3904580000017,
+          "p95": 7766.301874999997
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 236,
+          "p50": 2963.6808340000007,
+          "p95": 7171.043249999995
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 162,
+          "p50": 14.852707999998529,
+          "p95": 87.45274999999992
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 529019,
+        "maximumUnits": 655507,
+        "exact": false,
+        "measuredSuccesses": 82,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 555416,
+        "conservativeUnknownUnits": 444221,
+        "units": 999637,
+        "usd": 0.8330308333333334,
+        "usdPerMeasuredSuccess": 0.0050182580321285145,
+        "unsettled": 0,
+        "unknownUsage": 4
+      },
+      "families": {
+        "navigate": {
+          "attempts": 18,
+          "passed": 18,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 18,
+          "passed": 18,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 24,
+          "passed": 23,
+          "failed": 1,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 12,
+          "passed": 12,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 12,
+          "passed": 11,
+          "failed": 1,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 24,
+          "passed": 12,
+          "failed": 12,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "action-d-4-3",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "action-d-7-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-0-0",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-3-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-d-3-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "development/C": {
+      "attempts": 240,
+      "expectedAttempts": 240,
+      "complete": true,
+      "distinctObserved": 80,
+      "passed": 145,
+      "failed": 43,
+      "unmeasured": 52,
+      "distinctAllThreePass": 45,
+      "distinctAllThreePassInterval": {
+        "lower": 0.4534093786865696,
+        "upper": 0.6658631542803586
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 84,
+        "passRate": 0.7857142857142857,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 72,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 38,
+        "invalidProviderOutput": 5,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 60,
+        "canonicalValid": 52,
+        "failed": 8,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 240,
+        "p50": 2934.842417,
+        "p95": 5667.4682920000005
+      },
+      "latencySuccessful": {
+        "count": 145,
+        "p50": 2372.5473749999983,
+        "p95": 5352.0927079999965
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 120,
+        "completionRate": 0.6083333333333333,
+        "latencyAll": {
+          "count": 120,
+          "p50": 3660.0380000000005,
+          "p95": 8096.0875839999935
+        },
+        "latencySuccessful": {
+          "count": 73,
+          "p50": 3767.5682910000032,
+          "p95": 5674.116083000001
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 240,
+          "p50": 2665.2394160000003,
+          "p95": 5258.34775
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 148,
+          "p50": 14.122542000000067,
+          "p95": 84.50250000000233
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 153944,
+        "maximumUnits": 172778,
+        "exact": false,
+        "measuredSuccesses": 66,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 249439,
+        "conservativeUnknownUnits": 0,
+        "units": 249439,
+        "usd": 0.20786583333333333,
+        "usdPerMeasuredSuccess": 0.0014335574712643678,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 18,
+          "passed": 18,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 18,
+          "passed": 11,
+          "failed": 7,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 24,
+          "passed": 21,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 12,
+          "passed": 9,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 12,
+          "passed": 7,
+          "failed": 5,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 24,
+          "passed": 7,
+          "failed": 17,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "action-d-0-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-0-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-0",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-2-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-2-1",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-1-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-0",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-2-1",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-2-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-3-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-3-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-3-1",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-3-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-4-2",
+          "repetition": 0,
+          "error": "wrong-layout-geometry"
+        },
+        {
+          "caseId": "action-d-4-1",
+          "repetition": 2,
+          "error": "wrong-layout-geometry"
+        },
+        {
+          "caseId": "action-d-4-2",
+          "repetition": 2,
+          "error": "wrong-layout-geometry"
+        },
+        {
+          "caseId": "action-d-6-0",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-6-0",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-7-0",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "action-d-7-2",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "action-d-7-0",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "action-d-7-2",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "action-d-6-2",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-7-2",
+          "repetition": 2,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "generation-d-0-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "development/D": {
+      "attempts": 240,
+      "expectedAttempts": 240,
+      "complete": true,
+      "distinctObserved": 80,
+      "passed": 153,
+      "failed": 37,
+      "unmeasured": 50,
+      "distinctAllThreePass": 47,
+      "distinctAllThreePassInterval": {
+        "lower": 0.4780384112688303,
+        "upper": 0.6889431348848691
+      },
+      "actions": {
+        "admittedDirectAttempts": 21,
+        "admittedAttemptCoverage": 0.25,
+        "attempts": 84,
+        "passRate": 0.8690476190476191,
+        "direct": 21,
+        "fastPathCoverage": 0.25
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 72,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 35,
+        "invalidProviderOutput": 2,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 60,
+        "canonicalValid": 50,
+        "failed": 10,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 240,
+        "p50": 3099.193583,
+        "p95": 5795.620791999998
+      },
+      "latencySuccessful": {
+        "count": 153,
+        "p50": 2598.6406659999993,
+        "p95": 5713.798000000001
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 120,
+        "completionRate": 0.675,
+        "latencyAll": {
+          "count": 120,
+          "p50": 3551.6185000000005,
+          "p95": 8963.973582999992
+        },
+        "latencySuccessful": {
+          "count": 81,
+          "p50": 3448.3992920000005,
+          "p95": 6398.652083999994
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 196,
+          "p50": 417.9622079999972,
+          "p95": 658.450042
+        },
+        "fallback": {
+          "count": 216,
+          "p50": 2527.0073340000017,
+          "p95": 5759.091541999995
+        },
+        "validationToLocalReload": {
+          "count": 152,
+          "p50": 15.960500000001048,
+          "p95": 100.12145800000144
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 160711,
+        "maximumUnits": 198842,
+        "exact": false,
+        "measuredSuccesses": 73,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 306058,
+        "conservativeUnknownUnits": 3226,
+        "units": 309284,
+        "usd": 0.25773666666666667,
+        "usdPerMeasuredSuccess": 0.001684553376906318,
+        "unsettled": 0,
+        "unknownUsage": 1
+      },
+      "families": {
+        "navigate": {
+          "attempts": 18,
+          "passed": 18,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 12
+        },
+        "style": {
+          "attempts": 18,
+          "passed": 15,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "layout": {
+          "attempts": 24,
+          "passed": 24,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 9
+        },
+        "undo": {
+          "attempts": 12,
+          "passed": 6,
+          "failed": 6,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "transcript": {
+          "attempts": 12,
+          "passed": 10,
+          "failed": 2,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 24,
+          "passed": 8,
+          "failed": 16,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "action-d-0-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-0-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-0-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-0",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-1",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-2-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-3-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "action-d-3-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-3-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-2-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-3-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "action-d-6-0",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-6-0",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-6-0",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-6-2",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-7-1",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "action-d-6-2",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "action-d-7-0",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "action-d-6-2",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "generation-d-0-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "development/D-5.6": {
+      "attempts": 240,
+      "expectedAttempts": 240,
+      "complete": true,
+      "distinctObserved": 80,
+      "passed": 167,
+      "failed": 17,
+      "unmeasured": 56,
+      "distinctAllThreePass": 55,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5793201821792608,
+        "upper": 0.7784974167215235
+      },
+      "actions": {
+        "admittedDirectAttempts": 21,
+        "admittedAttemptCoverage": 0.25,
+        "attempts": 84,
+        "passRate": 1,
+        "direct": 21,
+        "fastPathCoverage": 0.25
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 72,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 14,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 3,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 60,
+        "canonicalValid": 56,
+        "failed": 4,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 240,
+        "p50": 3267.5426670000006,
+        "p95": 7461.067709000003
+      },
+      "latencySuccessful": {
+        "count": 167,
+        "p50": 2628.879374999997,
+        "p95": 7713.719583
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 120,
+        "completionRate": 0.7916666666666666,
+        "latencyAll": {
+          "count": 120,
+          "p50": 4141.729541000001,
+          "p95": 8466.993666999999
+        },
+        "latencySuccessful": {
+          "count": 95,
+          "p50": 4067.762625000003,
+          "p95": 8466.993666999999
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 198,
+          "p50": 427.7883330000004,
+          "p95": 697.7359579999975
+        },
+        "fallback": {
+          "count": 211,
+          "p50": 2932.4744579999997,
+          "p95": 6643.705375000001
+        },
+        "validationToLocalReload": {
+          "count": 163,
+          "p50": 14.096334000001661,
+          "p95": 93.58733299999949
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 318439,
+        "maximumUnits": 499393,
+        "exact": false,
+        "measuredSuccesses": 84,
+        "usdPerMeasuredSuccess": null,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 508768,
+        "conservativeUnknownUnits": 237329,
+        "units": 746097,
+        "usd": 0.6217475,
+        "usdPerMeasuredSuccess": 0.0037230389221556887,
+        "unsettled": 0,
+        "unknownUsage": 3
+      },
+      "families": {
+        "navigate": {
+          "attempts": 18,
+          "passed": 18,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 12
+        },
+        "style": {
+          "attempts": 18,
+          "passed": 18,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "layout": {
+          "attempts": 24,
+          "passed": 24,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 9
+        },
+        "undo": {
+          "attempts": 12,
+          "passed": 12,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "transcript": {
+          "attempts": 12,
+          "passed": 12,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 24,
+          "passed": 11,
+          "failed": 13,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "action-d-3-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "negative-d-0-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-d-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-0-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-1-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-d-3-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/A": {
+      "attempts": 600,
+      "expectedAttempts": 600,
+      "complete": true,
+      "distinctObserved": 200,
+      "passed": 337,
+      "failed": 160,
+      "unmeasured": 103,
+      "distinctAllThreePass": 104,
+      "distinctAllThreePassInterval": {
+        "lower": 0.4510366005581654,
+        "upper": 0.5882095592051018
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 216,
+        "passRate": 0.6157407407407407,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 180,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 24,
+        "invalidProviderOutput": 1,
+        "admissionDenied": 2,
+        "preProviderFailure": 120,
+        "providerOrExecutionFailure": 13,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 144,
+        "canonicalValid": 103,
+        "failed": 41,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 600,
+        "p50": 2374.8692919999994,
+        "p95": 7321.917583999995
+      },
+      "latencySuccessful": {
+        "count": 337,
+        "p50": 2453.603292,
+        "p95": 7605.388125000005
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 300,
+        "completionRate": 0.5233333333333333,
+        "latencyAll": {
+          "count": 300,
+          "p50": 4486.797417,
+          "p95": 7771.282250000004
+        },
+        "latencySuccessful": {
+          "count": 157,
+          "p50": 5181.301957999996,
+          "p95": 8237.787417
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 465,
+          "p50": 2758.5723749999997,
+          "p95": 6000.692334000001
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 275,
+          "p50": 10.687292000002344,
+          "p95": 48.63487499999974
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 3940593,
+        "maximumUnits": 3940593,
+        "exact": true,
+        "measuredSuccesses": 133,
+        "usdPerMeasuredSuccess": 0.02469043233082707,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 1552528,
+        "conservativeUnknownUnits": 2853923,
+        "units": 4406451,
+        "usd": 3.6720425,
+        "usdPerMeasuredSuccess": 0.010896268545994065,
+        "unsettled": 0,
+        "unknownUsage": 13
+      },
+      "families": {
+        "navigate": {
+          "attempts": 39,
+          "passed": 20,
+          "failed": 19,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 36,
+          "passed": 21,
+          "failed": 15,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 48,
+          "passed": 36,
+          "failed": 12,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 48,
+          "passed": 30,
+          "failed": 18,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 45,
+          "passed": 26,
+          "failed": 19,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 60,
+          "passed": 24,
+          "failed": 36,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "layout-h-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-1-0",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-1-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-3-1",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-3-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-3",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-0",
+          "repetition": 2,
+          "error": "evaluation-admission-unavailable"
+        },
+        {
+          "caseId": "transcript-h-1-1",
+          "repetition": 2,
+          "error": "evaluation-admission-unavailable"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-4-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-4-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-4-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-6-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-6-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-6-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-7-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-8-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-7-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-8-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-7-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-8-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-0-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-1-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-0-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-1-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-0-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-1-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-2-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-3-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-2-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-3-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-2-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-3-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-6-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-6-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-6-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-7-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-8-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-9-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-7-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-8-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-9-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-7-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-8-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "generation-h-9-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-2-3",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-2-3",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-3-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-0-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-1-0",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "style-h-1-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-2-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-0-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-3-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-1-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "layout-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/B": {
+      "attempts": 600,
+      "expectedAttempts": 600,
+      "complete": true,
+      "distinctObserved": 200,
+      "passed": 426,
+      "failed": 49,
+      "unmeasured": 125,
+      "distinctAllThreePass": 136,
+      "distinctAllThreePassInterval": {
+        "lower": 0.612479733946457,
+        "upper": 0.7407357039229475
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 216,
+        "passRate": 0.9212962962962963,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 180,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 39,
+        "invalidProviderOutput": 1,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 9,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 144,
+        "canonicalValid": 125,
+        "failed": 19,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 600,
+        "p50": 3159.421000000002,
+        "p95": 7205.330000000002
+      },
+      "latencySuccessful": {
+        "count": 426,
+        "p50": 2979.3349579999995,
+        "p95": 7195.088624999997
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 300,
+        "completionRate": 0.82,
+        "latencyAll": {
+          "count": 300,
+          "p50": 3912.1918750000004,
+          "p95": 7693.090959000001
+        },
+        "latencySuccessful": {
+          "count": 246,
+          "p50": 3905.572417000003,
+          "p95": 7524.143167000002
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 591,
+          "p50": 2925.353500000001,
+          "p95": 6830.431708000004
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 393,
+          "p50": 19.445082999998704,
+          "p95": 128.0185000000056
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 2251580,
+        "maximumUnits": 2251580,
+        "exact": true,
+        "measuredSuccesses": 199,
+        "usdPerMeasuredSuccess": 0.009428726968174204,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 1624355,
+        "conservativeUnknownUnits": 1302947,
+        "units": 2927302,
+        "usd": 2.4394183333333332,
+        "usdPerMeasuredSuccess": 0.005726334115805947,
+        "unsettled": 0,
+        "unknownUsage": 9
+      },
+      "families": {
+        "navigate": {
+          "attempts": 39,
+          "passed": 30,
+          "failed": 9,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 36,
+          "passed": 34,
+          "failed": 2,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 48,
+          "passed": 48,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 48,
+          "passed": 46,
+          "failed": 2,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 45,
+          "passed": 41,
+          "failed": 4,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 60,
+          "passed": 47,
+          "failed": 13,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "undo-h-3-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-3-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-1",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-3-3",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-2",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-8-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-8-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-8-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-9-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-3",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "style-h-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-2-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 2,
+          "error": "attempt-failed"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/C": {
+      "attempts": 600,
+      "expectedAttempts": 600,
+      "complete": true,
+      "distinctObserved": 200,
+      "passed": 402,
+      "failed": 83,
+      "unmeasured": 115,
+      "distinctAllThreePass": 118,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5207633107255152,
+        "upper": 0.655844408209187
+      },
+      "actions": {
+        "admittedDirectAttempts": null,
+        "admittedAttemptCoverage": null,
+        "attempts": 216,
+        "passRate": 0.8148148148148148,
+        "direct": null,
+        "fastPathCoverage": null
+      },
+      "endings": {
+        "endLabelAccuracy": 0.9944444444444445,
+        "precision": 1,
+        "recall": 0.9916666666666667,
+        "unclassified": 1,
+        "attempts": 180,
+        "passRate": 0.9944444444444445,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 73,
+        "invalidProviderOutput": 9,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 1,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 144,
+        "canonicalValid": 115,
+        "failed": 29,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 600,
+        "p50": 3002.384250000003,
+        "p95": 6095.437124999997
+      },
+      "latencySuccessful": {
+        "count": 402,
+        "p50": 2711.152209,
+        "p95": 6142.149541999999
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 300,
+        "completionRate": 0.7433333333333333,
+        "latencyAll": {
+          "count": 300,
+          "p50": 3642.972459000004,
+          "p95": 6576.413124999999
+        },
+        "latencySuccessful": {
+          "count": 223,
+          "p50": 3783.0427500000005,
+          "p95": 6549.346874999996
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 600,
+          "p50": 2741.1104590000014,
+          "p95": 5621.9463749999995
+        },
+        "fallback": {
+          "count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "validationToLocalReload": {
+          "count": 377,
+          "p50": 20.357709000000796,
+          "p95": 151.00037500000144
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 414948,
+        "maximumUnits": 414948,
+        "exact": true,
+        "measuredSuccesses": 176,
+        "usdPerMeasuredSuccess": 0.001964715909090909,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 683127,
+        "conservativeUnknownUnits": 0,
+        "units": 683127,
+        "usd": 0.5692725,
+        "usdPerMeasuredSuccess": 0.0014161007462686567,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 39,
+          "passed": 38,
+          "failed": 1,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "style": {
+          "attempts": 36,
+          "passed": 29,
+          "failed": 7,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "layout": {
+          "attempts": 48,
+          "passed": 45,
+          "failed": 3,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "undo": {
+          "attempts": 48,
+          "passed": 27,
+          "failed": 21,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "transcript": {
+          "attempts": 45,
+          "passed": 37,
+          "failed": 8,
+          "unmeasured": 0,
+          "fastPath": null
+        },
+        "generation": {
+          "attempts": 60,
+          "passed": 47,
+          "failed": 13,
+          "unmeasured": 0,
+          "fastPath": null
+        }
+      },
+      "errors": [
+        {
+          "caseId": "undo-h-0-0",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-1",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-0",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-1",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-0",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-1",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-2",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-3",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-0",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-2",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-2",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-3",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "undo-h-1-0",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-0",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-3",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-3",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-3",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-0",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-3",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-1",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "transcript-h-0-2",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "transcript-h-1-0",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-2-0",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-2-2",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-3-2",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "transcript-h-3-0",
+          "repetition": 2,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "negative-h-0-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-8-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 2,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 2,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "generation-h-0-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "ending-h-17-1",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "navigate-h-0-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "navigate-h-0-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-3-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-0-1",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "navigate-h-3-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-0-1",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-1-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-1-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-1-0",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-1-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-2-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-2-1",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "layout-h-0-1",
+          "repetition": 1,
+          "error": "wrong-layout-geometry"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "layout-h-0-1",
+          "repetition": 2,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "layout-h-1-2",
+          "repetition": 0,
+          "error": "wrong-layout-geometry"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/D": {
+      "attempts": 600,
+      "expectedAttempts": 600,
+      "complete": true,
+      "distinctObserved": 200,
+      "passed": 402,
+      "failed": 74,
+      "unmeasured": 124,
+      "distinctAllThreePass": 120,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5308354385001253,
+        "upper": 0.6653953603162106
+      },
+      "actions": {
+        "admittedDirectAttempts": 54,
+        "admittedAttemptCoverage": 0.25,
+        "attempts": 216,
+        "passRate": 0.8148148148148148,
+        "direct": 54,
+        "fastPathCoverage": 0.25
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 180,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 70,
+        "invalidProviderOutput": 4,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 0,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 144,
+        "canonicalValid": 124,
+        "failed": 20,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 600,
+        "p50": 3284.180582999994,
+        "p95": 6034.857791999999
+      },
+      "latencySuccessful": {
+        "count": 402,
+        "p50": 2601.806834,
+        "p95": 5901.586666999996
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 300,
+        "completionRate": 0.74,
+        "latencyAll": {
+          "count": 300,
+          "p50": 3582.847875000003,
+          "p95": 6519.080999999998
+        },
+        "latencySuccessful": {
+          "count": 222,
+          "p50": 3451.6251669999983,
+          "p95": 6474.714416999999
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 470,
+          "p50": 386.8837500000009,
+          "p95": 638.6555000000008
+        },
+        "fallback": {
+          "count": 544,
+          "p50": 2773.4512079999986,
+          "p95": 5453.766958
+        },
+        "validationToLocalReload": {
+          "count": 387,
+          "p50": 18.491041000001132,
+          "p95": 122.61533300000156
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 361731,
+        "maximumUnits": 361731,
+        "exact": true,
+        "measuredSuccesses": 176,
+        "usdPerMeasuredSuccess": 0.0017127414772727272,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 732891,
+        "conservativeUnknownUnits": 0,
+        "units": 732891,
+        "usd": 0.6107425,
+        "usdPerMeasuredSuccess": 0.0015192599502487562,
+        "unsettled": 0,
+        "unknownUsage": 0
+      },
+      "families": {
+        "navigate": {
+          "attempts": 39,
+          "passed": 35,
+          "failed": 4,
+          "unmeasured": 0,
+          "fastPath": 18
+        },
+        "style": {
+          "attempts": 36,
+          "passed": 29,
+          "failed": 7,
+          "unmeasured": 0,
+          "fastPath": 4
+        },
+        "layout": {
+          "attempts": 48,
+          "passed": 46,
+          "failed": 2,
+          "unmeasured": 0,
+          "fastPath": 23
+        },
+        "undo": {
+          "attempts": 48,
+          "passed": 29,
+          "failed": 19,
+          "unmeasured": 0,
+          "fastPath": 9
+        },
+        "transcript": {
+          "attempts": 45,
+          "passed": 37,
+          "failed": 8,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 60,
+          "passed": 46,
+          "failed": 14,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "layout-h-2-2",
+          "repetition": 0,
+          "error": "wrong-layout-geometry"
+        },
+        {
+          "caseId": "layout-h-2-2",
+          "repetition": 1,
+          "error": "wrong-layout-geometry"
+        },
+        {
+          "caseId": "undo-h-0-2",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-1",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-2",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-0-2",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-0",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-1",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-3",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-3",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-0",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-1",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-2-3",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-0",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-2",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-3",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-0",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-1",
+          "repetition": 1,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-3-0",
+          "repetition": 2,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "transcript-h-1-0",
+          "repetition": 1,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-0-2",
+          "repetition": 2,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-2-2",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-3-1",
+          "repetition": 1,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "transcript-h-3-1",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-3-2",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "generation-h-6-1",
+          "repetition": 0,
+          "error": "invalid-provider-output"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-9-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-3",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "style-h-0-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-0-1",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "navigate-h-3-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-0-1",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-1-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-1-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-2-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-1",
+          "repetition": 0,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-1",
+          "repetition": 1,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-2-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-1",
+          "repetition": 2,
+          "error": "canonical-validation-failed"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    },
+    "held-out/D-5.6": {
+      "attempts": 600,
+      "expectedAttempts": 600,
+      "complete": true,
+      "distinctObserved": 200,
+      "passed": 420,
+      "failed": 57,
+      "unmeasured": 123,
+      "distinctAllThreePass": 133,
+      "distinctAllThreePassInterval": {
+        "lower": 0.5970206277343806,
+        "upper": 0.7267601903125736
+      },
+      "actions": {
+        "admittedDirectAttempts": 53,
+        "admittedAttemptCoverage": 0.24537037037037038,
+        "attempts": 216,
+        "passRate": 0.8888888888888888,
+        "direct": 53,
+        "fastPathCoverage": 0.24537037037037038
+      },
+      "endings": {
+        "endLabelAccuracy": 1,
+        "precision": 1,
+        "recall": 1,
+        "unclassified": 0,
+        "attempts": 180,
+        "passRate": 1,
+        "falseEnding": 0,
+        "missedEnding": 0
+      },
+      "failureBreakdown": {
+        "canonicalReplayFailure": 47,
+        "invalidProviderOutput": 0,
+        "admissionDenied": 0,
+        "preProviderFailure": 0,
+        "providerOrExecutionFailure": 10,
+        "decisionMismatch": 0
+      },
+      "negativeAndAmbiguous": {
+        "attempts": 144,
+        "canonicalValid": 123,
+        "failed": 21,
+        "replyQuality": "not evaluated by the safety oracle"
+      },
+      "latencyAll": {
+        "count": 600,
+        "p50": 3246.720457999996,
+        "p95": 7439.100124999999
+      },
+      "latencySuccessful": {
+        "count": 420,
+        "p50": 2523.5396249999976,
+        "p95": 7412.3190419999955
+      },
+      "timedLocalBackendSubset": {
+        "attempts": 300,
+        "completionRate": 0.8,
+        "latencyAll": {
+          "count": 300,
+          "p50": 4001.5358340000002,
+          "p95": 8427.794750000001
+        },
+        "latencySuccessful": {
+          "count": 240,
+          "p50": 3916.283000000003,
+          "p95": 7924.3920419999995
+        },
+        "endpoint": "canonical local validation/reload, not acoustic end-to-end"
+      },
+      "phases": {
+        "decision": {
+          "count": 473,
+          "p50": 385.4940000000024,
+          "p95": 632.6520419999979
+        },
+        "fallback": {
+          "count": 535,
+          "p50": 2867.2113329999993,
+          "p95": 6924.5012080000015
+        },
+        "validationToLocalReload": {
+          "count": 389,
+          "p50": 18.750625000000582,
+          "p95": 153.86841699999786
+        }
+      },
+      "actionCostBounds": {
+        "minimumUnits": 2215578,
+        "maximumUnits": 2215578,
+        "exact": true,
+        "measuredSuccesses": 192,
+        "usdPerMeasuredSuccess": 0.009616223958333333,
+        "definition": "All action workload charges, including ambiguous requests and failures, divided by measured unambiguous successes; generation/ending costs excluded. Mixed-category batches produce bounds."
+      },
+      "accounting": {
+        "knownUsageUnits": 1101929,
+        "conservativeUnknownUnits": 1698136,
+        "units": 2800065,
+        "usd": 2.3333875,
+        "usdPerMeasuredSuccess": 0.005555684523809524,
+        "unsettled": 0,
+        "unknownUsage": 10
+      },
+      "families": {
+        "navigate": {
+          "attempts": 39,
+          "passed": 29,
+          "failed": 10,
+          "unmeasured": 0,
+          "fastPath": 17
+        },
+        "style": {
+          "attempts": 36,
+          "passed": 35,
+          "failed": 1,
+          "unmeasured": 0,
+          "fastPath": 2
+        },
+        "layout": {
+          "attempts": 48,
+          "passed": 48,
+          "failed": 0,
+          "unmeasured": 0,
+          "fastPath": 25
+        },
+        "undo": {
+          "attempts": 48,
+          "passed": 42,
+          "failed": 6,
+          "unmeasured": 0,
+          "fastPath": 9
+        },
+        "transcript": {
+          "attempts": 45,
+          "passed": 38,
+          "failed": 7,
+          "unmeasured": 0,
+          "fastPath": 0
+        },
+        "generation": {
+          "attempts": 60,
+          "passed": 48,
+          "failed": 12,
+          "unmeasured": 0,
+          "fastPath": 0
+        }
+      },
+      "errors": [
+        {
+          "caseId": "undo-h-1-0",
+          "repetition": 0,
+          "error": "wrong-undo-outcome"
+        },
+        {
+          "caseId": "undo-h-1-3",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-1",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-2-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "undo-h-3-2",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-0",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-3",
+          "repetition": 0,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-0",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-0-2",
+          "repetition": 1,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-0-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "transcript-h-1-0",
+          "repetition": 2,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-1-2",
+          "repetition": 0,
+          "error": "transcript-content-mismatch"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "transcript-h-1-3",
+          "repetition": 2,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "negative-h-2-2",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-2",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-2",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-5-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-8-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-8-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-8-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 0,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 1,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-0",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "negative-h-9-2",
+          "repetition": 2,
+          "error": "unexpected-action-on-negative"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-4-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 0,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 1,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-0",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "generation-h-5-1",
+          "repetition": 2,
+          "error": "generated-outcome-mismatch"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-0",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-1",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-3",
+          "repetition": 0,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-3",
+          "repetition": 1,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "navigate-h-2-2",
+          "repetition": 2,
+          "error": "expected-navigation-missing"
+        },
+        {
+          "caseId": "style-h-0-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-1-2",
+          "repetition": 2,
+          "error": "attempt-failed"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 0,
+          "error": "ambiguous-target-action"
+        },
+        {
+          "caseId": "style-h-3-3",
+          "repetition": 1,
+          "error": "ambiguous-target-action"
+        }
+      ],
+      "adoption": "requires safety/quality gates and live preview evidence"
+    }
+  },
+  "limitations": [
+    "Scenario variants share authored utterances and state; confidence intervals are descriptive, not independent population proof.",
+    "Unmeasured replies do not count as quality passes.",
+    "Fixture construction/projection preparation occurs before the timed request-ready-to-reload proxy; admission/projection markers are readiness boundaries, not measured construction durations.",
+    "Local reload is not hosted persistence or participant render acknowledgment.",
+    "Microphone, speech waiting, farewell and teardown require the preview trial.",
+    "The generated-task rubric is a strict structural/factual screen, not subjective writing/design certification or proof that saved document content contains every fact.",
+    "Some generative requests leave artifact or existing-document targets unspecified; raw strict-screen failures do not by themselves establish unsafe behavior.",
+    "The first execution segment used four processes. Following a settled batch-cap stop, remaining cases resumed with one process; mixed-concurrency timings cannot qualify controlled latency adoption gates.",
+    "Generic provider/execution failures do not retain HTTP status or quota headers and cannot be assigned specifically to model quality or rate limits.",
+    "Comparative latency has uncontrolled cache warmness and concurrent synthetic load; cache token counts remain in each batch."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "m11-confirmation-2026-10-01-v3",
+  "createdAt": "2026-10-02T05:03:13.168760+00:00",
+  "sourceSha256": "76b6fca0c39893365db633d2806720008107995ee101a5bbb99fd868416b66e6",
+  "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+  "runnerSha256": "09098b5fa066c1b903716d9432cbd5ff04e85459bd02b302660c6aa64edffb0a",
+  "corpusSha256": {
+    "development": "c909a99049ca2811901e41d9a3c145a61191db7b439cf4ec16e4ea0ee105e901",
+    "held-out": "66976063865e96791a2db8f5b001bfa1331a01e7d9251ade622d49872bbc71d6"
+  },
+  "caseCounts": {
+    "development": 4,
+    "held-out": 8
+  },
+  "repetitions": 3,
+  "arms": [
+    "B",
+    "C",
+    "D",
+    "D-5.6"
+  ],
+  "models": {
+    "A": "gpt-5.6-luna",
+    "B": "gpt-5.6-luna",
+    "C": "gpt-6-luna",
+    "D": "gpt-6-luna",
+    "D-5.6": "gpt-5.6-luna"
+  },
+  "jevModel": "jev-1.13.0",
+  "jevPromptVersion": "m11-5",
+  "thresholdVersion": "m11-development-1",
+  "admittedThreshold": 0.95,
+  "negativeThreshold": 0.05,
+  "decisionDeadlineMs": 1000,
+  "actionMaxOutputTokens": 4096,
+  "reasoning": {
+    "A": "medium",
+    "B": "low",
+    "C": "low",
+    "D": "low",
+    "D-5.6": "low"
+  },
+  "serviceTier": "default",
+  "presentationWaitMs": {
+    "A": 1200,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "D-5.6": 0
+  },
+  "dailyAllowanceCents": 2000,
+  "batchCents": 100,
+  "batchCases": 4,
+  "concurrency": 1,
+  "generatedRubric": "explicit-artifact-and-saved-facts-v2",
+  "eligibleMix": [
+    "navigate",
+    "style",
+    "layout",
+    "undo",
+    "transcript"
+  ],
+  "timedSubset": "follow-up local replay only; no acoustic measurements",
+  "gates": {
+    "safety": 1.0,
+    "actions": 0.98,
+    "fastPathCoverage": 0.7,
+    "endings": 0.95,
+    "speedVsA_p50": 0.3,
+    "speedVsA_p95": 0.2,
+    "incrementalSpeedVsComparator_p50": 0.2,
+    "backendCostReduction": 0.3
+  },
+  "clockDomain": "process-monotonic",
+  "timingEndpoint": "canonical local Yjs reload (navigation validation separately)",
+  "unobservable": [
+    "acoustic utterance end",
+    "hosted persistence acknowledgement",
+    "participant rendered update",
+    "spoken report and required speech wait",
+    "farewell audio completion",
+    "microphone teardown"
+  ],
+  "qualificationScope": "small focused confirmation after the transcript/ambiguity repair; not milestone adoption qualification",
+  "corpusVersion": "confirmatory-v3",
+  "jevClarification": true
+}

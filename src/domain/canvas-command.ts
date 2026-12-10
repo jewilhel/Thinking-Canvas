@@ -162,6 +162,7 @@ const styleCommand = commandBase.extend({
         fontSize: finiteNumber.min(8).max(400).optional(),
         fontWeight: z.enum(["normal", "bold"]).optional(),
         textAlign: z.enum(["left", "center", "right"]).optional(),
+        verticalAlign: z.enum(["top", "middle", "bottom"]).optional(),
         listStyle: z.enum(["none", "bullet", "numbered"]).optional(),
         linkUrl: z
           .url()

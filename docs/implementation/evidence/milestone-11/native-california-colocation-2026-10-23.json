@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-10-23T20:43:09.904Z",
+  "status": "deployed_preview",
+  "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+  "siteRegion": "us-west-1",
+  "preview": {
+    "id": "6adbc69b3708b83473d11b70",
+    "state": "ready",
+    "region": "sfo",
+    "overrides": [],
+    "functions": [
+      {
+        "name": "voice-supervisor-background"
+      },
+      {
+        "name": "___netlify-server-handler"
+      }
+    ],
+    "context": "branch-deploy",
+    "commitRef": null,
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "build": "m11-e56-california-colocation-m11-24-2026-10-23"
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "region": "sfo",
+    "changed": false,
+    "metadataCaveat": "getDeploy returns sfo even for the old production deploy after site setting changes; this metadata alone does not establish old runtime placement. Published deploy and commit are unchanged."
+  },
+  "databaseMoved": false,
+  "paidSyntheticChecks": 0,
+  "liveLatencyVerified": false,
+  "previousAttempt": {
+    "checkedAt": "2026-10-23T20:36:31.937Z",
+    "ownerApproval": "California co-location trial; E56 preview only; no plan purchase",
+    "status": "blocked_by_plan",
+    "attempt": {
+      "operation": "updateSite",
+      "field": "functions_region",
+      "requestedValue": "us-west-1",
+      "resultStatus": 422,
+      "attempts": 3,
+      "changed": false
+    },
+    "dashboard": {
+      "region": "IAD (N. Virginia, US East)",
+      "control": "Upgrade to customize region",
+      "screenshot": "native-california-region-plan-gate-2026-10-23.png"
+    },
+    "site": {
+      "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "name": "thinking-canvas",
+      "functionsRegion": "us-east-1",
+      "publishedDeploy": "6aba0c619ea4800008a55579",
+      "publishedCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+    },
+    "preview": {
+      "id": "6adbc35c4b82e3eafe0e4694",
+      "state": "ready",
+      "functionsRegion": "iad",
+      "regionOverrides": [],
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app"
+    },
+    "redeployed": false,
+    "productionChanged": false,
+    "planPurchased": false,
+    "databaseChanged": false,
+    "paidApiChecksRun": 0,
+    "limitation": "No California deployment or speed measurement occurred; prior E56 native question refinement remains live."
+  },
+  "ownerApproval": "Owner upgraded plan and explicitly requested relocation on 2026-10-23",
+  "regionChange": {
+    "checkedAt": "2026-10-23T20:41:58.426Z",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "siteName": "thinking-canvas",
+    "beforeRegion": "us-east-1",
+    "afterRegion": "us-west-1",
+    "publishedDeploy": "6aba0c619ea4800008a55579",
+    "publishedCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "browserVerification": {
+    "voiceEnabled": true,
+    "decisionsMode": "native",
+    "renewable": true,
+    "usagePolicy": "owner_managed",
+    "build": "m11-e56-california-colocation-m11-24-2026-10-23",
+    "microphoneStarted": false,
+    "existingTabRefreshed": false,
+    "regionScreenshot": "native-california-region-saved-2026-10-23.png",
+    "canvas": {
+      "title": "Milestone 11 six microphone checks",
+      "saved": true,
+      "durableSequence": 89,
+      "voiceOff": true,
+      "temporaryTabClosed": true
+    }
+  }
+}

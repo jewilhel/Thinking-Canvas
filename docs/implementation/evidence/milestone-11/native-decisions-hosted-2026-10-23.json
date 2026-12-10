@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-23",
+  "project": {
+    "id": "ffkwgtxboqievjnizfjg",
+    "name": "thinking-canvas-preview",
+    "region": "us-west-1",
+    "status": "ACTIVE_HEALTHY"
+  },
+  "approval": "Owner explicitly approved exact usage migration and E56 preview rollout in current chat",
+  "migration": {
+    "approvedFilename": "20261023192510_native_voice_decision_usage.sql",
+    "recordedVersion": "20261023193834",
+    "currentFilename": "20261023193834_native_voice_decision_usage.sql",
+    "sqlUnchanged": true,
+    "applied": true
+  },
+  "verification": {
+    "rls": true,
+    "anonRead": false,
+    "authenticatedRead": false,
+    "authenticatedExecute": false,
+    "serviceExecute": true,
+    "initialRows": 0
+  },
+  "security": {
+    "newFinding": "Informational RLS enabled without policy for intentionally service-only ledger",
+    "browserGrantsAdded": false
+  },
+  "existingCanvasContentModified": false,
+  "hostedFixturesInserted": false,
+  "productionDeploy": "6aba0c619ea4800008a55579",
+  "microphoneStarted": false,
+  "nativeSpokenAcceptance": "pending",
+  "preview": {
+    "deployId": "6adbb94ee01be740fb122f9e",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "build": "m11-e56-native-decisions-m11-21c-2026-10-23",
+    "context": "branch-deploy",
+    "commitRef": null,
+    "state": "ready",
+    "configuredModeReadBack": "native",
+    "renewable": true,
+    "usagePolicy": "owner_managed",
+    "browser": "Codex in-app browser",
+    "canvasLoaded": true,
+    "microphoneStarted": false,
+    "originalTabsPreserved": ["11", "13"],
+    "freshPreviewTab": "21",
+    "screenshot": "native-decisions-preview-2026-10-23.png"
+  }
+}

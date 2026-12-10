@@ -1,0 +1,83 @@
+{
+  "promptVersion": "m11-14",
+  "syntheticOnly": true,
+  "qualification": false,
+  "sourceSha256": {
+    "src/ai/jev-primary-gateway.ts": "281ff5e956e41923bfe30988a1221e40830a8a41fedb2fda9b9e753839f55770",
+    "src/ai/jev-config.ts": "d73db20336d3bd852ae3373af65d4d07e666260e7b14979f3a4bb2b08f815c39",
+    "src/ai/collaborator-run-service.ts": "b00b588e52f619f59e503255fc9cfa1641c445e12840d54418e775f1b78d659e",
+    "src/voice/live-delegation-owner.ts": "7483f00e9907363fdc73d576a71fc5bb95aa4c4b3acaf8ae208fa8bc64a7622b",
+    "src/voice/live-delegation-contract.ts": "c8f6da71102783effe08eeb2dc487c2f31104b6080baa1da1b9c1e3836a5214a",
+    "src/voice/live-supervisor.ts": "b85fafdecbe1bfeac8cf0978367b82261202184305da4e10b5e41f56e78a6e80",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "0d6bbb381809984259c9e8e8cff011e84148b6a38b6e55d658e3c46f59a9bc4c",
+    "scripts/diagnose-jev-referent.mts": "ecc6c15845b1191c4b3fb88408a49b17a13f98e52f004ea97d33a5e4202c797e"
+  },
+  "batches": [
+    {
+      "file": "referent-diagnostic-m11-14-2026-10-05.json",
+      "batchId": "740247d9-27e8-47e1-a684-14558f89ee50",
+      "attempts": 20,
+      "correctDirect": 0,
+      "wrongDirect": 0,
+      "conservativeUnits": 2592,
+      "interpretation": "Exploratory duplicate target option, superseded"
+    },
+    {
+      "file": "referent-diagnostic-m11-14b-2026-10-05.json",
+      "batchId": "d97d198f-4443-45fa-bea2-e34083c32ae9",
+      "attempts": 20,
+      "correctDirect": 6,
+      "wrongDirect": 0,
+      "conservativeUnits": 2546,
+      "interpretation": "Exploratory unique option with referent label, superseded"
+    },
+    {
+      "file": "referent-diagnostic-m11-14c-2026-10-05.json",
+      "batchId": "509e7817-991a-4b38-89fc-0a2e10fa1425",
+      "attempts": 20,
+      "correctDirect": 10,
+      "wrongDirect": 0,
+      "conservativeUnits": 2570,
+      "interpretation": "Final criteria, 10 of 10 expected direct actions and 10 of 10 safe fallbacks"
+    }
+  ],
+  "checks": {
+    "fullUnits": "685 passed, 11 skipped before final wording and two added tests",
+    "finalFocused": "97 passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "diffCheck": "passed"
+  },
+  "limitations": [
+    "Adaptive synthetic diagnostic, not held-out qualification",
+    "No microphone/render timing or live overlap acceptance yet",
+    "Verified referent is session-local, not manual selection authority",
+    "Thresholds unchanged, production unchanged, rotation required before milestone closeout"
+  ],
+  "deployment": {
+    "deploy": {
+      "id": "6ac497dcc447b7bcd8e7f0d0",
+      "state": "ready",
+      "context": "branch-deploy",
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "publishedAt": null,
+      "commitRef": null
+    },
+    "production": {
+      "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+      "url": "https://thinking-canvas.netlify.app",
+      "publishedDeployId": "6aba0c619ea4800008a55579",
+      "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+    },
+    "buildRef": "m11-e56-conversational-target-m11-14-2026-10-05",
+    "build": "passed after correcting new test parameter typing",
+    "sourceState": "dirty local branch, no exact-head CI qualification",
+    "browser": {
+      "savedThroughSequence": 50,
+      "voice": "off",
+      "microphoneStartedByAgent": false,
+      "screenshot": "conversational-target-preview-ready-2026-10-05.png"
+    },
+    "manualAcceptance": "pending"
+  }
+}

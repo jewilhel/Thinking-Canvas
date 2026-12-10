@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-23",
+  "ownerReport": "Repeated trials with AirPods and MacBook audio; latest felt faster.",
+  "sessions": [
+    "4544b58c-51b7-41ad-ac44-568f5add2a5b",
+    "79cfb2b3-f17b-4759-838b-aa98ef672c51",
+    "bae07fb4-e19f-46de-aaf9-364caf5598d5",
+    "a41bea7d-d572-4adb-a0a8-1c6d4b3155ce"
+  ],
+  "observations": {
+    "earlierSessionNoResponsesGenerationTaskSeconds": [
+      2.11972,
+      0.740005
+    ],
+    "confirmedNativeDirectTaskId": "5047b362-ddda-4bae-b05c-ba575fda4960",
+    "laterResponsesTaskSeconds": [
+      5.245193,
+      4.680454
+    ],
+    "latestNativeIntervalIncludingAccountingMs": 118.657,
+    "latestFallbackReason": "native_reference_uncertain",
+    "latestSelectionCount": 1,
+    "latestSelectionMatches": true,
+    "latestPreviousTargetCount": 0
+  },
+  "diagnosticFailure": "Node inspect collapsed nested question scores into [Object]; numeric per-question values were not retained.",
+  "repair": "Explicit JSON serialization before console.info; same bounded sanitized fields and execution policy.",
+  "limitations": [
+    "Device-to-session mapping unknown",
+    "Do not equate ledger duration with speech-to-render",
+    "Exact answer scores remain unavailable for prior tests"
+  ],
+  "paidProviderChecks": 0,
+  "runtimeBehaviorChanged": false,
+  "repairRollout": {
+    "checkedAt": "2026-10-23T21:53:45.273Z",
+    "status": "deployed_preview",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "siteRegion": "us-west-1",
+    "preview": {
+      "id": "6adbd72db7337b392260aaf8",
+      "state": "ready",
+      "region": "sfo",
+      "overrides": [],
+      "functions": [
+        {
+          "name": "voice-supervisor-background"
+        },
+        {
+          "name": "___netlify-server-handler"
+        }
+      ],
+      "context": "branch-deploy",
+      "commitRef": null,
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "build": "m11-e56-native-scores-json-m11-27-2026-10-23"
+    },
+    "production": {
+      "id": "6aba0c619ea4800008a55579",
+      "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+      "region": "sfo",
+      "changed": false
+    },
+    "databaseMoved": false,
+    "paidSyntheticChecks": 0,
+    "liveLatencyVerified": false
+  },
+  "repairBrowserBuild": "m11-e56-native-scores-json-m11-27-2026-10-23",
+  "actualNewScoreCapture": "pending next normal owner session"
+}

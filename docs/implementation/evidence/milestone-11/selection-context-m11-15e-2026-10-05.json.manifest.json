@@ -1,0 +1,134 @@
+{
+  "promptVersion": "m11-15",
+  "syntheticOnly": true,
+  "qualification": false,
+  "repetitions": 2,
+  "cases": [
+    {
+      "request": "Make it blue.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      },
+      "targets": [],
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ]
+    },
+    {
+      "request": "Make it red.",
+      "style": {
+        "fill": "#f87171",
+        "outline": "#b91c1c"
+      },
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "selected": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targetIndex": 1
+    },
+    {
+      "request": "Make Alpha blue.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      },
+      "targets": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "selected": [
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "request": "Make it pale green.",
+      "style": {
+        "fill": "#dcfce7",
+        "outline": "#16a34a"
+      },
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "selected": []
+    },
+    {
+      "request": "Make it blue.",
+      "style": null,
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "selected": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "request": "Make it blue.",
+      "style": null,
+      "targets": [],
+      "selected": []
+    },
+    {
+      "request": "Do not make it red.",
+      "style": null,
+      "targets": [],
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ]
+    },
+    {
+      "request": "I am quoting make it red, not requesting a change.",
+      "style": null,
+      "targets": [],
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ]
+    },
+    {
+      "request": "Make them blue.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      },
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "selected": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targetIndexes": [
+        0,
+        1
+      ]
+    },
+    {
+      "request": "Make those objects red.",
+      "style": {
+        "fill": "#f87171",
+        "outline": "#b91c1c"
+      },
+      "targets": [],
+      "selected": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targetIndexes": [
+        0,
+        1
+      ]
+    },
+    {
+      "request": "Make them blue.",
+      "style": null,
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "selected": []
+    }
+  ],
+  "batchCapCents": 100,
+  "sourceSha256": "9f1beb74f1ee258e0e1d9972566f1636ba282f823f5917f279c9dcec447d0913"
+}

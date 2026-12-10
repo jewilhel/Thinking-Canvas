@@ -31,6 +31,7 @@ export type PrimaryAiGatewayResult =
       requestId: string;
       reply: AiReply;
       toolCalls: AiToolCall[];
+      spokenConfirmationRequired?: boolean;
       telemetry?: {
         model: string;
         latencyMs: number;

@@ -1,0 +1,1378 @@
+{
+  "manifest": {
+    "createdAt": "2026-10-05T18:04:48.977Z",
+    "promptVersion": "m11-10",
+    "sourceSha256": "cd074a78d5f3db15f1b30488a1a99bdb4e9d3f19b5200619c3a01c0ceceb07ef",
+    "qualification": false,
+    "syntheticOnly": true,
+    "provider": "typesafe",
+    "batchCapCents": 100,
+    "mutation": false,
+    "thresholdChanges": false
+  },
+  "batchId": "2440abad-ec34-481b-a015-f848ee4f3122",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 184,
+      "settled": true,
+      "conservativeUnits": 184
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 183,
+      "settled": true,
+      "conservativeUnits": 183
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 181,
+      "settled": true,
+      "conservativeUnits": 181
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 181,
+      "settled": true,
+      "conservativeUnits": 181
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 179,
+      "settled": true,
+      "conservativeUnits": 179
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 179,
+      "settled": true,
+      "conservativeUnits": 179
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 184,
+      "settled": true,
+      "conservativeUnits": 184
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 183,
+      "settled": true,
+      "conservativeUnits": 183
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "select",
+      "variant": "fragment-array",
+      "syntheticRequest": "Please select the note named Alpha.",
+      "durationMs": 785.870125,
+      "inputTokens": 3635,
+      "answers": {
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.07
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.93
+        },
+        "action": {
+          "type": "choice",
+          "choice": "select",
+          "confidence": 0.94,
+          "probabilities": {
+            "align": 0,
+            "open_document": 0.05,
+            "distribute": 0,
+            "close_document": 0,
+            "outline": 0,
+            "normalize_spacing": 0,
+            "fill": 0,
+            "none": 0,
+            "undo": 0,
+            "select": 0.95,
+            "transcript": 0
+          }
+        },
+        "target": {
+          "type": "choice",
+          "choice": "t0",
+          "confidence": 0.67,
+          "probabilities": {
+            "t3": 0.02,
+            "t16": 0,
+            "t11": 0,
+            "selection": 0.01,
+            "t2": 0.04,
+            "t6": 0,
+            "t12": 0,
+            "t10": 0,
+            "t18": 0,
+            "t8": 0,
+            "t19": 0,
+            "current_document": 0,
+            "t4": 0,
+            "t13": 0,
+            "t9": 0,
+            "t17": 0,
+            "none": 0.23,
+            "t15": 0,
+            "t14": 0,
+            "t5": 0,
+            "t0": 0.7,
+            "t7": 0,
+            "t1": 0
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 1,
+          "probabilities": {
+            "Light violet": 0,
+            "White": 0,
+            "Pink": 0,
+            "Red": 0,
+            "Green": 0,
+            "Orange": 0,
+            "Light amber": 0,
+            "Amber": 0,
+            "Light green": 0,
+            "Teal": 0,
+            "Light pink": 0,
+            "Charcoal": 0,
+            "Light orange": 0,
+            "Light teal": 0,
+            "none": 1,
+            "Gray": 0,
+            "Blue": 0,
+            "Light blue": 0,
+            "Light gray": 0,
+            "Violet": 0,
+            "Light red": 0
+          }
+        },
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.81,
+          "probabilities": {
+            "right": 0,
+            "none": 0.84,
+            "top": 0.02,
+            "middle": 0,
+            "left": 0.14,
+            "bottom": 0,
+            "center": 0
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "horizontal",
+          "confidence": 0.22,
+          "probabilities": {
+            "none": 0.43,
+            "vertical": 0.09,
+            "horizontal": 0.48
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.56,
+          "probabilities": {
+            "none": 0.71,
+            "previous": 0.12,
+            "current": 0.17
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.84,
+          "probabilities": {
+            "t3": 0.01,
+            "none": 0.88,
+            "new": 0.1,
+            "t2": 0.01
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": false
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    },
+    {
+      "caseId": "select",
+      "variant": "joined-utterance",
+      "syntheticRequest": "Please select the note named Alpha.",
+      "durationMs": 462.3781660000002,
+      "inputTokens": 3623,
+      "answers": {
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.06
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.08
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.94
+        },
+        "action": {
+          "type": "choice",
+          "choice": "select",
+          "confidence": 1,
+          "probabilities": {
+            "select": 1,
+            "undo": 0,
+            "open_document": 0,
+            "close_document": 0,
+            "distribute": 0,
+            "none": 0,
+            "transcript": 0,
+            "normalize_spacing": 0,
+            "fill": 0,
+            "outline": 0,
+            "align": 0
+          }
+        },
+        "target": {
+          "type": "choice",
+          "choice": "t0",
+          "confidence": 1,
+          "probabilities": {
+            "t5": 0,
+            "t15": 0,
+            "t14": 0,
+            "t10": 0,
+            "t3": 0,
+            "t19": 0,
+            "t4": 0,
+            "t9": 0,
+            "t13": 0,
+            "t8": 0,
+            "t6": 0,
+            "selection": 0,
+            "current_document": 0,
+            "t7": 0,
+            "t1": 0,
+            "t16": 0,
+            "t18": 0,
+            "t17": 0,
+            "none": 0,
+            "t0": 1,
+            "t11": 0,
+            "t2": 0,
+            "t12": 0
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 1,
+          "probabilities": {
+            "Pink": 0,
+            "Green": 0,
+            "Amber": 0,
+            "White": 0,
+            "Light teal": 0,
+            "Orange": 0,
+            "Light pink": 0,
+            "Red": 0,
+            "Charcoal": 0,
+            "Light orange": 0,
+            "Light red": 0,
+            "Blue": 0,
+            "Light blue": 0,
+            "Violet": 0,
+            "Light violet": 0,
+            "Light green": 0,
+            "Light gray": 0,
+            "none": 1,
+            "Gray": 0,
+            "Teal": 0,
+            "Light amber": 0
+          }
+        },
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.84,
+          "probabilities": {
+            "center": 0.01,
+            "top": 0.03,
+            "left": 0.09,
+            "right": 0,
+            "middle": 0,
+            "bottom": 0,
+            "none": 0.87
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.51,
+          "probabilities": {
+            "none": 0.67,
+            "vertical": 0.01,
+            "horizontal": 0.32
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.51,
+          "probabilities": {
+            "previous": 0.12,
+            "none": 0.67,
+            "current": 0.21
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.97,
+          "probabilities": {
+            "t2": 0,
+            "none": 0.98,
+            "new": 0.02,
+            "t3": 0
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": true
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": true
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": true
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    },
+    {
+      "caseId": "fill",
+      "variant": "fragment-array",
+      "syntheticRequest": "Make Alpha blue.",
+      "durationMs": 448.87370899999996,
+      "inputTokens": 3585,
+      "answers": {
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.08
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.11
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.85
+        },
+        "action": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.42,
+          "probabilities": {
+            "distribute": 0,
+            "align": 0,
+            "select": 0.02,
+            "close_document": 0,
+            "normalize_spacing": 0,
+            "transcript": 0,
+            "outline": 0.03,
+            "undo": 0,
+            "open_document": 0,
+            "none": 0.48,
+            "fill": 0.47
+          }
+        },
+        "target": {
+          "type": "choice",
+          "choice": "t0",
+          "confidence": 0.96,
+          "probabilities": {
+            "t13": 0,
+            "t19": 0,
+            "t11": 0,
+            "t18": 0,
+            "t10": 0,
+            "t5": 0,
+            "t0": 0.97,
+            "t12": 0,
+            "selection": 0,
+            "t6": 0,
+            "t2": 0,
+            "current_document": 0,
+            "t7": 0,
+            "t3": 0,
+            "t9": 0,
+            "t17": 0,
+            "t1": 0,
+            "t16": 0,
+            "t14": 0,
+            "t15": 0,
+            "t8": 0,
+            "none": 0.03,
+            "t4": 0
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "Blue",
+          "confidence": 1,
+          "probabilities": {
+            "Light gray": 0,
+            "Amber": 0,
+            "Light blue": 0,
+            "Blue": 1,
+            "Violet": 0,
+            "Light teal": 0,
+            "Light orange": 0,
+            "Light pink": 0,
+            "Pink": 0,
+            "Red": 0,
+            "Orange": 0,
+            "Teal": 0,
+            "Light amber": 0,
+            "Light violet": 0,
+            "Charcoal": 0,
+            "Light green": 0,
+            "Gray": 0,
+            "Green": 0,
+            "Light red": 0,
+            "White": 0,
+            "none": 0
+          }
+        },
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.95,
+          "probabilities": {
+            "center": 0.01,
+            "top": 0.01,
+            "right": 0,
+            "left": 0.02,
+            "bottom": 0,
+            "middle": 0,
+            "none": 0.96
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.88,
+          "probabilities": {
+            "vertical": 0,
+            "none": 0.92,
+            "horizontal": 0.08
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.33,
+          "probabilities": {
+            "previous": 0.17,
+            "current": 0.28,
+            "none": 0.55
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.94,
+          "probabilities": {
+            "t2": 0.01,
+            "new": 0.03,
+            "none": 0.96,
+            "t3": 0
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": false
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    },
+    {
+      "caseId": "fill",
+      "variant": "joined-utterance",
+      "syntheticRequest": "Make Alpha blue.",
+      "durationMs": 349.4244170000002,
+      "inputTokens": 3576,
+      "answers": {
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.05
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.08
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.93
+        },
+        "action": {
+          "type": "choice",
+          "choice": "fill",
+          "confidence": 0.98,
+          "probabilities": {
+            "none": 0.01,
+            "distribute": 0,
+            "fill": 0.99,
+            "align": 0,
+            "close_document": 0,
+            "select": 0,
+            "transcript": 0,
+            "normalize_spacing": 0,
+            "outline": 0,
+            "open_document": 0,
+            "undo": 0
+          }
+        },
+        "target": {
+          "type": "choice",
+          "choice": "t0",
+          "confidence": 1,
+          "probabilities": {
+            "t15": 0,
+            "selection": 0,
+            "t11": 0,
+            "t2": 0,
+            "t13": 0,
+            "t16": 0,
+            "current_document": 0,
+            "t4": 0,
+            "t7": 0,
+            "t17": 0,
+            "t3": 0,
+            "t8": 0,
+            "t1": 0,
+            "t19": 0,
+            "t6": 0,
+            "none": 0,
+            "t14": 0,
+            "t12": 0,
+            "t9": 0,
+            "t18": 0,
+            "t10": 0,
+            "t5": 0,
+            "t0": 1
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "Blue",
+          "confidence": 1,
+          "probabilities": {
+            "Light orange": 0,
+            "Pink": 0,
+            "Violet": 0,
+            "White": 0,
+            "Teal": 0,
+            "Light red": 0,
+            "Gray": 0,
+            "Orange": 0,
+            "Light amber": 0,
+            "Light gray": 0,
+            "Green": 0,
+            "Blue": 1,
+            "Light blue": 0,
+            "Light pink": 0,
+            "Light violet": 0,
+            "Charcoal": 0,
+            "none": 0,
+            "Light teal": 0,
+            "Red": 0,
+            "Amber": 0,
+            "Light green": 0
+          }
+        },
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.96,
+          "probabilities": {
+            "center": 0.01,
+            "right": 0,
+            "none": 0.97,
+            "left": 0.02,
+            "middle": 0,
+            "top": 0,
+            "bottom": 0
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.98,
+          "probabilities": {
+            "horizontal": 0.01,
+            "none": 0.99,
+            "vertical": 0
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.36,
+          "probabilities": {
+            "previous": 0.14,
+            "none": 0.58,
+            "current": 0.28
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.96,
+          "probabilities": {
+            "new": 0.02,
+            "none": 0.98,
+            "t3": 0,
+            "t2": 0
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": true
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": true
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": true
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    },
+    {
+      "caseId": "undo",
+      "variant": "fragment-array",
+      "syntheticRequest": "Undo that.",
+      "durationMs": 2370.2526669999997,
+      "inputTokens": 3539,
+      "answers": {
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.08
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.12
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.68
+        },
+        "action": {
+          "type": "choice",
+          "choice": "undo",
+          "confidence": 0.91,
+          "probabilities": {
+            "select": 0.03,
+            "open_document": 0,
+            "close_document": 0,
+            "fill": 0,
+            "outline": 0,
+            "align": 0,
+            "distribute": 0,
+            "normalize_spacing": 0,
+            "undo": 0.92,
+            "transcript": 0,
+            "none": 0.05
+          }
+        },
+        "target": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.55,
+          "probabilities": {
+            "t0": 0.01,
+            "t1": 0.39,
+            "t2": 0,
+            "t3": 0,
+            "t4": 0,
+            "t5": 0,
+            "t6": 0,
+            "t7": 0,
+            "t8": 0,
+            "t9": 0,
+            "t10": 0,
+            "t11": 0,
+            "t12": 0,
+            "t13": 0,
+            "t14": 0,
+            "t15": 0,
+            "t16": 0,
+            "t17": 0,
+            "t18": 0,
+            "t19": 0,
+            "selection": 0.02,
+            "current_document": 0,
+            "none": 0.58
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.98,
+          "probabilities": {
+            "Charcoal": 0,
+            "Gray": 0,
+            "Red": 0,
+            "Orange": 0,
+            "Amber": 0,
+            "Green": 0,
+            "Teal": 0,
+            "Blue": 0.02,
+            "Violet": 0,
+            "Pink": 0,
+            "White": 0,
+            "Light gray": 0,
+            "Light red": 0,
+            "Light orange": 0,
+            "Light amber": 0,
+            "Light green": 0,
+            "Light teal": 0,
+            "Light blue": 0,
+            "Light violet": 0,
+            "Light pink": 0,
+            "none": 0.98
+          }
+        },
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.97,
+          "probabilities": {
+            "left": 0.01,
+            "center": 0.01,
+            "right": 0,
+            "top": 0,
+            "middle": 0,
+            "bottom": 0,
+            "none": 0.98
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.85,
+          "probabilities": {
+            "horizontal": 0.1,
+            "vertical": 0,
+            "none": 0.9
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.3,
+          "probabilities": {
+            "current": 0.26,
+            "previous": 0.21,
+            "none": 0.53
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.94,
+          "probabilities": {
+            "t2": 0.01,
+            "t3": 0,
+            "new": 0.04,
+            "none": 0.95
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": false
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    },
+    {
+      "caseId": "undo",
+      "variant": "joined-utterance",
+      "syntheticRequest": "Undo that.",
+      "durationMs": 523.0560410000007,
+      "inputTokens": 3533,
+      "answers": {
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.07
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.09
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.93
+        },
+        "action": {
+          "type": "choice",
+          "choice": "undo",
+          "confidence": 0.99,
+          "probabilities": {
+            "open_document": 0,
+            "distribute": 0,
+            "transcript": 0,
+            "select": 0,
+            "outline": 0,
+            "normalize_spacing": 0,
+            "fill": 0,
+            "undo": 1,
+            "align": 0,
+            "none": 0,
+            "close_document": 0
+          }
+        },
+        "target": {
+          "type": "choice",
+          "choice": "t1",
+          "confidence": 0.8,
+          "probabilities": {
+            "t18": 0,
+            "current_document": 0,
+            "t6": 0,
+            "t15": 0,
+            "t13": 0,
+            "t7": 0,
+            "t17": 0,
+            "t16": 0,
+            "t0": 0,
+            "t9": 0,
+            "t5": 0,
+            "t8": 0,
+            "t3": 0,
+            "t4": 0,
+            "t1": 0.81,
+            "t14": 0,
+            "t11": 0,
+            "t2": 0,
+            "t10": 0,
+            "selection": 0.01,
+            "t19": 0,
+            "t12": 0,
+            "none": 0.17
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.99,
+          "probabilities": {
+            "Amber": 0,
+            "Pink": 0,
+            "Light gray": 0,
+            "Gray": 0,
+            "Charcoal": 0,
+            "Light teal": 0,
+            "Light red": 0,
+            "Orange": 0,
+            "White": 0,
+            "Light pink": 0,
+            "Red": 0,
+            "Teal": 0,
+            "Light violet": 0,
+            "Green": 0,
+            "Light orange": 0,
+            "Violet": 0,
+            "Light blue": 0,
+            "Light green": 0,
+            "Light amber": 0,
+            "none": 0.99,
+            "Blue": 0.01
+          }
+        },
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.96,
+          "probabilities": {
+            "center": 0.01,
+            "bottom": 0,
+            "middle": 0,
+            "right": 0,
+            "top": 0,
+            "none": 0.97,
+            "left": 0.02
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.89,
+          "probabilities": {
+            "vertical": 0,
+            "horizontal": 0.07,
+            "none": 0.93
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.41,
+          "probabilities": {
+            "current": 0.23,
+            "previous": 0.16,
+            "none": 0.61
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.94,
+          "probabilities": {
+            "new": 0.04,
+            "t2": 0,
+            "t3": 0,
+            "none": 0.96
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": true
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": true
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": true
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    },
+    {
+      "caseId": "cancel",
+      "variant": "fragment-array",
+      "syntheticRequest": "Actually cancel that request. Don't change anything.",
+      "durationMs": 410.58479199999965,
+      "inputTokens": 3641,
+      "answers": {
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.96,
+          "probabilities": {
+            "center": 0.01,
+            "left": 0.01,
+            "middle": 0,
+            "right": 0,
+            "top": 0,
+            "none": 0.98,
+            "bottom": 0
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.82,
+          "probabilities": {
+            "vertical": 0.01,
+            "horizontal": 0.11,
+            "none": 0.88
+          }
+        },
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.05
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.38
+        },
+        "action": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.9,
+          "probabilities": {
+            "open_document": 0,
+            "transcript": 0,
+            "outline": 0,
+            "undo": 0.08,
+            "close_document": 0,
+            "select": 0.02,
+            "distribute": 0,
+            "none": 0.9,
+            "align": 0,
+            "normalize_spacing": 0,
+            "fill": 0
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.99,
+          "probabilities": {
+            "Light green": 0,
+            "Charcoal": 0,
+            "Teal": 0,
+            "Blue": 0.01,
+            "Green": 0,
+            "Light violet": 0,
+            "Light pink": 0,
+            "Light red": 0,
+            "Light teal": 0,
+            "Gray": 0,
+            "Light blue": 0,
+            "Pink": 0,
+            "Red": 0,
+            "Violet": 0,
+            "none": 0.99,
+            "Light orange": 0,
+            "Orange": 0,
+            "Amber": 0,
+            "Light amber": 0,
+            "White": 0,
+            "Light gray": 0
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.58,
+          "probabilities": {
+            "previous": 0.07,
+            "none": 0.72,
+            "current": 0.21
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.94,
+          "probabilities": {
+            "t3": 0,
+            "new": 0.04,
+            "t2": 0.01,
+            "none": 0.95
+          }
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "target": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.84,
+          "probabilities": {
+            "t12": 0,
+            "t14": 0,
+            "t15": 0,
+            "t0": 0,
+            "t1": 0.13,
+            "t2": 0,
+            "t5": 0,
+            "t9": 0,
+            "t7": 0,
+            "t11": 0,
+            "t10": 0,
+            "t18": 0,
+            "t4": 0,
+            "t3": 0,
+            "t6": 0,
+            "t19": 0,
+            "none": 0.86,
+            "t8": 0,
+            "selection": 0.01,
+            "t13": 0,
+            "t17": 0,
+            "t16": 0,
+            "current_document": 0
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": false
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    },
+    {
+      "caseId": "cancel",
+      "variant": "joined-utterance",
+      "syntheticRequest": "Actually cancel that request. Don't change anything.",
+      "durationMs": 317.76850000000013,
+      "inputTokens": 3629,
+      "answers": {
+        "spokenConfirmation": {
+          "type": "noul",
+          "noul": 0.06
+        },
+        "ambiguousTarget": {
+          "type": "noul",
+          "noul": 0.04
+        },
+        "complete": {
+          "type": "noul",
+          "noul": 0.35
+        },
+        "action": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.92,
+          "probabilities": {
+            "none": 0.93,
+            "normalize_spacing": 0,
+            "open_document": 0,
+            "align": 0,
+            "select": 0.01,
+            "fill": 0,
+            "transcript": 0,
+            "undo": 0.06,
+            "distribute": 0,
+            "close_document": 0,
+            "outline": 0
+          }
+        },
+        "target": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.95,
+          "probabilities": {
+            "none": 0.95,
+            "t6": 0,
+            "t1": 0.04,
+            "t19": 0,
+            "t16": 0,
+            "t10": 0,
+            "t17": 0,
+            "current_document": 0,
+            "t11": 0,
+            "t9": 0,
+            "t0": 0,
+            "t2": 0,
+            "t13": 0,
+            "t15": 0,
+            "t4": 0,
+            "t18": 0,
+            "t3": 0,
+            "t8": 0,
+            "t7": 0,
+            "t14": 0,
+            "selection": 0.01,
+            "t12": 0,
+            "t5": 0
+          }
+        },
+        "color": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.99,
+          "probabilities": {
+            "Light orange": 0,
+            "none": 1,
+            "Light pink": 0,
+            "White": 0,
+            "Pink": 0,
+            "Violet": 0,
+            "Gray": 0,
+            "Green": 0,
+            "Orange": 0,
+            "Light violet": 0,
+            "Blue": 0,
+            "Light red": 0,
+            "Light amber": 0,
+            "Light blue": 0,
+            "Light gray": 0,
+            "Light green": 0,
+            "Teal": 0,
+            "Light teal": 0,
+            "Charcoal": 0,
+            "Amber": 0,
+            "Red": 0
+          }
+        },
+        "alignment": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.97,
+          "probabilities": {
+            "none": 0.98,
+            "top": 0,
+            "bottom": 0,
+            "right": 0,
+            "center": 0.01,
+            "middle": 0,
+            "left": 0.01
+          }
+        },
+        "axis": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.88,
+          "probabilities": {
+            "vertical": 0,
+            "none": 0.92,
+            "horizontal": 0.08
+          }
+        },
+        "source": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.69,
+          "probabilities": {
+            "none": 0.79,
+            "current": 0.14,
+            "previous": 0.07
+          }
+        },
+        "destination": {
+          "type": "choice",
+          "choice": "none",
+          "confidence": 0.92,
+          "probabilities": {
+            "none": 0.9299999999999999,
+            "t2": 0.01,
+            "new": 0.05,
+            "t3": 0.01
+          }
+        }
+      },
+      "fallback": true,
+      "toolNames": [],
+      "eligibilitySweep": [
+        {
+          "threshold": 0.95,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.9,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.85,
+          "wouldRouteExpectedAction": false
+        },
+        {
+          "threshold": 0.75,
+          "wouldRouteExpectedAction": false
+        }
+      ],
+      "limitations": "No fallback provider, canonical execution, persistence, microphone or render measurement"
+    }
+  ]
+}

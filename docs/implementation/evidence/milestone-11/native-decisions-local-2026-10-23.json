@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-23",
+  "scope": "local only; native feature disabled by default",
+  "syntheticContract": "native-decisions-contract-2026-10-23.json",
+  "fullUnitSuite": {
+    "passed": 896,
+    "skipped": 11
+  },
+  "subsequentAddedTests": 5,
+  "subsequentFocusedSuite": {
+    "passed": 21
+  },
+  "sqlChecks": {
+    "passed": 15,
+    "rolledBack": true,
+    "hostedWrite": false
+  },
+  "migration": {
+    "file": "supabase/migrations/20261023193834_native_voice_decision_usage.sql",
+    "sha256": "095ac65d3fb59922b4f9ff7c659ac1322ca3bdea6717e8aec1da89e454ddfa6f"
+  },
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimizedBuild": "passed",
+    "gitDiffCheck": "passed"
+  },
+  "pending": [
+    "exact hosted migration approval",
+    "preview rollout and browser inspection",
+    "native microphone handoff and latency acceptance",
+    "deferred sustained continuity test"
+  ],
+  "finalFullUnitSuite": {
+    "passed": 903,
+    "skipped": 11
+  },
+  "speechFreshness": "native receipt bound to provider request offset; newer speech and already handled requests preserve full Responses fallback",
+  "finalFocusedUiSuite": {
+    "passed": 41
+  }
+}

@@ -24,6 +24,19 @@ export class LiveTranscript {
   private seen = new Set<string>();
   private gaps = new Set<string>();
   private floor = -1;
+  exportWorkerState() {
+    return {
+      fragments: this.fragments,
+      gaps: [...this.gaps],
+      floor: this.floor,
+    };
+  }
+  restoreWorkerState(state: ReturnType<LiveTranscript["exportWorkerState"]>) {
+    this.fragments = state.fragments;
+    this.seen = new Set(state.fragments.map((f) => f.id));
+    this.gaps = new Set(state.gaps);
+    this.floor = state.floor;
+  }
   markGap(reason: string) {
     if (this.gaps.size < 20) this.gaps.add(reason);
   }

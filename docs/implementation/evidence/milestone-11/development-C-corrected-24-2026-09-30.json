@@ -1,0 +1,84 @@
+{
+  "manifest": {
+    "version": 1,
+    "sourceSha256": "648bd91fdc5ec1480ccfa10d4aad53d3f89ff85754f561913332a50f96afc16f",
+    "arm": "C",
+    "split": "development",
+    "offset": 24,
+    "limit": 2,
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-2",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "ea2b7cc144b089e49897fec8a3d6dbf89f58bc8cb48816fd26e3ead9eab6ece7",
+    "fixtureIds": ["action-d-0-0", "action-d-0-1"],
+    "qualification": false,
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo history and generated-content quality remain unmeasured",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "35daac47-3f3a-415c-95cc-bf377f4313db",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 19505,
+      "chargedUnits": 4258,
+      "settled": true,
+      "conservativeUnits": 4258
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 26373,
+      "chargedUnits": 6674,
+      "settled": true,
+      "conservativeUnits": 6674
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "action-d-0-0",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true
+        }
+      ],
+      "fallback": false,
+      "latencyMs": 2961.1482909999995
+    },
+    {
+      "caseId": "action-d-0-1",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true
+        }
+      ],
+      "fallback": false,
+      "latencyMs": 3670.7854589999997
+    }
+  ],
+  "summary": {
+    "attempted": 2,
+    "passed": 0,
+    "failed": 2,
+    "unmeasured": 0,
+    "latency": {
+      "count": 2,
+      "p50": 2961.1482909999995,
+      "p95": 3670.7854589999997
+    }
+  }
+}

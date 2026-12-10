@@ -23,7 +23,9 @@ select lives_ok($$select public.reserve_voice_test('44444444-4444-4444-8444-4444
 select is((select reserved_cents from public.voice_test_sessions where id='44444444-4444-4444-8444-444444444444'),1000,'preserves prior usage and reserves only remaining allowance');
 select public.finish_voice_test('44444444-4444-4444-8444-444444444444',751,'test');
 select throws_ok($$select public.reserve_voice_test(gen_random_uuid(),'20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001')$$,'P0001',null,'retains minimum admission headroom under twenty dollar cap');
-select throws_ok($$update public.voice_test_days set spent_cents=2001 where day=(now() at time zone 'America/Los_Angeles')::date$$,'23514',null,'database rejects aggregate over twenty dollars');
+-- The owner-managed migration removes the global ledger ceiling; capped RPCs still enforce their allowance.
+select lives_ok($$update public.voice_test_days set spent_cents=2001 where day=(now() at time zone 'America/Los_Angeles')::date$$,'shared ledger supports owner-managed usage above twenty dollars');
+select throws_ok($$select public.reserve_voice_test(gen_random_uuid(),'20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001')$$,'P0001',null,'legacy capped admission still rejects an exhausted allowance');
 reset role;
 select * from finish();
 rollback;

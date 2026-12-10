@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-10-04T20:18:05.515178+00:00",
+  "deployment": {
+    "id": "6ac2b36bdaeb02133edfb2f1",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "source": "Manual build from verified uncommitted milestone workspace; no commit reference",
+  "verifiedRuntimeFiles": {
+    "src/ai/executable-tool-calls.ts": "9485f2d2813b573fb325076624bf7e83e4c3c2b6f338aba6e6dedf6413c6fc6b",
+    "src/ai/jev-adapter.ts": "ec7b39afd3af582f48f9d2cee84223a9aea36bddd9636e3b9369ff0a65ca0a09",
+    "src/ai/jev-primary-gateway.ts": "76aa2406dab07668814e6ee7778098d8cf50dce3af3f3ca7399d1fdc4a5ad150",
+    "src/ai/primary-ai-gateway.ts": "c5b2f2620a25e5a4d9b62b86febcd536e57578f7a37d22bbe83572d5e6e8ff27",
+    "src/ai/openai-primary-ai-gateway.ts": "43f4a1970675714b3cefd791c3c21f94664010122bc878ece6749c7021fb84ba",
+    "src/ai/collaborator-run-service.ts": "c1579e7598c36cc0065576888f586700a10beb3bd2089f6bf9fe137c92a6a85c",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "1180f6bf1e35d3cb483aebf70c5bfb5a484e069d6d856e934011d4609502cf7f",
+    "src/voice/live-delegation-contract.ts": "875fb55d30aceedc0864be6891cd6346e57bacf60f997acb5da70b887a5aecfe",
+    "src/voice/live-delegation-owner.ts": "d25d0d149faaba9da255f8d114ec62f5ba1642088f2155824380ce95a8b91e4a",
+    "src/voice/live-protocol.ts": "94f819f93c4575874b1b82b5f1b8a81a0986d599a511bfe2c6eca55de1e3e5d3",
+    "src/voice/live-supervisor.ts": "08d5df5d9ef55feff94035ebe58954b47cc0f6eb95afd4cacb7d4522a637cf64"
+  },
+  "configuration": {
+    "APP_ENV": "preview",
+    "THINKING_CANVAS_AI_GATEWAY": "openai",
+    "OPENAI_RESPONSES_MODEL": "gpt-5.6-luna",
+    "THINKING_CANVAS_AI_OPTIMIZED_EXECUTION": true,
+    "THINKING_CANVAS_VOICE_CLASSIFICATION_LANE": true,
+    "THINKING_CANVAS_JEV_ENABLED": true,
+    "THINKING_CANVAS_JEV_DATA_APPROVED": true,
+    "THINKING_CANVAS_JEV_SHADOW": false,
+    "enabledJevFamilies": [
+      "ending",
+      "navigation",
+      "styling",
+      "organization",
+      "undo",
+      "transcript",
+      "clarification"
+    ],
+    "note": "Deploy-scoped arguments supplied to CLI in JavaScript memory; values never present in operating-system command arguments or printed output.",
+    "VOICE_TESTING_ENABLED": true,
+    "VOICE_DEPLOY_ENVIRONMENT": "preview",
+    "VOICE_DEPLOY_ORIGIN": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "VOICE_BUILD_REF": "m11-e56-voice-config-fix-2026-10-04"
+  },
+  "productionBefore": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "productionAfter": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "browserSmoke": {
+    "netlifyProtection": "Passed existing Netlify access check",
+    "appSignInPage": "Rendered",
+    "authenticatedCanvas": "Rendered and durably saved through sequence 19",
+    "microphone": "Not started; Allow microphone and start awaits participant",
+    "voiceAvailability": "Passed: application reached Start a live test consent dialog instead of disabled-deployment error"
+  },
+  "credentialDisposition": "Owner authorized existing credentials for preview trials; rotation and local/hosted replacement remain required before milestone closeout.",
+  "supersededDeployments": [
+    {
+      "deployment": {
+        "id": "6ac2889672edf0dee77c4a24",
+        "state": "ready",
+        "context": "branch-deploy",
+        "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+        "publishedAt": null,
+        "commitRef": null
+      },
+      "reason": "Voice-specific testing environment and origin settings omitted; authenticated voice attempt rejected before session creation."
+    }
+  ],
+  "readinessVerificationMethod": "Authenticated normal UI preflight; direct JSON endpoint navigation was blocked by the browser client."
+}

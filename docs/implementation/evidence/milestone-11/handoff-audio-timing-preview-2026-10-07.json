@@ -1,0 +1,54 @@
+{
+  "buildRef": "m11-e56-handoff-audio-timing-m11-17-2026-10-07",
+  "scope": "Authorized measurement-only preview; shared supervisor monotonic handoff/execution/result and non-silent input/output audio packet arrival spans. Browser output caption markers separate clock. No inference of actual acoustic endpoints or speaker playback.",
+  "sourceSha256": {
+    "src/voice/live-handoff-timing.ts": "b813cb7c9116880393ee8f79142b599dacaa1f515195da10568eeee7318431f1",
+    "src/voice/live-handoff-timing.test.ts": "093db99b1087ff99c42b24b03b80e84426ea00ecac1424a9b5bdb242fa69e8d7",
+    "src/voice/live-supervisor.ts": "a5532349c8cdad9e12fb64acb8e0848d45d44885df8313eb3781d66088e3845b",
+    "src/voice/voice-timing.ts": "4017b48c23252321c5ee6c6693480c12fbebfec9316a303aa98c1104cff04b7e",
+    "src/components/voice/live-conversation.tsx": "f54c973e1678ac41fb666069779977d216cb8e5438856378bfd3f98efc64ac0b",
+    "src/components/voice/live-conversation.test.tsx": "55c20a5e66ac16f4b2fb23681ff16f1100273f931c98b45001eaaba34812e948"
+  },
+  "boundedMetadata": {
+    "maxEvents": 256,
+    "maxHandoffs": 100,
+    "audioGapMs": 300,
+    "rawAudioRetained": false,
+    "captionTextRetained": false,
+    "opaqueHandoffIdsExported": false,
+    "clock": "supervisor_monotonic"
+  },
+  "checks": {
+    "focusedTestsBeforeFinalTestEdits": 66,
+    "finalHelperAndComponentTests": 11,
+    "typecheck": true,
+    "focusedLint": true,
+    "focusedFormat": true,
+    "diffCheck": true
+  },
+  "behavior": "Existing 1000ms late-caption buffer, Jev m11-17 thresholds/routing, execution/authorization and narration instructions unchanged. No schema/model/provider configuration change or paid synthetic evaluation.",
+  "deployment": {
+    "id": "6ac73ec892e28fcaa7b7c09d",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "microphoneEvidence": "pending",
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "buildDeployExitCode": 0,
+  "browser": {
+    "canvasLoaded": true,
+    "savedSequence": 65,
+    "voice": "off",
+    "selected": "Pine",
+    "proof": "handoff-audio-timing-preview-ready-2026-10-07.png"
+  },
+  "priorRecordPreserved": "reference-binding-client-timing-2026-10-07.json"
+}

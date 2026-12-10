@@ -45,6 +45,7 @@ const styleSchema = z.strictObject({
   fontSize: finiteNumber.min(8).max(400),
   fontWeight: z.enum(["normal", "bold"]).optional(),
   textAlign: z.enum(["left", "center", "right"]).optional(),
+  verticalAlign: z.enum(["top", "middle", "bottom"]).optional(),
   listStyle: z.enum(["none", "bullet", "numbered"]).optional(),
   linkUrl: textLink.nullable().optional(),
   textColor: color.optional(),
@@ -195,6 +196,7 @@ const documentOwnershipFields = {
 
 const shapeObjectSchema = canvasObjectBaseSchema.extend({
   type: z.literal("shape"),
+  purpose: z.enum(["sticky-note", "shape"]).optional(),
   shape: z.enum([
     "rectangle",
     "rounded-rectangle",
@@ -366,6 +368,7 @@ export const SHAPE_LABEL_STYLE_FIELDS = [
   "fontSize",
   "fontWeight",
   "textAlign",
+  "verticalAlign",
   "listStyle",
   "textColor",
   "linkUrl",
@@ -520,6 +523,7 @@ function defaultStyle(type: CanvasObject["type"]) {
     fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
     fontSize: 16,
     fontWeight: "normal" as const,
+    verticalAlign: "middle" as const,
     textAlign: type === "shape" ? ("center" as const) : ("left" as const),
     listStyle: "none" as const,
     linkUrl: null,

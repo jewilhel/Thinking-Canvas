@@ -1,14 +1,24 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { z } from "zod";
+import {
+  previewAccessNeedsRenewal,
+  safePreviewAccessTarget,
+} from "./preview-access";
 
 const schema = z.object({
   enabled: z.boolean(),
+  viewOriginCheck: z.boolean().optional(),
+  viewOriginVerified: z.boolean().optional(),
   needsPreviewAccess: z.boolean().optional(),
   reason: z.string().optional(),
   spentCents: z.number().optional(),
   reservedCents: z.number().optional(),
+  renewable: z.boolean().optional(),
+  decisionsMode: z.enum(["native", "server"]).optional(),
+  usagePolicy: z.enum(["capped", "owner_managed"]).optional(),
   build: z.string().optional(),
+  previewAccessUrl: z.string().max(1500).optional(),
 });
 type Availability = z.infer<typeof schema>;
 const unavailable = {
@@ -56,7 +66,35 @@ export async function readVoiceAvailability(
           enabled: false,
           reason: "Voice requires editor access and canvas AI enabled.",
         };
-      if (response.ok) return schema.parse(await response.json());
+      if (response.ok) {
+        const current = schema.parse(await response.json());
+        if (current.enabled && previewAccessNeedsRenewal(response.headers))
+          return {
+            ...current,
+            enabled: false,
+            needsPreviewAccess: true,
+            reason:
+              "Preview access will expire during a voice session. Press the voice button to renew access before starting; your canvas and captions stay open.",
+          };
+        if (current.enabled && current.viewOriginCheck) {
+          const control = await fetch(`/api/canvases/${canvasId}/voice`, {
+            method: "OPTIONS",
+            cache: "no-store",
+            redirect: "manual",
+            signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+          });
+          if (control.status !== 204) {
+            return {
+              ...current,
+              enabled: false,
+              reason:
+                "The canvas connection check did not pass. Voice has not started. Please try again shortly.",
+            };
+          }
+          return { ...current, viewOriginVerified: true };
+        }
+        return current;
+      }
     } catch {
       // Network failures, gateway HTML and timeouts get one bounded retry.
     }
@@ -95,7 +133,10 @@ export function useVoiceAvailability(canvasId: string) {
   const renewPreviewAccess = useCallback(async (): Promise<Availability> => {
     // Open synchronously from the participant's click; background checks never open windows.
     const popup = window.open(
-      "/voice-access",
+      safePreviewAccessTarget(
+        availability.previewAccessUrl,
+        window.location.hostname,
+      ),
       "thinking-canvas-preview-access",
       "popup,width=560,height=640",
     );
@@ -128,7 +169,7 @@ export function useVoiceAvailability(canvasId: string) {
       reason:
         "Complete sign-in in the preview access window, then press the voice button again. Your canvas has not been reloaded.",
     };
-  }, [check]);
+  }, [check, availability.previewAccessUrl]);
   useEffect(() => {
     const refresh = () => {
       void check();
@@ -146,7 +187,7 @@ export function useVoiceAvailability(canvasId: string) {
       pending.current?.controller.abort();
       pending.current = null;
     };
-  }, [check]);
+  }, [check, availability.previewAccessUrl]);
   return {
     availability,
     check,

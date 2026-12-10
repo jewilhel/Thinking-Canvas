@@ -1,0 +1,229 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "8f6d975f-07c2-40e7-9214-98cac58008f8",
+  "comparison": {
+    "previousColor": {
+      "actionConfidence": 0.89,
+      "referenceConfidence": 0.93,
+      "colorConfidence": 0.98,
+      "backendSeconds": 4.837781
+    },
+    "currentColor": {
+      "actionConfidence": 0.99,
+      "referenceConfidence": 0.8,
+      "referenceTopProbability": 0.84,
+      "colorConfidence": 0.99,
+      "supportMean": 0.9425,
+      "backendSeconds": 7.474408,
+      "route": "native_reference_uncertain then Responses fallback"
+    },
+    "currentUndo": {
+      "actionConfidence": 1,
+      "backendSeconds": 1.546302,
+      "route": "native_direct_action"
+    }
+  },
+  "logs": [
+    {
+      "taskId": "17d2e089-21fe-4a99-8f71-73036dd661fa",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.9424999999999999,
+        "lowRiskReferenceEligible": false,
+        "selectedCount": 1,
+        "previousTargetCount": 0,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 0.99
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 0.99,
+            "chosenProbability": 0.99,
+            "category": "style",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0.01
+              },
+              {
+                "category": "style",
+                "probability": 0.99
+              },
+              {
+                "category": "undo",
+                "probability": 0
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.8,
+            "chosenProbability": 0.84,
+            "category": "singular",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.84
+              },
+              {
+                "category": "plural",
+                "probability": 0.03
+              },
+              {
+                "category": "candidate",
+                "probability": 0.01
+              },
+              {
+                "category": "implicit",
+                "probability": 0.06
+              },
+              {
+                "category": "none",
+                "probability": 0.06
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.49,
+            "chosenProbability": 0.62
+          },
+          {
+            "name": "color",
+            "confidence": 0.99,
+            "chosenProbability": 0.99
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "17d2e089-21fe-4a99-8f71-73036dd661fa",
+      "stage": "native_responses_fallback"
+    },
+    {
+      "taskId": "17d2e089-21fe-4a99-8f71-73036dd661fa",
+      "stage": "native_reference_uncertain"
+    },
+    {
+      "taskId": "0b2cd925-c091-4183-9ab4-8c164204083f",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.6425000000000001,
+        "lowRiskReferenceEligible": false,
+        "selectedCount": 1,
+        "previousTargetCount": 1,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 1,
+            "chosenProbability": 1,
+            "category": "undo",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0
+              },
+              {
+                "category": "style",
+                "probability": 0
+              },
+              {
+                "category": "undo",
+                "probability": 1
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.16,
+            "chosenProbability": 0.33,
+            "category": "singular",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.33
+              },
+              {
+                "category": "plural",
+                "probability": 0.02
+              },
+              {
+                "category": "candidate",
+                "probability": 0.05
+              },
+              {
+                "category": "implicit",
+                "probability": 0.31
+              },
+              {
+                "category": "none",
+                "probability": 0.29
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.45,
+            "chosenProbability": 0.59
+          },
+          {
+            "name": "color",
+            "confidence": 0.41,
+            "chosenProbability": 0.44
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "0b2cd925-c091-4183-9ab4-8c164204083f",
+      "stage": "native_direct_action"
+    }
+  ],
+  "conclusion": "Confidence varies across recordings; this repeat passes action/color but reference falls below low-risk floor. No threshold change made. Not a controlled demonstration of provider randomness: audio/session context differ.",
+  "paidChecks": 0,
+  "writes": "local evidence only"
+}

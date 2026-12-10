@@ -36,6 +36,127 @@ const speech = (delta: string, event_id = "speech1", start_ms = 4000) => ({
   start_ms,
   end_ms: start_ms + 500,
 });
+it("carries verified targets across follow-ups and replaces them after new successful work", async () => {
+  const { owner, hooks } = setup();
+  const pine = "00000000-0000-4000-8000-000000000001",
+    lake = "00000000-0000-4000-8000-000000000002";
+  hooks.run.mockResolvedValueOnce({
+    text: "Pine selected",
+    visibleActionOnly: true,
+    conversationalTargetIds: [pine],
+  });
+  owner.receive(speech("Select Pine"), 0);
+  owner.receive(delegated, 0);
+  owner.tick(2000);
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  hooks.run.mockResolvedValueOnce({
+    text: "Lake blue",
+    visibleActionOnly: true,
+    conversationalTargetIds: [lake],
+  });
+  owner.receive(speech("Make Lake blue", "lake", 7000), 3000);
+  owner.receive(
+    {
+      ...delegated,
+      offset_ms: 8000,
+      delegation: { ...delegated.delegation, id: "task2" },
+    },
+    3000,
+  );
+  owner.tick(5000);
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  expect(
+    JSON.parse(hooks.run.mock.calls[1][2].text).conversationalTargetIds,
+  ).toEqual([pine]);
+  owner.receive(speech("Make it red", "red", 11000), 6000);
+  owner.receive(
+    {
+      ...delegated,
+      offset_ms: 12000,
+      delegation: { ...delegated.delegation, id: "task3" },
+    },
+    6000,
+  );
+  owner.tick(8000);
+  expect(
+    JSON.parse(hooks.run.mock.calls[2][2].text).conversationalTargetIds,
+  ).toEqual([lake]);
+});
+it.each([{ targets: [] as string[] }, { targets: ["invalid-id"] }])(
+  "retains the verified target after an empty or invalid receipt: %j",
+  async ({ targets }) => {
+    const { owner, hooks } = setup();
+    const pine = "00000000-0000-4000-8000-000000000001";
+    hooks.run.mockResolvedValueOnce({
+      text: "Pine selected",
+      visibleActionOnly: true,
+      conversationalTargetIds: [pine],
+    });
+    owner.receive(speech("Select Pine"), 0);
+    owner.receive(delegated, 0);
+    owner.tick(2000);
+    await vi.waitFor(() => expect(owner.executing).toBe(false));
+    hooks.run.mockResolvedValueOnce({
+      text: "No target change",
+      visibleActionOnly: true,
+      conversationalTargetIds: targets,
+    });
+    owner.receive(speech("Undo", "undo", 7000), 3000);
+    owner.receive(
+      {
+        ...delegated,
+        offset_ms: 8000,
+        delegation: { ...delegated.delegation, id: "undo" },
+      },
+      3000,
+    );
+    owner.tick(5000);
+    await vi.waitFor(() => expect(owner.executing).toBe(false));
+    owner.receive(speech("Make it red", "red", 11000), 6000);
+    owner.receive(
+      {
+        ...delegated,
+        offset_ms: 12000,
+        delegation: { ...delegated.delegation, id: "red" },
+      },
+      6000,
+    );
+    owner.tick(8000);
+    expect(
+      JSON.parse(hooks.run.mock.calls[2][2].text).conversationalTargetIds,
+    ).toEqual([pine]);
+  },
+);
+it("does not start an automatic mutation review for an undo arriving during another undo", async () => {
+  const { owner, hooks } = setup();
+  let finish!: (text: string) => void;
+  hooks.run.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+  );
+  owner.receive(speech("Undo", "first", 0), 0);
+  owner.receive(delegated, 0);
+  owner.tick(2000);
+  owner.receive(speech("Undo again", "second", 6000), 2500);
+  finish("Undid red");
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  owner.tick(6000);
+  expect(hooks.run).toHaveBeenCalledTimes(1);
+  owner.receive(
+    {
+      ...delegated,
+      offset_ms: 7000,
+      delegation: { ...delegated.delegation, id: "second" },
+    },
+    6100,
+  );
+  owner.tick(8200);
+  await vi.waitFor(() => expect(hooks.run).toHaveBeenCalledTimes(2));
+  owner.tick(9000);
+  expect(hooks.run).toHaveBeenCalledTimes(2);
+});
 describe("bounded voice delegation", () => {
   it("hands the original document request to Canvas AI when Live omitted delegation", () => {
     const { owner, hooks } = setup();
@@ -70,7 +191,7 @@ describe("bounded voice delegation", () => {
     owner.tick(2200);
     expect(hooks.run).toHaveBeenCalledOnce();
   });
-  it("retains an observed document request while another native handoff is pending", async () => {
+  it("reclassifies an observed document request after the native handoff changes receipts", async () => {
     const { owner, hooks } = setup();
     owner.receive(speech("Give me feedback on the idea.", "feedback", 4000), 0);
     owner.receive(delegated, 0);
@@ -92,13 +213,28 @@ describe("bounded voice delegation", () => {
     await vi.waitFor(() => expect(hooks.append).toHaveBeenCalled());
     await Promise.resolve();
     owner.tick(2500);
+    expect(hooks.run).toHaveBeenCalledOnce();
+    expect(hooks.diagnostic).toHaveBeenCalledWith(
+      "observed_request_invalidated",
+      expect.stringContaining("control:canvas-observer:"),
+    );
+    // A fresh semantic review still finds the unsatisfied document request.
+    expect(owner.requestObservedCanvasWork(2600, observed)).toBe(true);
+    owner.tick(2600);
     await vi.waitFor(() => expect(hooks.run).toHaveBeenCalledTimes(2));
     const context = JSON.parse(hooks.run.mock.calls[1][2].text);
     expect(context.currentObservedContext).toContain(
       "Create a document with our transcript.",
     );
     expect(context.completedTasks).toEqual([
-      { id: "task1", text: "Verified canvas description" },
+      {
+        id: "task1",
+        text: "Verified canvas description",
+        request: [
+          "Give me feedback on the idea.",
+          "Create a document with our transcript.",
+        ],
+      },
     ]);
   });
   it("runs a later document request while an earlier failed-task notice is waiting for quiet", async () => {
@@ -278,8 +414,16 @@ describe("bounded voice delegation", () => {
     expect(hooks.append.mock.calls[0][2]).toContain(
       "Alpha is blue and Beta is teal.",
     );
+    owner.receive(
+      {
+        ...delegated,
+        offset_ms: 7000,
+        delegation: { ...delegated.delegation, id: "followup" },
+      },
+      6100,
+    );
     await vi.waitFor(() => {
-      owner.tick(7000);
+      owner.tick(9000);
       expect(hooks.run).toHaveBeenCalledTimes(2);
     });
     await vi.waitFor(() => {
@@ -319,7 +463,11 @@ describe("bounded voice delegation", () => {
     }
     expect(hooks.run).toHaveBeenCalledTimes(2);
     expect(JSON.parse(hooks.run.mock.calls[1][2].text).completedTasks).toEqual([
-      { id: "task1", text: "Verified canvas description" },
+      {
+        id: "task1",
+        text: "Verified canvas description",
+        request: ["Leave a comment on Jason saying test."],
+      },
     ]);
   });
   it.each([
@@ -585,6 +733,19 @@ describe("bounded voice delegation", () => {
     );
     expect(voiceBackendUnits("gpt-5.6-luna", -1, 0)).toBeNull();
     expect(voiceBackendUnits("gpt-5.6-luna", 1, 0)).toBe(1);
+    expect(
+      voiceBackendUnits("gpt-6-luna", 1000, 0, { cached_tokens: 1000 }),
+    ).toBe(12);
+    expect(
+      voiceBackendUnits("gpt-6-luna", 1000, 0, { cache_write_tokens: 1000 }),
+    ).toBe(150);
+    expect(voiceBackendUnits("gpt-6-luna", 300000, 1000)).toBe(72900);
+    expect(
+      voiceBackendUnits("gpt-6-luna", 1000, 0, {
+        cached_tokens: 900,
+        cache_write_tokens: 200,
+      }),
+    ).toBeNull();
   });
 });
 
@@ -884,6 +1045,9 @@ it.each([true, false])(
       : "When that is saved, let's discuss another idea.";
     owner.receive(speech(latest, "later", 6000), 3000);
     resolveDocument("Created the discussion document successfully.");
+    // Omitted ordinary handoffs are recovered by the semantic observer, not
+    // by an unconditional mutation-capable ending review.
+    owner.requestObservedCanvasWork(5000);
     await new Promise((resolve) => setTimeout(resolve, 0));
     for (let i = 0; i < 6; i++) {
       owner.tick(6000 + i * 250);
@@ -894,9 +1058,13 @@ it.each([true, false])(
     expect(review.fragments.at(-1).text).toBe(latest);
     expect(review.previouslyHandledThroughMs).toBe(500);
     expect(review.completedTasks).toEqual([
-      { id: "task1", text: "Created the discussion document successfully." },
+      {
+        id: "task1",
+        text: "Created the discussion document successfully.",
+        request: ["Create a document with our discussion."],
+      },
     ]);
-    expect(hooks.append.mock.calls[0][0]).toBe("session.commentary.append");
+    expect(hooks.append.mock.calls[0][0]).toBe("session.thinking.append");
     expect(hooks.append.mock.calls[0][2]).toContain(
       "Created the discussion document successfully.",
     );
@@ -904,3 +1072,289 @@ it.each([true, false])(
     if (ending) expect(endSession).toHaveBeenCalledWith(true);
   },
 );
+
+it("keeps visible successes silent even while the participant is speaking", async () => {
+  const { owner, hooks } = setup();
+  hooks.quiet.mockReturnValue(false);
+  hooks.run.mockResolvedValue({
+    text: "Pine is selected.",
+    visibleActionOnly: true,
+  });
+  owner.receive(speech("Select Pine"), 0);
+  owner.receive(delegated, 0);
+  owner.tick(2000);
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  owner.tick(2100);
+  await vi.waitFor(() => expect(hooks.append).toHaveBeenCalledOnce());
+  expect(hooks.append.mock.calls[0][0]).toBe("session.thinking.append");
+  expect(hooks.append.mock.calls[0][2]).toContain(
+    "do not give routine spoken confirmation",
+  );
+  expect(hooks.append.mock.calls[0][2]).toContain("Pine is selected.");
+});
+
+it("starts fresh work while a previous spoken report is awaiting acknowledgment", async () => {
+  const { owner, hooks } = setup();
+  let acknowledge!: () => void;
+  hooks.append.mockImplementationOnce(
+    () =>
+      new Promise<void>((resolve) => {
+        acknowledge = resolve;
+      }),
+  );
+  owner.receive(speech("Describe Pine"), 0);
+  owner.receive(delegated, 0);
+  owner.tick(2000);
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  owner.tick(2100);
+  owner.receive(speech("Select Lake", "lake", 6000), 2200);
+  owner.receive(
+    { ...delegated, delegation: { ...delegated.delegation, id: "task2" } },
+    2200,
+  );
+  owner.tick(4200);
+  await vi.waitFor(() => expect(hooks.run).toHaveBeenCalledTimes(2));
+  expect(JSON.parse(hooks.run.mock.calls[1][2].text).completedTasks).toEqual([
+    {
+      id: "task1",
+      text: "Verified canvas description",
+      request: ["Describe Pine"],
+    },
+  ]);
+  acknowledge();
+  await Promise.resolve();
+  await Promise.resolve();
+  owner.tick(4300);
+  await vi.waitFor(() => expect(hooks.append).toHaveBeenCalledTimes(2));
+  expect(hooks.append.mock.calls[1][1]).toBe("task2");
+});
+
+it("suppresses an unsent success when a new direction arrives", async () => {
+  const { owner, hooks } = setup();
+  hooks.quiet.mockReturnValue(false);
+  owner.receive(speech("Describe Pine"), 0);
+  owner.receive(delegated, 0);
+  owner.tick(2000);
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  owner.receive(speech("Now select Lake", "lake", 6000), 2100);
+  owner.tick(2200);
+  await vi.waitFor(() => expect(hooks.append).toHaveBeenCalledOnce());
+  expect(hooks.append.mock.calls[0][0]).toBe("session.thinking.append");
+  expect(hooks.append.mock.calls[0][2]).toContain(
+    "Do not announce this older result",
+  );
+});
+
+it("restarts the optimized buffer for late corrections before executing", () => {
+  const { hooks } = setup();
+  const owner = new LiveDelegationOwner({ ...hooks, handoffBufferMs: 1000 });
+  owner.receive(speech("Make Pine blue"), 0);
+  owner.receive(delegated, 0);
+  owner.tick(999);
+  expect(hooks.run).not.toHaveBeenCalled();
+  owner.receive(speech("Actually green", "correction", 5000), 900);
+  owner.tick(1000);
+  expect(hooks.run).not.toHaveBeenCalled();
+  owner.tick(1899);
+  expect(hooks.run).not.toHaveBeenCalled();
+  owner.tick(1900);
+  expect(hooks.run).toHaveBeenCalledOnce();
+  expect(
+    JSON.parse(hooks.run.mock.calls[0][2].text).fragments.at(-1).text,
+  ).toBe("Actually green");
+});
+
+it("supports settings startup and continuation without replaying confirmed steps", async () => {
+  const { hooks } = setup();
+  const instructionState = {
+    greeting: "Read the designated note before greeting",
+    instructions: "Then follow its steps",
+    goodbye: "End when satisfied",
+    references: [],
+    referencesComplete: true,
+    sequence: 1,
+  };
+  const owner = new LiveDelegationOwner({ ...hooks, instructionState });
+  owner.receive(delegated, 0);
+  owner.tick(2000);
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  const startup = JSON.parse(hooks.run.mock.calls[0][2].text);
+  expect(startup.sessionInstructions).toEqual(instructionState);
+  expect(startup.startupInstructionRequest).toBe(true);
+  owner.receive(delegated, 3000);
+  owner.tick(5000);
+  expect(hooks.run).toHaveBeenCalledOnce();
+  owner.receive(
+    { ...delegated, delegation: { ...delegated.delegation, id: "next-step" } },
+    6000,
+  );
+  owner.tick(8000);
+  await vi.waitFor(() => expect(hooks.run).toHaveBeenCalledTimes(2));
+  const next = JSON.parse(hooks.run.mock.calls[1][2].text);
+  expect(next.startupInstructionRequest).toBe(false);
+  expect(next.instructionContinuationRequest).toBe(true);
+  expect(next.completedTasks).toHaveLength(1);
+  owner.close();
+});
+
+it("replaces view context, cancels stale work only in visible mode and rejects old revisions", async () => {
+  const { hooks } = setup();
+  const state = {
+    greeting: "",
+    instructions: "Follow only visible notes",
+    goodbye: "",
+    references: [],
+    referencesComplete: true,
+    sequence: 1,
+    view: {
+      frame: { x: 0, y: 0, width: 100, height: 100, sceneId: null },
+      revision: 1,
+      sourceSequence: 1,
+      fullyVisibleNoteIds: [],
+      legacyNoteCandidateIds: [],
+      complete: true,
+    },
+  };
+  const owner = new LiveDelegationOwner({ ...hooks, instructionState: state });
+  const next = {
+    ...state.view,
+    revision: 2,
+    frame: { ...state.view.frame, x: 200 },
+  };
+  expect(owner.updateInstructionView(next)).toBe(true);
+  expect(hooks.cancel).not.toHaveBeenCalled();
+  owner.setVisibleInstructionMode(true);
+  expect(
+    owner.updateInstructionView({ ...next, revision: 3, sourceSequence: 2 }),
+  ).toBe(true);
+  expect(hooks.cancel).not.toHaveBeenCalled();
+  expect(
+    owner.updateInstructionView({
+      ...next,
+      revision: 4,
+      frame: { ...next.frame, x: 300 },
+    }),
+  ).toBe(true);
+  await vi.waitFor(() => expect(hooks.cancel).toHaveBeenCalledOnce());
+  expect(owner.updateInstructionView(next)).toBe(false);
+  expect(owner.endingDecisionState().sessionInstructions?.view?.revision).toBe(
+    4,
+  );
+});
+
+it("preserves queued wording, verified targets and consumed command IDs across worker transfer", async () => {
+  const { owner, hooks } = setup();
+  const pine = "00000000-0000-4000-8000-000000000001";
+  hooks.run.mockResolvedValueOnce({
+    text: "Pine selected",
+    visibleActionOnly: true,
+    conversationalTargetIds: [pine],
+  });
+  owner.receive(speech("Select Pine"), 0);
+  owner.receive(delegated, 0);
+  owner.tick(2000);
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  owner.receive(speech("Make it blue", "blue-renewal", 7000), 3000);
+  const queued = {
+    ...delegated,
+    offset_ms: 8000,
+    delegation: { ...delegated.delegation, id: "task-after-renewal" },
+  };
+  owner.receive(queued, 3000);
+  const { owner: next, hooks: nextHooks } = setup();
+  next.restoreWorkerState(
+    JSON.parse(JSON.stringify(owner.exportWorkerState())),
+  );
+  next.receive(delegated, 4000); // an old delegation remains consumed
+  next.receive(queued, 4000); // buffered duplicate must not execute twice
+  next.tick(6000);
+  expect(nextHooks.run).toHaveBeenCalledOnce();
+  expect(nextHooks.run.mock.calls[0][0]).toBe("task-after-renewal");
+  expect(
+    JSON.parse(nextHooks.run.mock.calls[0][2].text).conversationalTargetIds,
+  ).toEqual([pine]);
+  await vi.waitFor(() => expect(next.executing).toBe(false));
+  await owner.close(false);
+  expect(hooks.cancel).not.toHaveBeenCalled();
+});
+it("starts a completed native decision immediately when its fresh captions already arrived", async () => {
+  const { owner, hooks } = setup();
+  owner.receive(speech("Make it blue"), 0);
+  owner.receive(delegated, 100, true);
+  owner.tick(100);
+  expect(hooks.run).toHaveBeenCalledOnce();
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+});
+it.each(["missing", "newer"])(
+  "keeps the caption buffer for %s captions despite a native completion",
+  (kind) => {
+    const { owner, hooks } = setup();
+    if (kind === "newer")
+      owner.receive(speech("Actually cancel", "late", 6000), 0);
+    owner.receive(delegated, 100, true);
+    owner.tick(100);
+    expect(hooks.run).not.toHaveBeenCalled();
+  },
+);
+it("retains cancellation before dispatch on the native shortcut", async () => {
+  const { owner, hooks } = setup();
+  owner.receive(speech("Make it blue"), 0);
+  owner.receive(delegated, 100, true);
+  await owner.cancel();
+  owner.tick(100);
+  expect(hooks.run).not.toHaveBeenCalled();
+});
+
+it("keeps earlier queued recovery behind a later provider handoff and its caption buffer", async () => {
+  const { owner, hooks } = setup();
+  owner.receive(speech("Make it blue"), 0);
+  expect(
+    owner.requestObservedCanvasWork(100, {
+      userVersion: 1,
+      context: '[{"speaker":"user","text":"Make it blue"}]',
+    }),
+  ).toBe(true);
+  owner.receive(delegated, 200);
+  owner.tick(1000);
+  expect(hooks.run).not.toHaveBeenCalled();
+  owner.tick(2200);
+  expect(hooks.run).toHaveBeenCalledOnce();
+  expect(hooks.run.mock.calls[0][0]).toBe("task1");
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  owner.tick(2500);
+  expect(hooks.run).toHaveBeenCalledOnce();
+  expect(hooks.diagnostic).toHaveBeenCalledWith(
+    "observed_request_invalidated",
+    expect.stringContaining("control:canvas-observer:"),
+  );
+});
+it("holds recovery while native judgment is pending then gives completed native work priority", async () => {
+  const { owner, hooks } = setup();
+  owner.receive(speech("Make it blue"), 0);
+  owner.requestObservedCanvasWork(100, {
+    userVersion: 1,
+    context: '[{"speaker":"user","text":"Make it blue"}]',
+  });
+  owner.tick(200, true);
+  expect(hooks.run).not.toHaveBeenCalled();
+  owner.receive(delegated, 300, true);
+  owner.tick(300, false);
+  expect(hooks.run).toHaveBeenCalledOnce();
+  expect(hooks.run.mock.calls[0][0]).toBe("task1");
+  await vi.waitFor(() => expect(owner.executing).toBe(false));
+  owner.tick(500);
+  expect(hooks.run).toHaveBeenCalledOnce();
+});
+it("does not strand recovery when native waiting clears without a delivered handoff", () => {
+  const { owner, hooks } = setup();
+  owner.receive(speech("Save the transcript"), 0);
+  owner.requestObservedCanvasWork(100, {
+    userVersion: 1,
+    context: '[{"speaker":"user","text":"Save the transcript"}]',
+  });
+  owner.tick(200, true);
+  expect(hooks.run).not.toHaveBeenCalled();
+  owner.tick(300, false);
+  expect(hooks.run).toHaveBeenCalledOnce();
+  expect(hooks.run.mock.calls[0][0]).toMatch(/^control:canvas-observer:/);
+});

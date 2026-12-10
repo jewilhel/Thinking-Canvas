@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { DEFAULT_LIVE_SETTINGS } from "../../src/voice/live-protocol";
 const canvasId = "20000000-0000-4000-8000-000000000001";
 test("tuning panel preserves presets and distinguishes drafts from confirmed settings", async ({
   page,
@@ -24,8 +25,15 @@ test("tuning panel preserves presets and distinguishes drafts from confirmed set
   await panel.getByText("Presets", { exact: true }).click();
   await panel.getByLabel("Preset name", { exact: true }).fill("QA pause");
   await panel.getByRole("button", { name: "Save preset", exact: true }).click();
-  await panel.getByRole("button", { name: "Reset to baseline" }).click();
-  await expect(panel.getByLabel("Idle timeout (seconds)")).toHaveValue("120");
+  await panel
+    .getByRole("textbox", { name: "Greeting", exact: true })
+    .fill("Temporary greeting");
+  await panel.getByRole("button", { name: "Reset prompts to default" }).click();
+  await expect(
+    panel.getByRole("textbox", { name: "Greeting", exact: true }),
+  ).toHaveValue(DEFAULT_LIVE_SETTINGS.greeting);
+  await expect(panel.getByLabel("Idle timeout (seconds)")).toHaveValue("90");
+  await panel.getByLabel("Idle timeout (seconds)").fill("60");
   await panel
     .getByRole("button", { name: "Load QA pause", exact: true })
     .click();
@@ -111,7 +119,7 @@ test("voice settings reflow and remain keyboard accessible in a compact viewport
   await goodbye.focus();
   await expect(goodbye).toBeFocused();
   await expect(goodbye).toBeInViewport();
-  const reset = panel.getByRole("button", { name: "Reset to baseline" });
+  const reset = panel.getByRole("button", { name: "Reset prompts to default" });
   await reset.focus();
   await expect(reset).toBeFocused();
   await expect(reset).toBeInViewport();

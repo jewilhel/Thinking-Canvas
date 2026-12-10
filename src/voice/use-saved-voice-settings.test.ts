@@ -72,3 +72,48 @@ it("does not overwrite remote settings with defaults when loading fails", async 
   act(() => hook.result.current.setDraft(DEFAULT_LIVE_SETTINGS));
   expect(fetcher).toHaveBeenCalledTimes(1);
 });
+
+it("keeps a dirty draft on its canvas when navigating before autosave", async () => {
+  const fetcher = vi.fn(async (url: string, options?: RequestInit) => {
+    void options;
+    return Response.json({
+      settings: {
+        ...DEFAULT_LIVE_SETTINGS,
+        greeting: url.endsWith("=a") ? "Canvas A" : "Canvas B",
+      },
+    });
+  });
+  vi.stubGlobal("fetch", fetcher);
+  const hook = renderHook(
+    ({ canvasId }) => useSavedVoiceSettings("owner", canvasId),
+    { initialProps: { canvasId: "a" } },
+  );
+  await waitFor(() => expect(hook.result.current.ready).toBe(true));
+  act(() =>
+    hook.result.current.setDraft({
+      ...hook.result.current.draft,
+      greeting: "A unsaved edit",
+    }),
+  );
+  hook.rerender({ canvasId: "b" });
+  await waitFor(() =>
+    expect(hook.result.current.draft.greeting).toBe("Canvas B"),
+  );
+  await new Promise((r) => setTimeout(r, 500));
+  expect(fetcher.mock.calls.every((call) => !call[1]?.method)).toBe(true);
+  expect(
+    JSON.parse(localStorage.getItem("voice-settings:owner:live:v1:a")!).settings
+      .greeting,
+  ).toBe("A unsaved edit");
+  hook.rerender({ canvasId: "a" });
+  await waitFor(() =>
+    expect(hook.result.current.draft.greeting).toBe("A unsaved edit"),
+  );
+  await waitFor(() =>
+    expect(hook.result.current.notice).toBe("Prompts saved for this canvas"),
+  );
+  expect(fetcher).toHaveBeenCalledWith(
+    "/api/voice/settings?canvasId=a",
+    expect.objectContaining({ method: "PUT" }),
+  );
+});

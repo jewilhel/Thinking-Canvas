@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-22",
+  "approval": "User: yes proceed, immediately after exact hosted migration approval request",
+  "project": {
+    "id": "ffkwgtxboqievjnizfjg",
+    "name": "thinking-canvas-preview",
+    "region": "us-west-1"
+  },
+  "migration": {
+    "version": "20261022162914",
+    "name": "private_custom_voices",
+    "source": "supabase/migrations/20261022162914_private_custom_voices.sql",
+    "sha256": "3ec5f0e3ccbea9013867f2be7a4872a6cb2d835b04e67acc9d200461c3ad8a73",
+    "applied": true
+  },
+  "verification": {
+    "rows": 0,
+    "rls_enabled": true,
+    "owner_read_policy": true,
+    "anon_read": false,
+    "authenticated_write": false,
+    "anon_reserve": false,
+    "authenticated_reserve": false,
+    "service_reserve": true,
+    "new_advisor_findings": 0
+  },
+  "provider_creation_tested": false,
+  "microphone_tested": false,
+  "production_changed": false,
+  "preview": {
+    "deploy_id": "6ada39f52f8dbda72adb21c1",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "custom_voices_enabled": true,
+    "browser_verified": "Authenticated private library loaded and custom voice creation form opened without submission"
+  }
+}

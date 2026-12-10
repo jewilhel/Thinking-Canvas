@@ -1,0 +1,42 @@
+{
+  "reported_error": "Voice could not establish a supervised connection",
+  "observed_attempt_utc": "2026-10-23T06:09:24Z",
+  "observed_state": {
+    "worker_protocol": 2,
+    "worker_generation": 1,
+    "worker_started": true,
+    "heartbeat": true,
+    "provider_expiry_known": true,
+    "supervisor_ready": false,
+    "end_reason": "supervisor_timeout",
+    "provider_closed": true,
+    "session_ended": true,
+    "reserved_cents": 0
+  },
+  "cause": "POST withheld SDP pending a media-dependent supervisor probe; browser could not negotiate its media clock",
+  "fix": "Return SDP after worker startup and provider expiry; retain browser readiness gate before unmuting",
+  "verification": {
+    "unit_component_passed": 854,
+    "skipped": 11,
+    "targeted_startup_lifecycle_passed": 10,
+    "typecheck": true,
+    "changed_code_lint": true,
+    "format": true,
+    "diff": true,
+    "microphone_started": false,
+    "new_paid_provider_trials": 0,
+    "new_hosted_db_writes": false,
+    "long_session_acceptance": false
+  },
+  "preview_deploy": {
+    "id": "6adafae86f0b57811301718a",
+    "site": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "state": "ready",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "build_ref": "m11-e56-renewable-startup-fix-m11-19b-2026-10-22",
+    "build_passed": true,
+    "production_deploy_unchanged": "6aba0c619ea4800008a55579",
+    "codex_browser_loaded": true,
+    "saved_sequence": 217
+  }
+}

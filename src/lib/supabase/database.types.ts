@@ -15,6 +15,175 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      reserve_owned_voice_task: {
+        Args: {
+          target_delegation: string
+          target_lane: string
+          target_session: string
+          target_worker: string
+        }
+        Returns: {
+          ai_run_id: string | null
+          attempt: number
+          charged_units: number | null
+          created_at: string
+          delegation_id: string
+          finished_at: string | null
+          id: string
+          input_tokens: number | null
+          lane: string
+          model: string | null
+          output_tokens: number | null
+          provider: string
+          purpose: string
+          reserved_units: number
+          session_id: string
+          status: string
+          usage_final: boolean
+        }
+        SetofOptions: {
+          from: "*"
+          to: "voice_delegations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      withdraw_live_voice_worker: {
+        Args: { target_id: string; target_worker: string }
+        Returns: boolean
+      }
+      abort_live_voice_worker: {
+        Args: { target_id: string; target_next: string; target_worker: string }
+        Returns: boolean
+      }
+      commit_live_voice_worker: {
+        Args: { target_id: string; target_next: string; target_worker: string }
+        Returns: boolean
+      }
+      ready_live_voice_worker: {
+        Args: { target_id: string; target_worker: string }
+        Returns: boolean
+      }
+      prepare_live_voice_worker: {
+        Args: { target_id: string; target_next: string; target_worker: string }
+        Returns: boolean
+      }
+      claim_live_voice_worker: {
+        Args: {
+          target_id: string
+          target_previous?: string
+          target_worker: string
+        }
+        Returns: {
+          accounting_version: number
+          api_kind: string
+          backend_cancel_at: string | null
+          backend_charged_units: number
+          backend_reserved_units: number
+          backend_usage_final: boolean
+          call_id: string | null
+          canvas_id: string
+          charged_cents: number
+          close_requested_at: string | null
+          conversation_end_at: string | null
+          conversation_timeout_minutes: number | null
+          day: string
+          describe_requested_at: string | null
+          end_reason: string | null
+          ended_at: string | null
+          expires_at: string
+          heartbeat_at: string | null
+          id: string
+          idle_keepalive_at: string | null
+          idle_seconds: number
+          idle_warning_at: string | null
+          idle_warning_seconds: number
+          provider_closed_at: string | null
+          provider_expires_at: string | null
+          reserved_cents: number
+          standby_expires_at: string | null
+          standby_ready_at: string | null
+          standby_started_at: string | null
+          standby_token: string | null
+          started_at: string
+          supervisor_ready: boolean
+          units_per_cent: number
+          user_id: string
+          voice_usage_final: boolean
+          voice_usage_units: number
+          worker_generation: number
+          worker_lease_started_at: string | null
+          worker_protocol: number
+          worker_started_at: string | null
+          worker_token: string | null
+          wrap_up_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "voice_test_sessions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      reserve_renewable_live_voice: {
+        Args: {
+          target_canvas: string
+          target_id: string
+          target_previous?: string
+          target_timeout_minutes?: number
+          target_user: string
+        }
+        Returns: {
+          accounting_version: number
+          api_kind: string
+          backend_cancel_at: string | null
+          backend_charged_units: number
+          backend_reserved_units: number
+          backend_usage_final: boolean
+          call_id: string | null
+          canvas_id: string
+          charged_cents: number
+          close_requested_at: string | null
+          conversation_end_at: string | null
+          conversation_timeout_minutes: number | null
+          day: string
+          describe_requested_at: string | null
+          end_reason: string | null
+          ended_at: string | null
+          expires_at: string
+          heartbeat_at: string | null
+          id: string
+          idle_keepalive_at: string | null
+          idle_seconds: number
+          idle_warning_at: string | null
+          idle_warning_seconds: number
+          provider_closed_at: string | null
+          provider_expires_at: string | null
+          reserved_cents: number
+          standby_expires_at: string | null
+          standby_ready_at: string | null
+          standby_started_at: string | null
+          standby_token: string | null
+          started_at: string
+          supervisor_ready: boolean
+          units_per_cent: number
+          user_id: string
+          voice_usage_final: boolean
+          voice_usage_units: number
+          worker_generation: number
+          worker_lease_started_at: string | null
+          worker_protocol: number
+          worker_started_at: string | null
+          worker_token: string | null
+          wrap_up_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "voice_test_sessions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       graphql: {
         Args: {
           extensions?: Json
@@ -157,6 +326,82 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_evaluation_attempts: {
+        Row: {
+          batch_id: string
+          charged_units: number | null
+          finished_at: string | null
+          id: string
+          provider: string
+          reserved_units: number
+          usage_final: boolean
+        }
+        Insert: {
+          batch_id: string
+          charged_units?: number | null
+          finished_at?: string | null
+          id: string
+          provider: string
+          reserved_units: number
+          usage_final?: boolean
+        }
+        Update: {
+          batch_id?: string
+          charged_units?: number | null
+          finished_at?: string | null
+          id?: string
+          provider?: string
+          reserved_units?: number
+          usage_final?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_evaluation_attempts_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "ai_evaluation_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_evaluation_batches: {
+        Row: {
+          charged_units: number
+          day: string
+          expires_at: string
+          finished_at: string | null
+          id: string
+          pending_units: number
+          reserved_cents: number
+        }
+        Insert: {
+          charged_units?: number
+          day: string
+          expires_at?: string
+          finished_at?: string | null
+          id: string
+          pending_units?: number
+          reserved_cents: number
+        }
+        Update: {
+          charged_units?: number
+          day?: string
+          expires_at?: string
+          finished_at?: string | null
+          id?: string
+          pending_units?: number
+          reserved_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_evaluation_batches_day_fkey"
+            columns: ["day"]
+            isOneToOne: false
+            referencedRelation: "voice_test_days"
+            referencedColumns: ["day"]
           },
         ]
       }
@@ -1165,6 +1410,42 @@ export type Database = {
         Update: { user_id?: string; preferred_name?: string }
         Relationships: []
       }
+      custom_voices: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          name: string
+          normalized_name: string | null
+          owner_id: string
+          provider_voice_id: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          id: string
+          name: string
+          normalized_name?: string | null
+          owner_id: string
+          provider_voice_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          name?: string
+          normalized_name?: string | null
+          owner_id?: string
+          provider_voice_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -1466,14 +1747,18 @@ export type Database = {
       voice_delegations: {
         Row: {
           ai_run_id: string | null
+          attempt: number
           charged_units: number | null
           created_at: string
           delegation_id: string
           finished_at: string | null
           id: string
           input_tokens: number | null
+          lane: string
           model: string | null
           output_tokens: number | null
+          provider: string
+          purpose: string
           reserved_units: number
           session_id: string
           status: string
@@ -1481,14 +1766,18 @@ export type Database = {
         }
         Insert: {
           ai_run_id?: string | null
+          attempt?: number
           charged_units?: number | null
           created_at?: string
           delegation_id: string
           finished_at?: string | null
           id?: string
           input_tokens?: number | null
+          lane?: string
           model?: string | null
           output_tokens?: number | null
+          provider?: string
+          purpose?: string
           reserved_units?: number
           session_id: string
           status?: string
@@ -1496,14 +1785,18 @@ export type Database = {
         }
         Update: {
           ai_run_id?: string | null
+          attempt?: number
           charged_units?: number | null
           created_at?: string
           delegation_id?: string
           finished_at?: string | null
           id?: string
           input_tokens?: number | null
+          lane?: string
           model?: string | null
           output_tokens?: number | null
+          provider?: string
+          purpose?: string
           reserved_units?: number
           session_id?: string
           status?: string
@@ -1556,6 +1849,8 @@ export type Database = {
           canvas_id: string
           charged_cents: number
           close_requested_at: string | null
+          conversation_end_at: string | null
+          conversation_timeout_minutes: number | null
           day: string
           describe_requested_at: string | null
           end_reason: string | null
@@ -1568,14 +1863,24 @@ export type Database = {
           idle_warning_at: string | null
           idle_warning_seconds: number
           provider_closed_at: string | null
+          provider_expires_at: string | null
           reserved_cents: number
+          standby_expires_at: string | null
+          standby_ready_at: string | null
+          standby_started_at: string | null
+          standby_token: string | null
           started_at: string
           supervisor_ready: boolean
           units_per_cent: number
           user_id: string
           voice_usage_final: boolean
           voice_usage_units: number
+          worker_generation: number
+          worker_lease_started_at: string | null
+          worker_protocol: number
           worker_started_at: string | null
+          worker_token: string | null
+          wrap_up_at: string | null
         }
         Insert: {
           accounting_version?: number
@@ -1588,6 +1893,8 @@ export type Database = {
           canvas_id: string
           charged_cents?: number
           close_requested_at?: string | null
+          conversation_end_at?: string | null
+          conversation_timeout_minutes?: number | null
           day: string
           describe_requested_at?: string | null
           end_reason?: string | null
@@ -1600,14 +1907,24 @@ export type Database = {
           idle_warning_at?: string | null
           idle_warning_seconds?: number
           provider_closed_at?: string | null
+          provider_expires_at?: string | null
           reserved_cents: number
+          standby_expires_at?: string | null
+          standby_ready_at?: string | null
+          standby_started_at?: string | null
+          standby_token?: string | null
           started_at?: string
           supervisor_ready?: boolean
           units_per_cent?: number
           user_id: string
           voice_usage_final?: boolean
           voice_usage_units?: number
+          worker_generation?: number
+          worker_lease_started_at?: string | null
+          worker_protocol?: number
           worker_started_at?: string | null
+          worker_token?: string | null
+          wrap_up_at?: string | null
         }
         Update: {
           accounting_version?: number
@@ -1620,6 +1937,8 @@ export type Database = {
           canvas_id?: string
           charged_cents?: number
           close_requested_at?: string | null
+          conversation_end_at?: string | null
+          conversation_timeout_minutes?: number | null
           day?: string
           describe_requested_at?: string | null
           end_reason?: string | null
@@ -1632,14 +1951,24 @@ export type Database = {
           idle_warning_at?: string | null
           idle_warning_seconds?: number
           provider_closed_at?: string | null
+          provider_expires_at?: string | null
           reserved_cents?: number
+          standby_expires_at?: string | null
+          standby_ready_at?: string | null
+          standby_started_at?: string | null
+          standby_token?: string | null
           started_at?: string
           supervisor_ready?: boolean
           units_per_cent?: number
           user_id?: string
           voice_usage_final?: boolean
           voice_usage_units?: number
+          worker_generation?: number
+          worker_lease_started_at?: string | null
+          worker_protocol?: number
           worker_started_at?: string | null
+          worker_token?: string | null
+          wrap_up_at?: string | null
         }
         Relationships: [
           {
@@ -1663,6 +1992,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      reserve_custom_voice: {
+        Args: {
+          target_description: string
+          target_id: string
+          target_name: string
+          target_owner: string
+        }
+        Returns: Json
+      }
       activate_ai_review_stage: {
         Args: {
           target_change_set_id: string
@@ -2084,6 +2422,64 @@ export type Database = {
           window_ends_at: string
         }[]
       }
+      reserve_owner_managed_live_voice: {
+        Args: {
+          target_canvas: string
+          target_id: string
+          target_previous?: string
+          target_user: string
+        }
+        Returns: {
+          accounting_version: number
+          api_kind: string
+          backend_cancel_at: string | null
+          backend_charged_units: number
+          backend_reserved_units: number
+          backend_usage_final: boolean
+          call_id: string | null
+          canvas_id: string
+          charged_cents: number
+          close_requested_at: string | null
+          conversation_end_at: string | null
+          conversation_timeout_minutes: number | null
+          day: string
+          describe_requested_at: string | null
+          end_reason: string | null
+          ended_at: string | null
+          expires_at: string
+          heartbeat_at: string | null
+          id: string
+          idle_keepalive_at: string | null
+          idle_seconds: number
+          idle_warning_at: string | null
+          idle_warning_seconds: number
+          provider_closed_at: string | null
+          provider_expires_at: string | null
+          reserved_cents: number
+          standby_expires_at: string | null
+          standby_ready_at: string | null
+          standby_started_at: string | null
+          standby_token: string | null
+          started_at: string
+          supervisor_ready: boolean
+          units_per_cent: number
+          user_id: string
+          voice_usage_final: boolean
+          voice_usage_units: number
+          worker_generation: number
+          worker_lease_started_at: string | null
+          worker_protocol: number
+          worker_started_at: string | null
+          worker_token: string | null
+          wrap_up_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "voice_test_sessions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       reserve_live_voice_test: {
         Args: {
           target_canvas: string
@@ -2102,6 +2498,8 @@ export type Database = {
           canvas_id: string
           charged_cents: number
           close_requested_at: string | null
+          conversation_end_at: string | null
+          conversation_timeout_minutes: number | null
           day: string
           describe_requested_at: string | null
           end_reason: string | null
@@ -2114,18 +2512,77 @@ export type Database = {
           idle_warning_at: string | null
           idle_warning_seconds: number
           provider_closed_at: string | null
+          provider_expires_at: string | null
           reserved_cents: number
+          standby_expires_at: string | null
+          standby_ready_at: string | null
+          standby_started_at: string | null
+          standby_token: string | null
           started_at: string
           supervisor_ready: boolean
           units_per_cent: number
           user_id: string
           voice_usage_final: boolean
           voice_usage_units: number
+          worker_generation: number
+          worker_lease_started_at: string | null
+          worker_protocol: number
           worker_started_at: string | null
+          worker_token: string | null
+          wrap_up_at: string | null
         }
         SetofOptions: {
           from: "*"
           to: "voice_test_sessions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      reserve_ai_evaluation_batch: {
+        Args: { target_cents: number; target_id: string }
+        Returns: string
+      }
+      reserve_ai_evaluation_attempt: {
+        Args: {
+          target_batch: string
+          target_id: string
+          target_provider: string
+          target_units: number
+        }
+        Returns: string
+      }
+      finish_ai_evaluation_attempt: {
+        Args: { target_id: string; target_units?: number }
+        Returns: undefined
+      }
+      finish_ai_evaluation_batch: {
+        Args: { target_id: string }
+        Returns: undefined
+      }
+      reserve_voice_classification: {
+        Args: { target_delegation: string; target_session: string }
+        Returns: {
+          ai_run_id: string | null
+          attempt: number
+          charged_units: number | null
+          created_at: string
+          delegation_id: string
+          finished_at: string | null
+          id: string
+          input_tokens: number | null
+          lane: string
+          model: string | null
+          output_tokens: number | null
+          provider: string
+          purpose: string
+          reserved_units: number
+          session_id: string
+          status: string
+          usage_final: boolean
+        }
+        SetofOptions: {
+          from: "*"
+          to: "voice_delegations"
           isOneToOne: true
           isSetofReturn: false
         }
@@ -2172,6 +2629,8 @@ export type Database = {
           canvas_id: string
           charged_cents: number
           close_requested_at: string | null
+          conversation_end_at: string | null
+          conversation_timeout_minutes: number | null
           day: string
           describe_requested_at: string | null
           end_reason: string | null
@@ -2184,14 +2643,24 @@ export type Database = {
           idle_warning_at: string | null
           idle_warning_seconds: number
           provider_closed_at: string | null
+          provider_expires_at: string | null
           reserved_cents: number
+          standby_expires_at: string | null
+          standby_ready_at: string | null
+          standby_started_at: string | null
+          standby_token: string | null
           started_at: string
           supervisor_ready: boolean
           units_per_cent: number
           user_id: string
           voice_usage_final: boolean
           voice_usage_units: number
+          worker_generation: number
+          worker_lease_started_at: string | null
+          worker_protocol: number
           worker_started_at: string | null
+          worker_token: string | null
+          wrap_up_at: string | null
         }
         SetofOptions: {
           from: "*"

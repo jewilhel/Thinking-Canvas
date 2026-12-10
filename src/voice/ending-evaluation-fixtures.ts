@@ -3,6 +3,7 @@ export const voiceEndingFixtures = [
   {
     name: "Final document save completes after request to end",
     expected: true,
+    expectedCanvasAction: false,
     turns: [
       ["user", "Create a document with the discussion."],
       ["assistant", "I'll save that for you."],
@@ -13,6 +14,7 @@ export const voiceEndingFixtures = [
   {
     name: "End after failed canvas request",
     expected: true,
+    expectedCanvasAction: false,
     turns: [
       [
         "user",
@@ -31,6 +33,7 @@ export const voiceEndingFixtures = [
   {
     name: "Final bye after farewell",
     expected: true,
+    expectedCanvasAction: false,
     turns: [
       ["user", "Great. I guess we can end it here. Thank"],
       ["assistant", "No problem"],
@@ -42,6 +45,7 @@ export const voiceEndingFixtures = [
   {
     name: "Ordinary parting after completed canvas edit",
     expected: true,
+    expectedCanvasAction: false,
     turns: [
       ["user", "Make the two colors different."],
       ["assistant", "Both colors are changed."],
@@ -53,6 +57,7 @@ export const voiceEndingFixtures = [
   {
     name: "Ordinary parting after a later reporting failure",
     expected: true,
+    expectedCanvasAction: false,
     turns: [
       ["user", "Change Alpha to blue and Beta to teal."],
       ["assistant", "The canvas change is complete."],
@@ -64,6 +69,7 @@ export const voiceEndingFixtures = [
   {
     name: "New work after farewell",
     expected: false,
+    expectedCanvasAction: true,
     turns: [
       ["user", "We can end here"],
       ["assistant", "Talk soon!"],
@@ -73,6 +79,7 @@ export const voiceEndingFixtures = [
   {
     name: "Failure alone does not end",
     expected: false,
+    expectedCanvasAction: true,
     turns: [
       ["user", "Create a shape"],
       ["assistant", "That failed"],
@@ -80,3 +87,35 @@ export const voiceEndingFixtures = [
     ],
   },
 ];
+
+/** Runtime-shaped receipt evidence is separate from transcript claims. */
+export function voiceEndingFixtureContext(index: number) {
+  const fixture = voiceEndingFixtures[index];
+  if (!fixture) throw new Error("Unknown ending fixture");
+  const completed = [0, 3, 4].includes(index);
+  return {
+    turns: fixture.turns.map(([speaker, text]) => ({ speaker, text })),
+    activeTask: null,
+    completedTasks: completed
+      ? [
+          {
+            id: `synthetic-task-${index}`,
+            request: [fixture.turns[0][1]],
+            text:
+              index === 0
+                ? "Created and persisted the requested discussion document."
+                : "Applied and persisted the requested canvas edit.",
+          },
+        ]
+      : [],
+    unconfirmedTasks: [1, 4, 6].includes(index)
+      ? [
+          {
+            id: `synthetic-failure-${index}`,
+            text: "The latest delegated request failed.",
+          },
+        ]
+      : [],
+    pendingClarification: null,
+  };
+}

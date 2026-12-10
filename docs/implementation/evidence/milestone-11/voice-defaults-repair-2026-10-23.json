@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-23",
+  "authorization": "Owner directly requested exact neutral prompts outside Personas; preserve Goodbye",
+  "cause": "Legacy saved account fallback contained meal-coaching script; one non-Personas override copied it",
+  "source_defaults_already_correct": true,
+  "target_project": "thinking-canvas-preview",
+  "affected_account_rows": 1,
+  "personas_entire_settings_unchanged": true,
+  "other_account_default_fields_unchanged": true,
+  "other_canvas_fields_unchanged": true,
+  "exact_greeting_verified": true,
+  "exact_instructions_verified": true,
+  "affected_canvas_ui_verified": true,
+  "canvas_sync_sequence": 23,
+  "source_or_schema_changed": false,
+  "deploy_changed": false,
+  "microphone_started": false,
+  "screenshot": "corrected-voice-defaults-2026-10-23.png"
+}

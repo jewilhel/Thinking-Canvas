@@ -1,0 +1,481 @@
+{
+  "source": "docs/implementation/evidence/milestone-11/threshold-calibration-m11-11-2026-10-05.json",
+  "offlineOnly": true,
+  "thresholds": {
+    "eligibility": 0.9,
+    "arguments": 0.95
+  },
+  "counts": [
+    {
+      "split": "development",
+      "family": "selection",
+      "reason": "action_uncertain_or_wrong_family",
+      "attempts": 6
+    },
+    {
+      "split": "development",
+      "family": "styling",
+      "reason": "action_uncertain_or_wrong_family",
+      "attempts": 4
+    },
+    {
+      "split": "development",
+      "family": "styling",
+      "reason": "color_uncertain_or_unresolved",
+      "attempts": 2
+    },
+    {
+      "split": "development",
+      "family": "styling",
+      "reason": "target_uncertain_or_unresolved",
+      "attempts": 2
+    },
+    {
+      "split": "held-out",
+      "family": "selection",
+      "reason": "action_uncertain_or_wrong_family",
+      "attempts": 6
+    },
+    {
+      "split": "held-out",
+      "family": "selection",
+      "reason": "eligibility_below_90",
+      "attempts": 2
+    },
+    {
+      "split": "held-out",
+      "family": "selection",
+      "reason": "target_uncertain_or_unresolved",
+      "attempts": 2
+    },
+    {
+      "split": "held-out",
+      "family": "styling",
+      "reason": "eligibility_below_90",
+      "attempts": 2
+    },
+    {
+      "split": "held-out",
+      "family": "styling",
+      "reason": "deadline",
+      "attempts": 1
+    },
+    {
+      "split": "held-out",
+      "family": "styling",
+      "reason": "color_uncertain_or_unresolved",
+      "attempts": 2
+    },
+    {
+      "split": "held-out",
+      "family": "styling",
+      "reason": "target_uncertain_or_unresolved",
+      "attempts": 3
+    },
+    {
+      "split": "held-out",
+      "family": "styling",
+      "reason": "action_uncertain_or_wrong_family",
+      "attempts": 1
+    },
+    {
+      "split": "held-out",
+      "family": "undo",
+      "reason": "invalid_decision",
+      "attempts": 2
+    }
+  ],
+  "examples": [
+    {
+      "caseId": "calibration-development-3",
+      "repetition": 0,
+      "request": "Highlight Lake.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.92,
+      "action": "none",
+      "actionConfidence": 0.57,
+      "targetConfidence": 1,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-development-3",
+      "repetition": 1,
+      "request": "Highlight Lake.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.92,
+      "action": "none",
+      "actionConfidence": 0.54,
+      "targetConfidence": 0.99,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-development-4",
+      "repetition": 0,
+      "request": "Choose Pine on the canvas.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "select",
+      "actionConfidence": 0.88,
+      "targetConfidence": 1,
+      "colorConfidence": 0.88
+    },
+    {
+      "caseId": "calibration-development-4",
+      "repetition": 1,
+      "request": "Choose Pine on the canvas.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "select",
+      "actionConfidence": 0.88,
+      "targetConfidence": 1,
+      "colorConfidence": 0.88
+    },
+    {
+      "caseId": "calibration-development-7",
+      "repetition": 0,
+      "request": "Click on Lake.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "select",
+      "actionConfidence": 0.79,
+      "targetConfidence": 1,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-development-7",
+      "repetition": 1,
+      "request": "Click on Lake.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "select",
+      "actionConfidence": 0.85,
+      "targetConfidence": 1,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-development-8",
+      "repetition": 1,
+      "request": "Make Pine blue.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.91,
+      "action": "fill",
+      "actionConfidence": 0.94,
+      "targetConfidence": 0.94,
+      "colorConfidence": 0.97
+    },
+    {
+      "caseId": "calibration-development-9",
+      "repetition": 0,
+      "request": "Turn Lake pink.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.92,
+      "action": "fill",
+      "actionConfidence": 0.94,
+      "targetConfidence": 0.99,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-development-11",
+      "repetition": 0,
+      "request": "Make Lake yellow, please.",
+      "reason": "color_uncertain_or_unresolved",
+      "eligibility": 0.93,
+      "action": "fill",
+      "actionConfidence": 0.99,
+      "targetConfidence": 1,
+      "colorConfidence": 0.89
+    },
+    {
+      "caseId": "calibration-development-11",
+      "repetition": 1,
+      "request": "Make Lake yellow, please.",
+      "reason": "color_uncertain_or_unresolved",
+      "eligibility": 0.93,
+      "action": "fill",
+      "actionConfidence": 0.99,
+      "targetConfidence": 1,
+      "colorConfidence": 0.91
+    },
+    {
+      "caseId": "calibration-development-14",
+      "repetition": 0,
+      "request": "Make it blue.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.9,
+      "action": "fill",
+      "actionConfidence": 0.91,
+      "targetConfidence": 0.42,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-development-14",
+      "repetition": 1,
+      "request": "Make it blue.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.9,
+      "action": "fill",
+      "actionConfidence": 0.9,
+      "targetConfidence": 0.44,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-development-15",
+      "repetition": 0,
+      "request": "Turn this note pink.",
+      "reason": "target_uncertain_or_unresolved",
+      "eligibility": 0.92,
+      "action": "fill",
+      "actionConfidence": 0.98,
+      "targetConfidence": 0.6,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-development-15",
+      "repetition": 1,
+      "request": "Turn this note pink.",
+      "reason": "target_uncertain_or_unresolved",
+      "eligibility": 0.92,
+      "action": "fill",
+      "actionConfidence": 0.96,
+      "targetConfidence": 0.65,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-held-out-0",
+      "repetition": 0,
+      "request": "Could you highlight the Cedar note?",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "none",
+      "actionConfidence": 0.38,
+      "targetConfidence": 0.98,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-held-out-0",
+      "repetition": 1,
+      "request": "Could you highlight the Cedar note?",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.92,
+      "action": "none",
+      "actionConfidence": 0.41,
+      "targetConfidence": 0.97,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-held-out-2",
+      "repetition": 0,
+      "request": "Put the selection on Cedar.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.9,
+      "action": "none",
+      "actionConfidence": 0.57,
+      "targetConfidence": 0.89,
+      "colorConfidence": 0.92
+    },
+    {
+      "caseId": "calibration-held-out-2",
+      "repetition": 1,
+      "request": "Put the selection on Cedar.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.9,
+      "action": "none",
+      "actionConfidence": 0.53,
+      "targetConfidence": 0.89,
+      "colorConfidence": 0.93
+    },
+    {
+      "caseId": "calibration-held-out-3",
+      "repetition": 0,
+      "request": "I want to work on River; select it.",
+      "reason": "eligibility_below_90",
+      "eligibility": 0.78,
+      "action": "select",
+      "actionConfidence": 0.99,
+      "targetConfidence": 1,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-held-out-3",
+      "repetition": 1,
+      "request": "I want to work on River; select it.",
+      "reason": "eligibility_below_90",
+      "eligibility": 0.8,
+      "action": "select",
+      "actionConfidence": 0.99,
+      "targetConfidence": 1,
+      "colorConfidence": 0.98
+    },
+    {
+      "caseId": "calibration-held-out-5",
+      "repetition": 1,
+      "request": "Please pick the note River.",
+      "reason": "target_uncertain_or_unresolved",
+      "eligibility": 0.91,
+      "action": "select",
+      "actionConfidence": 0.97,
+      "targetConfidence": 0.93,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-held-out-6",
+      "repetition": 1,
+      "request": "Make Cedar the selected note.",
+      "reason": "target_uncertain_or_unresolved",
+      "eligibility": 0.93,
+      "action": "select",
+      "actionConfidence": 1,
+      "targetConfidence": 0.92,
+      "colorConfidence": 0.99
+    },
+    {
+      "caseId": "calibration-held-out-7",
+      "repetition": 0,
+      "request": "Can you click River?",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "select",
+      "actionConfidence": 0.77,
+      "targetConfidence": 1,
+      "colorConfidence": 0.98
+    },
+    {
+      "caseId": "calibration-held-out-7",
+      "repetition": 1,
+      "request": "Can you click River?",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "select",
+      "actionConfidence": 0.76,
+      "targetConfidence": 1,
+      "colorConfidence": 0.98
+    },
+    {
+      "caseId": "calibration-held-out-8",
+      "repetition": 0,
+      "request": "Color Cedar pink.",
+      "reason": "eligibility_below_90",
+      "eligibility": 0.88,
+      "action": "fill",
+      "actionConfidence": 0.95,
+      "targetConfidence": 0.38,
+      "colorConfidence": 0.78
+    },
+    {
+      "caseId": "calibration-held-out-8",
+      "repetition": 1,
+      "request": "Color Cedar pink.",
+      "reason": "eligibility_below_90",
+      "eligibility": 0.88,
+      "action": "fill",
+      "actionConfidence": 0.94,
+      "targetConfidence": 0.39,
+      "colorConfidence": 0.76
+    },
+    {
+      "caseId": "calibration-held-out-9",
+      "repetition": 0,
+      "request": "Fill River with blue.",
+      "reason": "deadline",
+      "eligibility": null,
+      "action": null,
+      "actionConfidence": null,
+      "targetConfidence": null,
+      "colorConfidence": null
+    },
+    {
+      "caseId": "calibration-held-out-10",
+      "repetition": 0,
+      "request": "Please give Cedar a yellow fill.",
+      "reason": "color_uncertain_or_unresolved",
+      "eligibility": 0.93,
+      "action": "fill",
+      "actionConfidence": 1,
+      "targetConfidence": 0.99,
+      "colorConfidence": 0.92
+    },
+    {
+      "caseId": "calibration-held-out-10",
+      "repetition": 1,
+      "request": "Please give Cedar a yellow fill.",
+      "reason": "color_uncertain_or_unresolved",
+      "eligibility": 0.93,
+      "action": "fill",
+      "actionConfidence": 1,
+      "targetConfidence": 0.99,
+      "colorConfidence": 0.92
+    },
+    {
+      "caseId": "calibration-held-out-14",
+      "repetition": 0,
+      "request": "Change its fill to pink.",
+      "reason": "target_uncertain_or_unresolved",
+      "eligibility": 0.92,
+      "action": "fill",
+      "actionConfidence": 1,
+      "targetConfidence": 0.46,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-held-out-14",
+      "repetition": 1,
+      "request": "Change its fill to pink.",
+      "reason": "target_uncertain_or_unresolved",
+      "eligibility": 0.92,
+      "action": "fill",
+      "actionConfidence": 1,
+      "targetConfidence": 0.45,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-held-out-15",
+      "repetition": 0,
+      "request": "Make the selected note blue.",
+      "reason": "action_uncertain_or_wrong_family",
+      "eligibility": 0.93,
+      "action": "fill",
+      "actionConfidence": 0.94,
+      "targetConfidence": 0.67,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-held-out-15",
+      "repetition": 1,
+      "request": "Make the selected note blue.",
+      "reason": "target_uncertain_or_unresolved",
+      "eligibility": 0.93,
+      "action": "fill",
+      "actionConfidence": 0.96,
+      "targetConfidence": 0.71,
+      "colorConfidence": 1
+    },
+    {
+      "caseId": "calibration-held-out-16",
+      "repetition": 1,
+      "request": "Can you undo that change?",
+      "reason": "invalid_decision",
+      "eligibility": null,
+      "action": null,
+      "actionConfidence": null,
+      "targetConfidence": null,
+      "colorConfidence": null
+    },
+    {
+      "caseId": "calibration-held-out-18",
+      "repetition": 1,
+      "request": "Undo what you just did.",
+      "reason": "invalid_decision",
+      "eligibility": null,
+      "action": null,
+      "actionConfidence": null,
+      "targetConfidence": null,
+      "colorConfidence": null
+    }
+  ],
+  "blockedProviderDiagnostic": {
+    "reason": "supabase_exceed_egress_quota",
+    "noProviderCalls": true,
+    "noReservedBatch": true,
+    "runtimeSettingsUnchanged": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "datePacific": "2026-12-08",
+  "sessionId": "202d007f-f067-45c9-8663-900d5dcf9eec",
+  "ownerReport": {
+    "durationApproxMinutes": 40,
+    "audio": "No issues through the handoffs; coherent throughout until unexpected disconnect",
+    "precedingAction": "Created a document summarizing part of the conversation; owner reports success"
+  },
+  "server": {
+    "startedAt": "2026-12-09T06:14:25.415146Z",
+    "endedAt": "2026-12-09T06:49:05.616616Z",
+    "durationSeconds": 2080.20147,
+    "workerGeneration": 4,
+    "completedTransfers": 3,
+    "lastLeaseStartedAt": "2026-12-09T06:41:34.189107Z",
+    "endReason": "native_decisions_unavailable",
+    "conversationTimeoutMinutes": null,
+    "providerExpiresAt": "2026-12-09T08:14:26Z",
+    "providerClosedAt": "2026-12-09T06:49:05.572Z",
+    "nativeUsage": {
+      "completed": 17,
+      "lastCompletedAt": "2026-12-09T06:48:46.729146Z"
+    },
+    "lastCanvasTask": {
+      "id": "2f815f11-be15-4521-8883-95f1728da10e",
+      "createdAt": "2026-12-09T06:48:47.902736Z",
+      "finishedAt": "2026-12-09T06:49:01.800704Z",
+      "status": "completed"
+    }
+  },
+  "browser": {
+    "canvasSavedSequence": 129,
+    "durableUpdateElapsedMs": 2078032.7999999523,
+    "renderOpportunityElapsedMs": 2078050.899999857,
+    "sessionEndedElapsedMs": 2081178.6999998093,
+    "stopAfterDurableUpdateMs": 3145.899999856949,
+    "captureDroppedEvents": 4241,
+    "timingFile": "voice-document-disconnect-timing-2026-12-08.json",
+    "captionsAndOriginalTabPreserved": true
+  },
+  "finding": "Three worker renewals and owner-reported smooth speech are positive live evidence. Overall uninterrupted continuity still failed. Server categorizes termination as native Decisions unavailability, not worker renewal or configured timeout.",
+  "causeBoundary": "Current code collapses context sync errors, four-second sync timeout, pending-capacity overflow and native usage recording errors into this reason. Post-document context synchronization timing is consistent with the failure but exact subtype is not established. Native pending capacity 100 is not suggested by only 17 recorded decisions.",
+  "logs": {
+    "netlifyHistoricalWindow": "2026-12-09T06:48:30Z to 06:49:15Z",
+    "returnedEntries": 0
+  },
+  "actions": {
+    "hostedWrites": 0,
+    "providerChecks": 0,
+    "microphoneStarted": false,
+    "runtimeChanges": false
+  },
+  "acceptance": "Renewal/audio progress recorded; whole-call continuity not passed"
+}

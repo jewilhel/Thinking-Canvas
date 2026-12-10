@@ -1,0 +1,61 @@
+{
+  "datePacific": "2026-10-23",
+  "previewDeployAtFailure": "6adba59cdcbd957413a3c08a",
+  "sessionId": "4de1bfd1-6fc3-47dd-b31b-95cd6fe1ae95",
+  "startedAt": "2026-10-23T18:23:55.269769Z",
+  "endedAt": "2026-10-23T18:56:38.628568Z",
+  "durationSeconds": 1963.359,
+  "workerGeneration": 3,
+  "completedTransfers": 2,
+  "lastLeaseStartedAt": "2026-10-23T18:42:07.700750Z",
+  "lastHeartbeatAt": "2026-10-23T18:55:59.057Z",
+  "replacementInvocationsUtc": [
+    "18:51:01.244",
+    "18:51:09.563",
+    "18:51:18.991"
+  ],
+  "endReason": "hangup_confirmed_usage_unconfirmed",
+  "providerClosedAt": null,
+  "providerExpiresAt": "2026-10-23T20:23:55Z",
+  "acceptance": "failed overall despite exceeding twenty-five minutes",
+  "ownerReport": "Long conversation exceeded 25 minutes then suddenly stopped with background connection could not be renewed.",
+  "reproduction": {
+    "syntheticOnly": true,
+    "exampleFragmentsPerTranscript": 3000,
+    "exampleCharacters": 15000,
+    "duplicatedTranscriptPlaintextBytes": 772676,
+    "approximateCompressedBase64Bytes": 230212,
+    "priorPlaintextLimitBytes": 1000000,
+    "priorCiphertextBase64LimitBytes": 190000,
+    "finding": "Valid retained captions can exceed the old checkpoint envelope limits. Two copies of 3000 normal UUID-caption fragments exceed the ciphertext limit; 5000 exceed plaintext too. Actual failed-call checkpoint size was not recorded, so this is a source reproduction consistent with the failure pattern, not a proven reconstruction."
+  },
+  "correction": {
+    "plaintextBoundBytes": 16000000,
+    "ciphertextBase64BoundBytes": 2000000,
+    "chunkBase64Characters": 120000,
+    "maxChunks": 17,
+    "preserves": [
+      "Existing AES-GCM session/recipient/source/boundary/age binding",
+      "Whole-envelope authenticated receipt before ownership CAS",
+      "Existing bounded volatile-only transfer; no database checkpoint persistence",
+      "Legacy small single-message checkpoint compatibility",
+      "Normal nine-minute worker cadence"
+    ]
+  },
+  "verification": {
+    "focusedPassed": 14,
+    "fullSuite": "pending",
+    "actualListening": "pending",
+    "fullSuitePassed": 873,
+    "skipped": 11,
+    "typecheck": "passed",
+    "changedCodeLint": "passed",
+    "formatDiff": "passed",
+    "deployBuild": "passed",
+    "productionDeployUnchanged": "6aba0c619ea4800008a55579",
+    "renewalSeconds": 540,
+    "browser": "Fresh Codex internal preview tab loaded Saved and Voice off; original tabs and captions preserved."
+  },
+  "correctionDeploy": "6adbaf4b7282e130d36ee3a2",
+  "correctionBuildRef": "m11-e56-chunked-worker-checkpoints-m11-20f-2026-10-23"
+}

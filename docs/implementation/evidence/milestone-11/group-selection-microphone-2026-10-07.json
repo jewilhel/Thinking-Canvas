@@ -1,0 +1,47 @@
+{
+  "sessionId": "b33c283b-ef5b-47ac-b71b-a41d3fff5b0b",
+  "participantReport": "Two-note make them blue and one undo worked fine",
+  "runs": [
+    {
+      "id": "d789e1af-4da8-471c-b883-16c8c5b5e95f",
+      "model": "jev-1.13.0",
+      "latency_ms": 427,
+      "status": "completed",
+      "error_code": null,
+      "tool_name": "stage_canvas_changes",
+      "outcome": "succeeded",
+      "affected_object_ids": [
+        "f33c9292-44d1-4753-8c57-c136776c7f5e",
+        "f7e6271b-b43a-4ded-aa11-057f309db422"
+      ],
+      "change_set_id": "f2ec6b65-0529-4b24-98b2-ded480de4d1a"
+    },
+    {
+      "id": "f5ba1005-428a-4f99-b743-ad09c358011e",
+      "model": "jev-1.13.0",
+      "latency_ms": 240,
+      "status": "completed",
+      "error_code": null,
+      "tool_name": null,
+      "outcome": null,
+      "affected_object_ids": null,
+      "change_set_id": null
+    }
+  ],
+  "transaction": [
+    {
+      "id": "f2ec6b65-0529-4b24-98b2-ded480de4d1a",
+      "status": "complete",
+      "activation_sequence": 60,
+      "transaction_undo_sequence": 61,
+      "transaction_undo_conflicts": [],
+      "transaction_undone_at": "2026-10-08 05:43:47.564166+00"
+    }
+  ],
+  "sessionEndReason": "conversation_finished",
+  "acceptance": "Passed in this participant trial",
+  "limits": [
+    "Provider latency is not command-to-render latency",
+    "No general provider qualification or milestone closure"
+  ]
+}

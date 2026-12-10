@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "localSessionId": "87e5c68f-b3d4-4a9b-b8b1-d08f5880c7dc",
+  "serverSessionId": "e1bce17f-69dd-4ca0-917a-aa9db4fb7833",
+  "clock": "browser_monotonic",
+  "limits": [
+    "Caption arrival is a speech-end proxy, not acoustic utterance end.",
+    "Provider end_ms uses a separate clock; do not subtract it from browser timings.",
+    "Render opportunity is after React commit and two animation frames, not proof of painted pixels.",
+    "Canonical sequence events may include human or other participant edits; correlate with server transactions before attributing.",
+    "Navigation has no durable canvas update and is measured separately."
+  ],
+  "dropped": 0,
+  "events": [
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 12487.299999982119,
+      "providerEndMs": 7400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 12655.40000000596,
+      "providerEndMs": 7600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 13258,
+      "providerEndMs": 8200
+    },
+    {
+      "phase": "durable_sequence_applied",
+      "elapsedMs": 19272.59999999404,
+      "sequence": 64
+    },
+    {
+      "phase": "render_opportunity",
+      "elapsedMs": 19287,
+      "sequence": 64
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 23446.40000000596,
+      "providerEndMs": 18600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 23882.5,
+      "providerEndMs": 19000
+    },
+    {
+      "phase": "durable_sequence_applied",
+      "elapsedMs": 28300.29999998212,
+      "sequence": 65
+    },
+    {
+      "phase": "render_opportunity",
+      "elapsedMs": 28320.40000000596,
+      "sequence": 65
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 32270.5,
+      "providerEndMs": 27600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 32611.09999999404,
+      "providerEndMs": 28000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 33033.5,
+      "providerEndMs": 28400
+    },
+    {
+      "phase": "session_ended",
+      "elapsedMs": 47581
+    }
+  ]
+}

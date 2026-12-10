@@ -1,0 +1,39 @@
+{
+  "sessionId": "f60fd179-ee10-47ec-aa23-a614e9918dd9",
+  "date": "2026-10-08",
+  "deployId": "6ac748f9402f66147d134666",
+  "ownerFeedback": "That was better",
+  "actions": [
+    {
+      "action": "blue",
+      "model": "jev-1.13.0",
+      "providerMs": 285,
+      "origin": "native delegation",
+      "serverTaskWallMs": 3596.503,
+      "lastCaptionToAcknowledgmentCaptionMs": 1071.5,
+      "lastCaptionToAppliedMs": 6456.9,
+      "sequence": 72
+    },
+    {
+      "action": "undo",
+      "model": "jev-1.13.0",
+      "providerMs": 232,
+      "origin": "native delegation",
+      "serverTaskWallMs": 3530.052,
+      "lastCaptionToAcknowledgmentCaptionMs": 1083.9,
+      "lastCaptionToAppliedMs": 6005.9,
+      "sequence": 73
+    }
+  ],
+  "endReason": "conversation_finished",
+  "limitations": [
+    "Caption arrivals are proxies, not acoustic speech end or speaker playback",
+    "Exact handoff_received and output audio overlap unavailable: exact-window supervisor log query returned no timing rows; do not infer event absence",
+    "Native source established by saved delegation identities, provider by associated ai_runs rather than task model metadata",
+    "Single trial, not controlled latency improvement or broad qualification"
+  ],
+  "narrationObservation": "Okay acknowledged blue; Undoing it now acknowledged undo; extra Done and rollback narration occurred after visible results despite silent success policy. Owner perceived improvement, but narration compliance is not fully passed.",
+  "noCodeOrDeployChange": true,
+  "next": "Recover complete supervisor timing to isolate handoff from admission/persistence overhead; preserve extra narration as open issue",
+  "closure": "unapproved; deferred key rotation due before closeout"
+}

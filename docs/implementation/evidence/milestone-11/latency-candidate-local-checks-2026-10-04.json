@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "date": "2026-10-04",
+  "scope": "Local approved latency and narration candidate; uncommitted workspace",
+  "sourceFiles": {
+    "src/ai/executable-tool-calls.ts": "9485f2d2813b573fb325076624bf7e83e4c3c2b6f338aba6e6dedf6413c6fc6b",
+    "src/ai/jev-adapter.ts": "ec7b39afd3af582f48f9d2cee84223a9aea36bddd9636e3b9369ff0a65ca0a09",
+    "src/ai/jev-primary-gateway.ts": "76aa2406dab07668814e6ee7778098d8cf50dce3af3f3ca7399d1fdc4a5ad150",
+    "src/ai/primary-ai-gateway.ts": "c5b2f2620a25e5a4d9b62b86febcd536e57578f7a37d22bbe83572d5e6e8ff27",
+    "src/ai/openai-primary-ai-gateway.ts": "43f4a1970675714b3cefd791c3c21f94664010122bc878ece6749c7021fb84ba",
+    "src/ai/collaborator-run-service.ts": "c1579e7598c36cc0065576888f586700a10beb3bd2089f6bf9fe137c92a6a85c",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "1180f6bf1e35d3cb483aebf70c5bfb5a484e069d6d856e934011d4609502cf7f",
+    "src/voice/live-delegation-contract.ts": "875fb55d30aceedc0864be6891cd6346e57bacf60f997acb5da70b887a5aecfe",
+    "src/voice/live-delegation-owner.ts": "d25d0d149faaba9da255f8d114ec62f5ba1642088f2155824380ce95a8b91e4a",
+    "src/voice/live-protocol.ts": "94f819f93c4575874b1b82b5f1b8a81a0986d599a511bfe2c6eca55de1e3e5d3",
+    "src/voice/live-supervisor.ts": "08d5df5d9ef55feff94035ebe58954b47cc0f6eb95afd4cacb7d4522a637cf64"
+  },
+  "checks": {
+    "fullUnitSuite": {
+      "passed": 672,
+      "skipped": 11
+    },
+    "finalAffectedSuite": {
+      "passed": 95,
+      "filesPassed": 6
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "gitDiffWhitespace": "passed"
+  },
+  "deployed": false,
+  "microphoneVerified": false,
+  "providerAdopted": false,
+  "limitations": [
+    "No measured end-to-end latency or rendered acknowledgment for this candidate.",
+    "Routing reasons are structured runtime logs; direct Jev model and returned usage are recorded with completed runs.",
+    "The one-second native handoff buffer is experimental under optimized execution; every later input fragment restarts its wait.",
+    "Ending-review and farewell quiet rules retain existing delays.",
+    "No production configuration or budget thresholds changed."
+  ]
+}

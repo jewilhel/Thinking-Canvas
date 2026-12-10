@@ -11,3 +11,6 @@ supabase/config.toml
 supabase/.temp
 public/phosphor-icons/catalog-v2.1.1.json
 .agents/skills/typesafe-ai/SKILL.md
+
+# Generated historical evaluation receipts retain their original bytes/checksums.
+docs/implementation/evidence/milestone-11/**/*.json

@@ -1,0 +1,80 @@
+{
+  "promptVersion": "m11-14",
+  "syntheticOnly": true,
+  "qualification": false,
+  "repetitions": 2,
+  "cases": [
+    {
+      "request": "Make it red.",
+      "style": {
+        "fill": "#f87171",
+        "outline": "#b91c1c"
+      },
+      "targets": ["00000000-0000-4000-8000-000000000006"]
+    },
+    {
+      "request": "Make it pale green.",
+      "style": {
+        "fill": "#dcfce7",
+        "outline": "#16a34a"
+      },
+      "targets": ["00000000-0000-4000-8000-000000000006"]
+    },
+    {
+      "request": "Turn that note blue.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      },
+      "targets": ["00000000-0000-4000-8000-000000000006"]
+    },
+    {
+      "request": "Make Beta blue.",
+      "style": {
+        "fill": "#38bdf8",
+        "outline": "#0369a1"
+      },
+      "targets": ["00000000-0000-4000-8000-000000000006"],
+      "targetIndex": 1
+    },
+    {
+      "request": "Make it red.",
+      "style": {
+        "fill": "#f87171",
+        "outline": "#b91c1c"
+      },
+      "targets": ["00000000-0000-4000-8000-000000000009"],
+      "targetIndex": 1
+    },
+    {
+      "request": "Make it blue.",
+      "style": null,
+      "targets": []
+    },
+    {
+      "request": "Make it blue.",
+      "style": null,
+      "targets": ["00000000-0000-4000-8000-000000000099"]
+    },
+    {
+      "request": "Make it blue.",
+      "style": null,
+      "targets": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "request": "Do not make it red.",
+      "style": null,
+      "targets": ["00000000-0000-4000-8000-000000000006"]
+    },
+    {
+      "request": "I am quoting 'make it red', not requesting a change.",
+      "style": null,
+      "targets": ["00000000-0000-4000-8000-000000000006"]
+    }
+  ],
+  "batchCapCents": 100,
+  "sourceSha256": "ecc6c15845b1191c4b3fb88408a49b17a13f98e52f004ea97d33a5e4202c797e"
+}

@@ -1,0 +1,35 @@
+{
+  "deployment": {
+    "id": "6ac483453eda8827d1df1ea6",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "buildRef": "m11-e56-verified-narration-2026-10-05",
+  "sourceSha256": {
+    "src/voice/live-protocol.ts": "abdd57813e23843aeab9917232f4a66c79441a55bdc96f39ab350a249502f3f5",
+    "src/voice/live-delegation-owner.ts": "b5824ae96e5f4fa4a7bbf62a3eebf8297854440e40872ffad8dd6ab2395ff812",
+    "src/ai/executable-tool-calls.ts": "e9f4a096e1ac56b9da914054e0c7035661fbd764db85775fb03ff19e518cd6a4",
+    "src/ai/executable-tool-calls.test.ts": "fbe76bd79428b64c37bde7988b0f1489eb984c75e88da086e12564fa4095a8f8"
+  },
+  "sourceState": "dirty local branch; no exact-head CI qualification",
+  "checks": {
+    "focusedTests": 54,
+    "typecheck": "pass",
+    "lint": "pass",
+    "deploymentBuild": "pass",
+    "whitespace": "pass"
+  },
+  "browser": {
+    "canvasLoaded": true,
+    "savedSequence": 33,
+    "voiceOff": true,
+    "microphoneStartedByAgent": false,
+    "screenshot": "verified-narration-preview-ready-2026-10-05.png"
+  },
+  "narrationAcceptance": "pending fresh microphone trial",
+  "thresholdsChanged": false,
+  "productionChanged": false
+}

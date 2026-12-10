@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-23",
+  "status": "Corrected readiness and dismissal paths deployed; owner accelerated continuity pending",
+  "session_id": "d75e5584-b178-4bb5-9832-1dc8bf189553",
+  "canvas_id": "343948b3-9097-47c6-a8de-b101f03fbfcb",
+  "started_at": "2026-10-23T07:37:36.136789Z",
+  "last_heartbeat": "2026-10-23T07:51:37.555Z",
+  "close_requested_at": "2026-10-23T07:51:40.452Z",
+  "generation": 1,
+  "standby_attempts_observed": 3,
+  "runtime_failure": "worker_standby_expired",
+  "ended_at_at_inspection": null,
+  "backend_reserved_units": 0,
+  "corrections": [
+    "Fresh matched sideband configuration acknowledgment for standby readiness",
+    "One worker failure banner per session",
+    "Bounded authenticated stale-session cleanup"
+  ],
+  "accelerated_preview_renewal_seconds": 60,
+  "normal_default_renewal_seconds": 540,
+  "focused_tests_passed": 23,
+  "new_agent_provider_sessions": 0,
+  "long_session_acceptance": false,
+  "original_captions_preserved": true,
+  "exact_original_readiness_failure_prerequisite": "not proven by sparse logs",
+  "preview_deploy": {
+    "id": "6adb148e77070eeedea147f1",
+    "state": "ready",
+    "site_id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "build_ref": "m11-e56-worker-probe-m11-20-2026-10-23",
+    "worker_renewal_seconds": 60,
+    "production_unchanged": true
+  },
+  "full_tests_passed": 863,
+  "skipped": 11,
+  "typecheck": true,
+  "changed_code_lint": true,
+  "build": true,
+  "browser": {
+    "new_tab": "13",
+    "original_caption_tab_preserved": "11",
+    "canvas_saved_sequence": 77,
+    "microphone_started": false
+  }
+}

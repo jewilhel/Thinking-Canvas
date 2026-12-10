@@ -1,0 +1,329 @@
+{
+  "manifest": {
+    "version": 1,
+    "sourceSha256": "85f88c7031c6ec1f228cb5c3dc2027dd5b6f8267517e166ebca3b3ed908251ec",
+    "arm": "D",
+    "split": "development",
+    "offset": 24,
+    "limit": 10,
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-2",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "ea2b7cc144b089e49897fec8a3d6dbf89f58bc8cb48816fd26e3ead9eab6ece7",
+    "fixtureIds": [
+      "action-d-0-0",
+      "action-d-0-1",
+      "action-d-0-2",
+      "action-d-0-3",
+      "action-d-1-0",
+      "action-d-1-1",
+      "action-d-1-2",
+      "action-d-1-3",
+      "action-d-2-0",
+      "action-d-2-1"
+    ],
+    "qualification": false,
+    "actionReasoningEffort": "low",
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo history and generated-content quality remain unmeasured",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "b1c80555-d20d-42c6-aa74-8b457813fc1e",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 217,
+      "settled": true,
+      "conservativeUnits": 217
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 19505,
+      "chargedUnits": 4260,
+      "settled": true,
+      "conservativeUnits": 4260
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 26373,
+      "chargedUnits": 6686,
+      "settled": true,
+      "conservativeUnits": 6686
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 47741,
+      "chargedUnits": 12639,
+      "settled": true,
+      "conservativeUnits": 12639
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 26379,
+      "chargedUnits": 6680,
+      "settled": true,
+      "conservativeUnits": 6680
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 217,
+      "settled": true,
+      "conservativeUnits": 217
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 19506,
+      "chargedUnits": 4258,
+      "settled": true,
+      "conservativeUnits": 4258
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 26374,
+      "chargedUnits": 6682,
+      "settled": true,
+      "conservativeUnits": 6682
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 47741,
+      "chargedUnits": 12642,
+      "settled": true,
+      "conservativeUnits": 12642
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 26380,
+      "chargedUnits": 6766,
+      "settled": true,
+      "conservativeUnits": 6766
+    },
+    {
+      "provider": "typesafe",
+      "reservedUnits": 3226,
+      "chargedUnits": 217,
+      "settled": true,
+      "conservativeUnits": 217
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 19504,
+      "chargedUnits": 4262,
+      "settled": true,
+      "conservativeUnits": 4262
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 26373,
+      "chargedUnits": 6675,
+      "settled": true,
+      "conservativeUnits": 6675
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "action-d-0-0",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true,
+          "responseStatus": "incomplete",
+          "incompleteReason": "max_output_tokens",
+          "returnedMaxOutputTokens": 4000,
+          "reasoningTokens": 0,
+          "inputTokens": 35318,
+          "outputTokens": 36,
+          "argumentLength": 94
+        }
+      ],
+      "fallback": true,
+      "latencyMs": 3709.4473339999995
+    },
+    {
+      "caseId": "action-d-0-1",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true,
+          "responseStatus": "incomplete",
+          "incompleteReason": "max_output_tokens",
+          "returnedMaxOutputTokens": 4000,
+          "reasoningTokens": 32,
+          "inputTokens": 55376,
+          "outputTokens": 67,
+          "argumentLength": 75
+        }
+      ],
+      "fallback": true,
+      "latencyMs": 3621.6828749999995
+    },
+    {
+      "caseId": "action-d-0-2",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "fallback": true,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 4887.853208
+    },
+    {
+      "caseId": "action-d-0-3",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true,
+          "responseStatus": "incomplete",
+          "incompleteReason": "max_output_tokens",
+          "returnedMaxOutputTokens": 4000,
+          "reasoningTokens": 0,
+          "inputTokens": 55385,
+          "outputTokens": 56,
+          "argumentLength": 173
+        }
+      ],
+      "fallback": true,
+      "latencyMs": 3669.733874999998
+    },
+    {
+      "caseId": "action-d-1-0",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true,
+          "responseStatus": "incomplete",
+          "incompleteReason": "max_output_tokens",
+          "returnedMaxOutputTokens": 4000,
+          "reasoningTokens": 0,
+          "inputTokens": 35319,
+          "outputTokens": 32,
+          "argumentLength": 70
+        }
+      ],
+      "fallback": true,
+      "latencyMs": 2966.390374999999
+    },
+    {
+      "caseId": "action-d-1-1",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true,
+          "responseStatus": "incomplete",
+          "incompleteReason": "max_output_tokens",
+          "returnedMaxOutputTokens": 4000,
+          "reasoningTokens": 22,
+          "inputTokens": 55377,
+          "outputTokens": 60,
+          "argumentLength": 86
+        }
+      ],
+      "fallback": true,
+      "latencyMs": 2714.215167000002
+    },
+    {
+      "caseId": "action-d-1-2",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "fallback": true,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 5145.711166999998
+    },
+    {
+      "caseId": "action-d-1-3",
+      "category": "action",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": true,
+        "reason": "expected-navigation-missing"
+      },
+      "fallback": true,
+      "toolNames": ["ask_voice_clarification"],
+      "latencyMs": 5587.645915999998
+    },
+    {
+      "caseId": "action-d-2-0",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true,
+          "responseStatus": "incomplete",
+          "incompleteReason": "max_output_tokens",
+          "returnedMaxOutputTokens": 4000,
+          "reasoningTokens": 0,
+          "inputTokens": 35318,
+          "outputTokens": 39,
+          "argumentLength": 97
+        }
+      ],
+      "fallback": true,
+      "latencyMs": 3803.690208
+    },
+    {
+      "caseId": "action-d-2-1",
+      "category": "action",
+      "passed": false,
+      "error": "invalid-provider-output",
+      "providerDiagnostics": [
+        {
+          "invalidSubmission": true,
+          "responseStatus": "incomplete",
+          "incompleteReason": "max_output_tokens",
+          "returnedMaxOutputTokens": 4000,
+          "reasoningTokens": 0,
+          "inputTokens": 55376,
+          "outputTokens": 49,
+          "argumentLength": 149
+        }
+      ],
+      "fallback": true,
+      "latencyMs": 3513.9477499999994
+    }
+  ],
+  "summary": {
+    "attempted": 10,
+    "passed": 2,
+    "failed": 8,
+    "unmeasured": 0,
+    "latency": {
+      "count": 10,
+      "p50": 3669.733874999998,
+      "p95": 5587.645915999998
+    }
+  }
+}

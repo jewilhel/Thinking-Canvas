@@ -1,0 +1,83 @@
+{
+  "version": 4,
+  "localSessionId": "a67d56f6-bb7d-4746-a7a2-8d2417f82e0b",
+  "serverSessionId": "88c34860-900a-481f-9271-ce60745614ec",
+  "clock": "browser_monotonic",
+  "limits": [
+    "Handoff arrival marks browser receipt of native delegation, not executor start; providerOffsetMs uses the separate provider timeline.",
+    "Caption arrival is a speech-end proxy, not acoustic utterance end.",
+    "Provider end_ms uses a separate clock; do not subtract it from browser timings.",
+    "Render opportunity is after React commit and two animation frames, not proof of painted pixels.",
+    "Canonical sequence events may include human or other participant edits; correlate with server transactions before attributing.",
+    "Navigation has no durable canvas update and is measured separately."
+  ],
+  "dropped": 0,
+  "events": [
+    {
+      "phase": "remote_audio_attached",
+      "elapsedMs": 3172.7000000476837
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 4216
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 4425.400000095367
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 4664.400000095367
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 4763.600000023842
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5187.300000071526
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5377.200000047684
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5609.400000095367
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5765.600000023842
+    },
+    {
+      "phase": "output_playback_started",
+      "elapsedMs": 5765.900000095367
+    },
+    {
+      "phase": "greeting_trigger_sent",
+      "elapsedMs": 5766
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 6862.600000023842
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 6965.600000023842
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 7150.100000023842
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 7844.300000071526
+    },
+    {
+      "phase": "session_ended",
+      "elapsedMs": 7910.900000095367
+    }
+  ],
+  "retention": "saved_in_this_tab",
+  "captureState": "ended"
+}

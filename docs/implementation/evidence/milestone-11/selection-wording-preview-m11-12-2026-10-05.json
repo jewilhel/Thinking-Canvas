@@ -1,0 +1,47 @@
+{
+  "promptVersion": "m11-12",
+  "thresholdVersion": "m11-performance-preview-1",
+  "eligibility": 0.9,
+  "arguments": 0.95,
+  "qualification": false,
+  "sourceIsDirtyLocalTree": true,
+  "sourceSha256": {
+    "src/ai/jev-primary-gateway.ts": "b0314a8d10deba76147fe203027c4b6f2eef2aaef4db2d3a11aec23bab8e78a7",
+    "src/ai/jev-config.ts": "77dbc8cda201c52d5536260a80658acc90f4e77ee9005927fcae41384210a2b2",
+    "src/voice/live-delegation-contract.ts": "43e7289131819a6fc4d0ab5ebab2fca20b3683eccb59db5dcb2c5f4c2f9023b0",
+    "scripts/evaluate-jev-selection-wording.mts": "88aa6552b0245d369b4fbb3d5e80432c820769314bfaf4a3e8a0970cc73664f7"
+  },
+  "deploy": {
+    "id": "6ac47872557d6049dcbe035a",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "validation": {
+    "focusedPassed": 25,
+    "typecheck": true,
+    "lint": true,
+    "targetedFormat": true,
+    "build": "Netlify deploy completed successfully",
+    "microphone": "pending"
+  },
+  "browser": {
+    "protectedRouteReached": true,
+    "requiresSignIn": true,
+    "voiceNotStarted": true,
+    "screenshot": "selection-wording-preview-sign-in-2026-10-05.png"
+  },
+  "ledger": {
+    "spentCents": 71,
+    "reservedCents": 0,
+    "remainingCents": 1929
+  }
+}

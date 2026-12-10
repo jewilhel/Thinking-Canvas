@@ -1,0 +1,230 @@
+{
+  "date": "2026-10-23",
+  "sessionId": "b2b80bfe-3ef2-4ccf-b9c8-e1cee356ea22",
+  "deployId": "6adbdd8b26a18f616abe48d0",
+  "ownerReport": "Test felt fairly snappy",
+  "color": {
+    "taskId": "da25e426-c3fd-43e7-a63b-98ee470d6432",
+    "backendSeconds": 1.964971,
+    "route": "native_literal_reference_admitted then native_direct_action",
+    "referenceConfidence": 0.91,
+    "referenceProbability": 0.93,
+    "actionConfidence": 0.96,
+    "actionProbability": 0.97,
+    "colorConfidence": 0.98,
+    "literalEligible": true,
+    "lowRiskBandAlsoEligible": true,
+    "responsesGeneration": false
+  },
+  "undo": {
+    "taskId": "7ad60376-d769-4d33-a33f-92ddbd59ae8b",
+    "backendSeconds": 1.763533,
+    "route": "native_direct_action",
+    "actionConfidence": 1,
+    "responsesGeneration": false
+  },
+  "logs": [
+    {
+      "taskId": "da25e426-c3fd-43e7-a63b-98ee470d6432",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.9,
+        "referenceSupportScore": 0.9625,
+        "lowRiskReferenceEligible": true,
+        "literalReferenceEligible": true,
+        "selectedCount": 1,
+        "previousTargetCount": 0,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0
+          },
+          {
+            "name": "action",
+            "confidence": 0.96,
+            "chosenProbability": 0.97,
+            "category": "style",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0.02
+              },
+              {
+                "category": "style",
+                "probability": 0.97
+              },
+              {
+                "category": "undo",
+                "probability": 0
+              },
+              {
+                "category": "none",
+                "probability": 0.01
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.91,
+            "chosenProbability": 0.93,
+            "category": "singular",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.93
+              },
+              {
+                "category": "plural",
+                "probability": 0.02
+              },
+              {
+                "category": "candidate",
+                "probability": 0.01
+              },
+              {
+                "category": "implicit",
+                "probability": 0.01
+              },
+              {
+                "category": "none",
+                "probability": 0.03
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.71,
+            "chosenProbability": 0.78
+          },
+          {
+            "name": "color",
+            "confidence": 0.98,
+            "chosenProbability": 0.98
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "da25e426-c3fd-43e7-a63b-98ee470d6432",
+      "stage": "native_literal_reference_admitted"
+    },
+    {
+      "taskId": "da25e426-c3fd-43e7-a63b-98ee470d6432",
+      "stage": "native_direct_action"
+    },
+    {
+      "taskId": "7ad60376-d769-4d33-a33f-92ddbd59ae8b",
+      "stage": "native_answer_scores",
+      "scores": {
+        "threshold": 0.95,
+        "referenceThreshold": 0.95,
+        "referenceSupportScore": 0.7125,
+        "lowRiskReferenceEligible": false,
+        "literalReferenceEligible": false,
+        "selectedCount": 1,
+        "previousTargetCount": 1,
+        "selectionMatches": true,
+        "questions": [
+          {
+            "name": "complete",
+            "probability": 1
+          },
+          {
+            "name": "spokenConfirmation",
+            "probability": 0.06
+          },
+          {
+            "name": "action",
+            "confidence": 1,
+            "chosenProbability": 1,
+            "category": "undo",
+            "distribution": [
+              {
+                "category": "select",
+                "probability": 0
+              },
+              {
+                "category": "style",
+                "probability": 0
+              },
+              {
+                "category": "undo",
+                "probability": 1
+              },
+              {
+                "category": "none",
+                "probability": 0
+              }
+            ]
+          },
+          {
+            "name": "fillOnly",
+            "probability": 0
+          },
+          {
+            "name": "outlineOnly",
+            "probability": 0
+          },
+          {
+            "name": "reference",
+            "confidence": 0.35,
+            "chosenProbability": 0.48,
+            "category": "implicit",
+            "distribution": [
+              {
+                "category": "singular",
+                "probability": 0.29
+              },
+              {
+                "category": "plural",
+                "probability": 0.02
+              },
+              {
+                "category": "candidate",
+                "probability": 0.04
+              },
+              {
+                "category": "implicit",
+                "probability": 0.48
+              },
+              {
+                "category": "none",
+                "probability": 0.17
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "confidence": 0.56,
+            "chosenProbability": 0.67
+          },
+          {
+            "name": "color",
+            "confidence": 0.5,
+            "chosenProbability": 0.52
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "7ad60376-d769-4d33-a33f-92ddbd59ae8b",
+      "stage": "native_direct_action"
+    }
+  ],
+  "acceptance": "One successful owner-reported microphone trial plus independently verified direct routing for color and undo. Does not establish all phrasings, multi-selection, accuracy calibration or long-session continuity.",
+  "limitations": "Backend durations exclude recognition/handoff and browser rendering; same color would also qualify recent risk-band heuristic."
+}

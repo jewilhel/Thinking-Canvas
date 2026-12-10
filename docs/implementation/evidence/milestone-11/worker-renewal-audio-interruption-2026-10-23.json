@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-23",
+  "session_id": "3d17a8ed-fbc2-4c98-a6d7-8829a4ae5673",
+  "duration_seconds": 188.879,
+  "worker_generation": 3,
+  "completed_transfers": 2,
+  "end_reason": "user_left",
+  "owner_report": "Voice cut off several times; silence until participant spoke again; context maintained",
+  "state_transfer_acceptance": "two transfers confirmed",
+  "audible_continuity_acceptance": false,
+  "interruption_cause_proven": false,
+  "identified_risks": [
+    "Transfer could begin during speech",
+    "Checkpoint text contained behavioral directions"
+  ],
+  "corrections": [
+    "Two-second non-silent audio gap before preparation and boundary",
+    "Data-only checkpoint marker"
+  ],
+  "worker_renewal_seconds": 60,
+  "focused_tests_passed": 6,
+  "typecheck": true,
+  "lint": true,
+  "new_agent_provider_sessions": 0,
+  "preview_deploy": {
+    "id": "6adb17ce09615b7442a67d1a",
+    "state": "ready",
+    "build_ref": "m11-e56-quiet-worker-transfer-m11-20b-2026-10-23",
+    "site_id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "production_unchanged": true
+  },
+  "earlier_failed_session_cleanup": "still unsettled at inspection",
+  "full_tests_passed": 864,
+  "skipped": 11,
+  "build": true,
+  "format": true,
+  "diff": true
+}

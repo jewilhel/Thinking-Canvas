@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-21",
+  "scope": "Duplicate Agent Script offscreen startup regression",
+  "observed": {
+    "canvas": "Personas",
+    "sequence": 139,
+    "explicitVisibleOnlyGreetingSaved": true,
+    "scenes": [
+      "Log a meal",
+      "Gratitude Session"
+    ],
+    "mealEligibleIds": [
+      "50392c17-44fd-4d39-ae3b-861e7a3523b8",
+      "8861b0c9-cc42-457f-a404-b385d9afd147"
+    ],
+    "gratitudeEligibleIds": [
+      "9a685678-74cb-4b92-8b3f-1cffbad27c2d",
+      "4480f247-7045-46ce-a4c2-b84f17d8346e"
+    ],
+    "scopeReplay": "correct and complete for both saved scene frames",
+    "historicalProviderInstructionSnapshot": "not persisted; no captured provider reasoning claim"
+  },
+  "defects": [
+    "All-canvas source text included in initial references despite the visible ID list",
+    "Worker kept old preloaded sources on scene change",
+    "Initial snapshot delivered only within long static instructions"
+  ],
+  "correction": [
+    "Preload only current fully visible IDs before reference size limits",
+    "Supply authenticated scoped snapshot as initial developer input",
+    "Retain startup input alongside explicit restart history",
+    "Clear old or stale worker references and require current source reread"
+  ],
+  "validation": {
+    "testsPassed": 752,
+    "testsSkipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "changed files passed",
+    "diff": "passed",
+    "NetlifyBuild": "passed",
+    "browser": "Personas Saved139, Voice off, both scenes available; Log a meal selected in temporary check tab; no captured console warnings/errors; original tab not reloaded"
+  },
+  "deploy": {
+    "id": "6ad99be412e30776b53a087c",
+    "state": "ready",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "context": "branch-deploy",
+    "commitRef": null,
+    "buildRef": "m11-e56-visible-startup-fix-m11-18-2026-10-21"
+  },
+  "production": {
+    "id": "6aba0c619ea4800008a55579",
+    "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "unchanged": true
+  },
+  "pending": "User fresh microphone trial in Log a meal, then Gratitude Session",
+  "limits": [
+    "Model-mediated instruction adherence still requires live acceptance",
+    "No new paid synthetic provider calls",
+    "No hosted schema, settings or administrative data write",
+    "No production deploy or milestone closure",
+    "Key rotation remains due before milestone closeout"
+  ]
+}

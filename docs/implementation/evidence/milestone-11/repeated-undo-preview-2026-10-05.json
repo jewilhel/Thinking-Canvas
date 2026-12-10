@@ -1,0 +1,40 @@
+{
+  "deployment": {
+    "id": "6ac492fd0c3f38cc8b30a4e7",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  },
+  "sourceState": "dirty local branch; no exact-head CI",
+  "sourceSha256": {
+    "src/ai/tool-registry.ts": "91153b2e244c30a06ac48f8d515b8d70aec157732fb2add7ff1f3d1fb33a68a6",
+    "src/ai/openai-primary-ai-gateway.ts": "0c75e648df245154f0726481ac618e6406094a39206cb8ff4abf7c5e8c693dc5",
+    "src/voice/live-protocol.ts": "e36fdda429b29ed519b546b7c303b04182a29ca6d2390ecc4513294d17ce301c",
+    "src/voice/live-delegation-contract.ts": "313563e4fff5e6a76534cc014ac913b4f4fbebef95142cad89f131053a21c43b",
+    "src/ai/trusted-execution.test.ts": "950136c82609bedc0bede786ed021399b8ed5b721e4bced49a432aeeaa2469f3"
+  },
+  "checks": {
+    "focusedTests": 91,
+    "types": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "whitespace": "pass",
+    "deployBuild": "pass"
+  },
+  "browser": {
+    "loaded": true,
+    "voiceOff": true,
+    "savedSequence": 43,
+    "screenshot": "repeated-undo-preview-ready-2026-10-05.png"
+  },
+  "microphoneTwoLevelUndoAcceptance": "pending",
+  "routingOptimization": "Blue fallback remains open; no threshold change"
+}

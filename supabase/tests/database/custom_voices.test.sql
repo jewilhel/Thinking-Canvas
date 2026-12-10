@@ -1,0 +1,36 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select no_plan();
+insert into auth.users(id,email) values ('e1000000-0000-4000-8000-000000000001','voice-owner-a@example.invalid'),('e2000000-0000-4000-8000-000000000002','voice-owner-b@example.invalid');
+set local role service_role;
+select is((public.reserve_custom_voice('e1000000-0000-4000-8000-000000000001','e3000000-0000-4000-8000-000000000003','Calm Coach','A calm adult voice with clear speech.')->>'created')::boolean,true,'first request is atomically admitted');
+select is((public.reserve_custom_voice('e1000000-0000-4000-8000-000000000001','e3000000-0000-4000-8000-000000000003','Calm Coach','A calm adult voice with clear speech.')->>'created')::boolean,false,'retry cannot create a second provider resource');
+select throws_ok($$select public.reserve_custom_voice('e2000000-0000-4000-8000-000000000002','e3000000-0000-4000-8000-000000000003','Calm Coach','A calm adult voice with clear speech.')$$,'23505',null,'another owner cannot reuse a creation request');
+select throws_ok($$select public.reserve_custom_voice('e1000000-0000-4000-8000-000000000001','e4000000-0000-4000-8000-000000000004','Calm Coach','A different adult description.')$$,'23505',null,'names are unique per owner');
+select throws_ok($$select public.reserve_custom_voice('e1000000-0000-4000-8000-000000000001','e5000000-0000-4000-8000-000000000005','marin','A calm adult voice.')$$,'23514',null,'custom aliases cannot shadow built-ins');
+update public.custom_voices set status='ready',provider_voice_id='voice_synthetic_test' where id='e3000000-0000-4000-8000-000000000003';
+-- Known failures can be explicitly retried by a new job; unknown outcomes keep the alias locked.
+select public.reserve_custom_voice('e2000000-0000-4000-8000-000000000002','e4000000-0000-4000-8000-000000000004','Retry Voice','An adult voice with a clear tone.');
+update public.custom_voices set status='failed' where id='e4000000-0000-4000-8000-000000000004';
+select is((public.reserve_custom_voice('e2000000-0000-4000-8000-000000000002','e5000000-0000-4000-8000-000000000005','Retry Voice','An adult voice with a clearer tone.')->>'created')::boolean,true,'new explicit job can reuse a known-failed alias');
+update public.custom_voices set status='unknown' where id='e5000000-0000-4000-8000-000000000005';
+select throws_ok($$select public.reserve_custom_voice('e2000000-0000-4000-8000-000000000002','e6000000-0000-4000-8000-000000000006','Retry Voice','An adult voice with a clearer tone.')$$,'23505',null,'uncertain outcome keeps the alias reserved');
+select public.reserve_custom_voice('e2000000-0000-4000-8000-000000000002','e7000000-0000-4000-8000-000000000007','Third Voice','An adult voice with a clear tone.');
+select throws_ok($$select public.reserve_custom_voice('e2000000-0000-4000-8000-000000000002','e8000000-0000-4000-8000-000000000008','Fourth Voice','An adult voice with a clear tone.')$$,'P0001','Voice creation rate limit','creation is limited to three admissions per minute');
+insert into public.custom_voices(id,owner_id,name,description)
+ select gen_random_uuid(),'e1000000-0000-4000-8000-000000000001','Voice '||i::text,'An adult synthetic test voice.' from generate_series(1,19) as i;
+select throws_ok($$select public.reserve_custom_voice('e1000000-0000-4000-8000-000000000001',gen_random_uuid(),'Over quota','An adult voice with a clear tone.')$$,'P0001','Personal voice library is full','active owner library cannot exceed twenty voices');
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','e1000000-0000-4000-8000-000000000001',true);
+select is((select count(*) from public.custom_voices),20::bigint,'owner can read their saved voice');
+select throws_ok($$insert into public.custom_voices(id,owner_id,name,description,status,provider_voice_id) values(gen_random_uuid(),'e1000000-0000-4000-8000-000000000001','Forged','Forged description','ready','voice_forged')$$,'42501',null,'browser cannot attach arbitrary provider IDs');
+select throws_ok($$select public.reserve_custom_voice('e1000000-0000-4000-8000-000000000001',gen_random_uuid(),'Forged','Forged description')$$,'42501',null,'browser cannot forge creation admission');
+select set_config('request.jwt.claim.sub','e2000000-0000-4000-8000-000000000002',true);
+select is((select count(*) from public.custom_voices where owner_id='e1000000-0000-4000-8000-000000000001'),0::bigint,'other users cannot read the library');
+reset role;
+set local role anon;
+select throws_ok($$select * from public.custom_voices$$,'42501',null,'anonymous clients have no library access');
+reset role;
+select * from finish();
+rollback;

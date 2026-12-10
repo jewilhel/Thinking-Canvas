@@ -1,0 +1,1184 @@
+{
+  "version": 4,
+  "localSessionId": "40a5ea56-462a-44b7-bfc9-d76d60304587",
+  "serverSessionId": "202d007f-f067-45c9-8663-900d5dcf9eec",
+  "clock": "browser_monotonic",
+  "limits": [
+    "Handoff arrival marks browser receipt of native delegation, not executor start; providerOffsetMs uses the separate provider timeline.",
+    "Caption arrival is a speech-end proxy, not acoustic utterance end.",
+    "Provider end_ms uses a separate clock; do not subtract it from browser timings.",
+    "Render opportunity is after React commit and two animation frames, not proof of painted pixels.",
+    "Canonical sequence events may include human or other participant edits; correlate with server transactions before attributing.",
+    "Navigation has no durable canvas update and is measured separately."
+  ],
+  "dropped": 4241,
+  "events": [
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1953637.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1953754.1999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1954317
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1954554.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1954737.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1954912.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1955305.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1955543.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1956088.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1956326.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1956589.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1956682.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1956905.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1957115.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1957358.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1957542
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1957686.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1957867.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1958689.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1959013.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1959435.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1959805.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1960264.1999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1960509.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1960677.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1961039.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1961311.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1961389.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1961573.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1962602.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1962880.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1962976.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1963142.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1963405.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 1963474
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1966785.5,
+      "providerEndMs": 2004000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1966926,
+      "providerEndMs": 2004200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1967381.6999998093,
+      "providerEndMs": 2004600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1968130,
+      "providerEndMs": 2005400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1968846.6999998093,
+      "providerEndMs": 2006000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1968949.6999998093,
+      "providerEndMs": 2006200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1969376,
+      "providerEndMs": 2006600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1969536.899999857,
+      "providerEndMs": 2006800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1970746.0999999046,
+      "providerEndMs": 2008000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1972148.0999999046,
+      "providerEndMs": 2009400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1972318.7999999523,
+      "providerEndMs": 2009600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1973102.899999857,
+      "providerEndMs": 2010400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1973263.0999999046,
+      "providerEndMs": 2010600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1973720.6999998093,
+      "providerEndMs": 2011000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1973891.6999998093,
+      "providerEndMs": 2011200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1974262.1999998093,
+      "providerEndMs": 2011600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1974939.1999998093,
+      "providerEndMs": 2012200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1975133.1999998093,
+      "providerEndMs": 2012400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1975261.7999999523,
+      "providerEndMs": 2012600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1975664.5999999046,
+      "providerEndMs": 2013000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1976238.1999998093,
+      "providerEndMs": 2013600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1976515.5999999046,
+      "providerEndMs": 2013800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1976705.6999998093,
+      "providerEndMs": 2014000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1977230.6999998093,
+      "providerEndMs": 2014600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1978086.5,
+      "providerEndMs": 2015400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1978277.399999857,
+      "providerEndMs": 2015600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1978981.5,
+      "providerEndMs": 2016400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1979660.6999998093,
+      "providerEndMs": 2017000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1979849.5999999046,
+      "providerEndMs": 2017200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1979972.899999857,
+      "providerEndMs": 2017400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1980899,
+      "providerEndMs": 2018200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1982713.899999857,
+      "providerEndMs": 2020200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1983193.5999999046,
+      "providerEndMs": 2020600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1983329.6999998093,
+      "providerEndMs": 2020800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1983724.0999999046,
+      "providerEndMs": 2021200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1984379.5,
+      "providerEndMs": 2021800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1984568.2999999523,
+      "providerEndMs": 2022000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1985095.0999999046,
+      "providerEndMs": 2022600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1986474.2999999523,
+      "providerEndMs": 2024000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1987188.399999857,
+      "providerEndMs": 2024600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1987523.2999999523,
+      "providerEndMs": 2025000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1988920.7999999523,
+      "providerEndMs": 2026400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1989095.6999998093,
+      "providerEndMs": 2026600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1989287.2999999523,
+      "providerEndMs": 2026800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1989492.899999857,
+      "providerEndMs": 2027000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1989637.2999999523,
+      "providerEndMs": 2027200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1990146.7999999523,
+      "providerEndMs": 2027600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1990336,
+      "providerEndMs": 2027800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1990465.399999857,
+      "providerEndMs": 2028000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1991513.7999999523,
+      "providerEndMs": 2029000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1992657.899999857,
+      "providerEndMs": 2030200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1992957.6999998093,
+      "providerEndMs": 2030400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1992991.1999998093,
+      "providerEndMs": 2030600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1993481.7999999523,
+      "providerEndMs": 2031000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1994006,
+      "providerEndMs": 2031400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1994191.2999999523,
+      "providerEndMs": 2031800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1994741.7999999523,
+      "providerEndMs": 2032400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1996112.7999999523,
+      "providerEndMs": 2033800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1996626.6999998093,
+      "providerEndMs": 2034200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1997154.5,
+      "providerEndMs": 2034800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1997483.2999999523,
+      "providerEndMs": 2035200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1998096.6999998093,
+      "providerEndMs": 2035800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1998725.5,
+      "providerEndMs": 2036400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 1999682.2999999523,
+      "providerEndMs": 2037400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2000105.399999857,
+      "providerEndMs": 2037800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2000456.899999857,
+      "providerEndMs": 2038200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2000643,
+      "providerEndMs": 2038400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2000820.2999999523,
+      "providerEndMs": 2038600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2001869.5,
+      "providerEndMs": 2039600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2002922.899999857,
+      "providerEndMs": 2040600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2003021.899999857,
+      "providerEndMs": 2040800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2003142.2999999523,
+      "providerEndMs": 2041000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2003605.899999857,
+      "providerEndMs": 2041400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2003775.399999857,
+      "providerEndMs": 2041600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2004109.2999999523,
+      "providerEndMs": 2042000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2004526.5999999046,
+      "providerEndMs": 2042400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2006064.6999998093,
+      "providerEndMs": 2043800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2006147.2999999523,
+      "providerEndMs": 2044000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2006399.0999999046,
+      "providerEndMs": 2044200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2006589,
+      "providerEndMs": 2044400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2006743.7999999523,
+      "providerEndMs": 2044600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2006919.5999999046,
+      "providerEndMs": 2044800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2007241.5999999046,
+      "providerEndMs": 2045200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2007674.5,
+      "providerEndMs": 2045600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2007969.6999998093,
+      "providerEndMs": 2045800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2008160.1999998093,
+      "providerEndMs": 2046000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2008232.1999998093,
+      "providerEndMs": 2046200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2008366,
+      "providerEndMs": 2046400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2008817.2999999523,
+      "providerEndMs": 2046800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2009756.7999999523,
+      "providerEndMs": 2047800
+    },
+    {
+      "phase": "handoff_arrival",
+      "elapsedMs": 2009762.5,
+      "providerOffsetMs": 2047600
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2010590.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2010669.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2010876.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2011329.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2011639.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2011869.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2012232.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2012402.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2014546.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2014785.1999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2015335.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2015547.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2015910.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2016754.1999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2017474.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2018167.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2018316.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2018455.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2019504
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2020220.399999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2020743.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2021602.1999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2022163.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2022650.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2022848.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2023173.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2023597.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2023979.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2024606.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2024746.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2025562.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2026034.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2026142.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2026546.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2027033.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2027117.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2027369.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2028505.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2028733.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2028940.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2029151.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2029474.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2029988.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2031302.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2031462.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2031829.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2032276.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2032376.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2033025.5
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2033141.899999857,
+      "providerEndMs": 2071600
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2033189.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2033656.1999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2033728.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2033939
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2034283.5999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2034953.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2035102.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2035240
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2035760.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2035794.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2036283
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2037061.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2037338.899999857
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2043099.0999999046,
+      "providerEndMs": 2082000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2043399.899999857,
+      "providerEndMs": 2082200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2043647.7999999523,
+      "providerEndMs": 2082400
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2043657.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2043878.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2044041.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2044667.0999999046
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2044859.7999999523
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2047816.7999999523,
+      "providerEndMs": 2086800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2048219.0999999046,
+      "providerEndMs": 2087200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2048378.899999857,
+      "providerEndMs": 2087400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2048861.5,
+      "providerEndMs": 2087800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2049052.5999999046,
+      "providerEndMs": 2088000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2049244,
+      "providerEndMs": 2088200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2049388.0999999046,
+      "providerEndMs": 2088400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2049738.5,
+      "providerEndMs": 2088800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2051014,
+      "providerEndMs": 2090000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2051156.899999857,
+      "providerEndMs": 2090200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2051321,
+      "providerEndMs": 2090400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2051833,
+      "providerEndMs": 2090800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2052007.5999999046,
+      "providerEndMs": 2091000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2052200.899999857,
+      "providerEndMs": 2091200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2052345.399999857,
+      "providerEndMs": 2091400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2052724.0999999046,
+      "providerEndMs": 2091800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2053061.5,
+      "providerEndMs": 2092200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2053579,
+      "providerEndMs": 2092600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2053684,
+      "providerEndMs": 2092800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2054426.6999998093,
+      "providerEndMs": 2093600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2055345.7999999523,
+      "providerEndMs": 2094400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2055418.2999999523,
+      "providerEndMs": 2094600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2055581.6999998093,
+      "providerEndMs": 2094800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2056392.5,
+      "providerEndMs": 2095600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2056800.5,
+      "providerEndMs": 2096000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2057135.5,
+      "providerEndMs": 2096400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2058184.899999857,
+      "providerEndMs": 2097400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2058491.1999998093,
+      "providerEndMs": 2097600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2058921.5,
+      "providerEndMs": 2098200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2059871.899999857,
+      "providerEndMs": 2099200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2060601.6999998093,
+      "providerEndMs": 2100000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2061111.1999998093,
+      "providerEndMs": 2100400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2061247.7999999523,
+      "providerEndMs": 2100600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2061635.399999857,
+      "providerEndMs": 2101000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2062031.7999999523,
+      "providerEndMs": 2101400
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2062191,
+      "providerEndMs": 2101600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2062709,
+      "providerEndMs": 2102000
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2062810.899999857,
+      "providerEndMs": 2102200
+    },
+    {
+      "phase": "handoff_arrival",
+      "elapsedMs": 2062816.2999999523,
+      "providerOffsetMs": 2102000
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2063543.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2063950.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2064094.6999998093
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2064325.5
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2064588
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2064686.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2064868.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2065482.2999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2065638
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2066160.7999999523
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2066239.899999857
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 2066400.0999999046
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2070072.899999857,
+      "providerEndMs": 2109600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2070201.1999998093,
+      "providerEndMs": 2109800
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2070651.899999857,
+      "providerEndMs": 2110200
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2071071.5,
+      "providerEndMs": 2110600
+    },
+    {
+      "phase": "caption_arrival",
+      "elapsedMs": 2071199.399999857,
+      "providerEndMs": 2110800
+    },
+    {
+      "phase": "durable_sequence_applied",
+      "elapsedMs": 2078032.7999999523,
+      "sequence": 129
+    },
+    {
+      "phase": "render_opportunity",
+      "elapsedMs": 2078050.899999857,
+      "sequence": 129
+    },
+    {
+      "phase": "session_ended",
+      "elapsedMs": 2081178.6999998093
+    }
+  ],
+  "retention": "saved_in_this_tab",
+  "captureState": "ended"
+}

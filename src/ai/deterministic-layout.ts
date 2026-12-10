@@ -159,11 +159,7 @@ function distribute(
     .slice(1, -1)
     .reduce((sum, object) => sum + size(object), 0);
   const gap =
-    (position(last) +
-      size(last) -
-      position(first) -
-      size(first) -
-      interiorSize) /
+    (position(last) - position(first) - size(first) - interiorSize) /
     (ordered.length - 1);
   let cursor = position(first) + size(first) + gap;
   return ordered.slice(1, -1).flatMap((object) => {

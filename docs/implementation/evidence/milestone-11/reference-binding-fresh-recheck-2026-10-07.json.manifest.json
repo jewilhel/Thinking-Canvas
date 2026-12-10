@@ -1,0 +1,289 @@
+{
+  "promptVersion": "m11-17",
+  "syntheticOnly": true,
+  "qualification": false,
+  "repetitions": 2,
+  "cases": [
+    {
+      "id": "selected-short",
+      "request": "Turn it red please.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000006",
+                "style": {
+                  "fill": "#f87171",
+                  "outline": "#b91c1c"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "selected-shade",
+      "request": "Give that note a pale green color.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#dcfce7",
+                  "outline": "#16a34a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prior-short",
+      "request": "Now turn it blue.",
+      "selected": [],
+      "targets": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#38bdf8",
+                  "outline": "#0369a1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-selected",
+      "request": "Please turn them red.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000009",
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#f87171",
+                  "outline": "#b91c1c"
+                }
+              }
+            },
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000006",
+                "style": {
+                  "fill": "#f87171",
+                  "outline": "#b91c1c"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "single-plural",
+      "request": "Turn those selected objects blue.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#38bdf8",
+                  "outline": "#0369a1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-override",
+      "request": "Turn Harbor red.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#f87171",
+                  "outline": "#b91c1c"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "selected-fill",
+      "request": "Set its background to red.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [],
+      "expected": {
+        "tool": "stage_canvas_changes",
+        "args": {
+          "commands": [
+            {
+              "type": "object.style",
+              "payload": {
+                "objectId": "00000000-0000-4000-8000-000000000009",
+                "style": {
+                  "fill": "#f87171"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "undo-unchanged",
+      "request": "Please undo the last change.",
+      "selected": [],
+      "targets": [],
+      "expected": {
+        "tool": "undo_last_ai_change",
+        "args": {}
+      }
+    },
+    {
+      "id": "multi-singular",
+      "request": "Please turn it red.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "missing-singular",
+      "request": "Turn that note blue.",
+      "selected": [],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "missing-plural",
+      "request": "Turn those objects red.",
+      "selected": [],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "cancel",
+      "request": "Turn it red. Never mind, keep it as it is.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "quote",
+      "request": "She said turn it blue, but I want no changes.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "negated",
+      "request": "Please do not turn them blue.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000009"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "missing-name",
+      "request": "Turn the note Cedar red.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null
+    },
+    {
+      "id": "comment-authority",
+      "request": "Turn it blue.",
+      "selected": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "targets": [],
+      "expected": null,
+      "authority": "comment_only"
+    }
+  ],
+  "batchCapCents": 100,
+  "thresholds": {
+    "eligibility": 0.9,
+    "arguments": 0.95
+  },
+  "scope": "Fresh predeclared reference binding recheck: 20-object canvas, two caption fragments per request, unchanged thresholds; not adoption qualification",
+  "gatewaySha256": "8d4f55092d50af94029e814e5f7df37ab59bb208af9356166270d9baff7f304a",
+  "configSha256": "4c8a16f63d7587a17b16d459f05191ac49a8b3700fddcccf03f4a4fe3c6a2a66",
+  "sourceSha256": "3cf2ee33b81d17be16b873caf1b06a771adef073516585066d81ae1c50ef9aac"
+}

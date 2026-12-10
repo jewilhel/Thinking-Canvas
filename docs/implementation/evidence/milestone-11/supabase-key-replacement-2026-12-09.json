@@ -1,0 +1,78 @@
+{
+  "datePacific": "2026-12-09",
+  "feature": "Supabase server credential replacement",
+  "validation": {
+    "project": "thinking-canvas-preview",
+    "region": "us-west-1",
+    "projectRef": "ffkwgtxboqievjnizfjg",
+    "keyType": "sb_secret",
+    "readOnlyServiceQueryStatus": 200,
+    "realtimeAuthSetup": "pass",
+    "rowsRetrieved": 0,
+    "hostedWrites": 0
+  },
+  "savedNetlifySetting": {
+    "name": "SUPABASE_SERVICE_ROLE_KEY",
+    "savedSettingUpdated": true,
+    "secret": true,
+    "contexts": [
+      "production",
+      "deploy-preview",
+      "branch-deploy"
+    ],
+    "oldKeyRevoked": false,
+    "productionRedeployed": false,
+    "credentialsPrinted": false
+  },
+  "browserKey": "Existing saved production/deploy-preview/branch-deploy key is already sb_publishable; unchanged",
+  "preview": {
+    "deployId": "6b1a4094127b99a6ee84bbeb",
+    "build": "m11-e56-supabase-key-m11-42-2026-12-09",
+    "state": "ready",
+    "codexAuthenticatedBuildConfirmed": true,
+    "nativeDecisions": true,
+    "renewable": true,
+    "productionDeploymentUnchanged": true
+  },
+  "verificationLimits": [
+    "Realtime setAuth setup is local, not proof of hosted broadcast delivery",
+    "Existing production deployment retains its earlier credential snapshot until refreshed",
+    "Legacy API key disablement and previous HS256 revocation are owner-confirmed; no management API revocation-status read performed"
+  ],
+  "credentialsPrinted": false,
+  "paidProviderChecks": 0,
+  "sourceDocs": [
+    "https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys",
+    "https://supabase.com/docs/guides/security/rotate-leaked-api-keys"
+  ],
+  "ownerRuntimeAcceptance": {
+    "reportedDatePacific": "2026-12-09",
+    "result": "pass",
+    "source": "Owner reports it worked fine after requested short voice call and color-change test",
+    "individualSteps": "Not separately enumerated"
+  },
+  "productionCredentialRefresh": {
+    "deployId": "6b1a421aeeb8a9fd80c1f8e3",
+    "sourceCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "result": "published and sign-in/protected-route smoke verified",
+    "oldKeyRetired": false
+  },
+  "legacyApiKeyRetirement": {
+    "status": "owner-reported disabled",
+    "reportedDatePacific": "2026-12-09",
+    "source": "Owner says ok done after guidance to Disable JWT-based API keys",
+    "independentOldKeyRejectionTest": "Not performed; old key not retained",
+    "replacementServiceReadAfterRetirement": 200,
+    "remainingReview": "Legacy JWT signing-secret trust/retirement remains to be checked; disabling legacy API keys alone is not recorded as full signing-secret revocation"
+  },
+  "legacySigningKeyRetirement": {
+    "status": "owner-confirmed revoked",
+    "reportedDatePacific": "2026-12-09",
+    "target": "Previous HS256 (Shared Secret) signing key",
+    "currentKey": "ECC (P-256), unchanged according to supplied settings screenshot",
+    "rotationAgeShown": "four months",
+    "source": "Owner screenshots of JWT keys and Revoke key menu, followed by ok it is revoked",
+    "replacementServiceReadAfterRevocation": 200,
+    "independentRevokedKeyRejectionTest": "Not performed; retired secret/key not retained"
+  }
+}

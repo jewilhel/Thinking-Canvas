@@ -1,0 +1,826 @@
+{
+  "date": "2026-10-23T20:22:46.801Z",
+  "microphone": false,
+  "participantData": false,
+  "maximumSessions": 2,
+  "maximumEvaluations": 4,
+  "maximumTransportSeconds": 30,
+  "attempts": [
+    {
+      "attempt": 1,
+      "events": [
+        {
+          "type": "decision.event",
+          "decision": {
+            "model": "gpt-6-luna",
+            "answers": [
+              {
+                "type": "predicate",
+                "name": "complete",
+                "probability": 1
+              },
+              {
+                "type": "predicate",
+                "name": "spokenConfirmation",
+                "probability": 0
+              },
+              {
+                "type": "choice",
+                "name": "action",
+                "choice": "palette",
+                "probabilities": [
+                  {
+                    "value": "select",
+                    "probability": 0.05
+                  },
+                  {
+                    "value": "palette",
+                    "probability": 0.68
+                  },
+                  {
+                    "value": "fill",
+                    "probability": 0.06
+                  },
+                  {
+                    "value": "outline",
+                    "probability": 0.02
+                  },
+                  {
+                    "value": "undo",
+                    "probability": 0.02
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.17
+                  }
+                ],
+                "confidence": 0.62
+              },
+              {
+                "type": "choice",
+                "name": "reference",
+                "choice": "selection",
+                "probabilities": [
+                  {
+                    "value": "selection",
+                    "probability": 0.91
+                  },
+                  {
+                    "value": "previous",
+                    "probability": 0.02
+                  },
+                  {
+                    "value": "candidate",
+                    "probability": 0.05
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.02
+                  }
+                ],
+                "confidence": 0.88
+              },
+              {
+                "type": "choice",
+                "name": "target",
+                "choice": "00000000-0000-4000-8000-000000000006",
+                "probabilities": [
+                  {
+                    "value": "00000000-0000-4000-8000-000000000006",
+                    "probability": 0.52
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.48
+                  }
+                ],
+                "confidence": 0.04
+              },
+              {
+                "type": "choice",
+                "name": "color",
+                "choice": "Blue",
+                "probabilities": [
+                  {
+                    "value": "Charcoal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Red",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Orange",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Amber",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Green",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Teal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Blue",
+                    "probability": 1
+                  },
+                  {
+                    "value": "Violet",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Pink",
+                    "probability": 0
+                  },
+                  {
+                    "value": "White",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light red",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light orange",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light amber",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light green",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light teal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light blue",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light violet",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light pink",
+                    "probability": 0
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0
+                  }
+                ],
+                "confidence": 1
+              }
+            ],
+            "usage": {
+              "input_tokens": 1369,
+              "input_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1369
+            }
+          }
+        },
+        {
+          "type": "decision.event",
+          "decision": {
+            "model": "gpt-6-luna",
+            "answers": [
+              {
+                "type": "predicate",
+                "name": "complete",
+                "probability": 0.53
+              },
+              {
+                "type": "predicate",
+                "name": "spokenConfirmation",
+                "probability": 0
+              },
+              {
+                "type": "choice",
+                "name": "action",
+                "choice": "undo",
+                "probabilities": [
+                  {
+                    "value": "select",
+                    "probability": 0.03
+                  },
+                  {
+                    "value": "palette",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "fill",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "outline",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "undo",
+                    "probability": 0.6
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.34
+                  }
+                ],
+                "confidence": 0.52
+              },
+              {
+                "type": "choice",
+                "name": "reference",
+                "choice": "none",
+                "probabilities": [
+                  {
+                    "value": "selection",
+                    "probability": 0.02
+                  },
+                  {
+                    "value": "previous",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "candidate",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.96
+                  }
+                ],
+                "confidence": 0.95
+              },
+              {
+                "type": "choice",
+                "name": "target",
+                "choice": "none",
+                "probabilities": [
+                  {
+                    "value": "00000000-0000-4000-8000-000000000006",
+                    "probability": 0.25
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.75
+                  }
+                ],
+                "confidence": 0.5
+              },
+              {
+                "type": "choice",
+                "name": "color",
+                "choice": "none",
+                "probabilities": [
+                  {
+                    "value": "Charcoal",
+                    "probability": 0.02
+                  },
+                  {
+                    "value": "Gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Red",
+                    "probability": 0.05
+                  },
+                  {
+                    "value": "Orange",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "Amber",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "Green",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "Teal",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "Blue",
+                    "probability": 0.25
+                  },
+                  {
+                    "value": "Violet",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "Pink",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "White",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light red",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light orange",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light amber",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light green",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light teal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light blue",
+                    "probability": 0.03
+                  },
+                  {
+                    "value": "Light violet",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light pink",
+                    "probability": 0
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.59
+                  }
+                ],
+                "confidence": 0.57
+              }
+            ],
+            "usage": {
+              "input_tokens": 1463,
+              "input_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1463
+            }
+          }
+        }
+      ],
+      "evaluations": [
+        {
+          "wording": "Make it blue.",
+          "requestedAt": "2026-10-23T20:22:48.998Z"
+        },
+        {
+          "wording": "Undo that.",
+          "requestedAt": "2026-10-23T20:22:49.186Z"
+        }
+      ],
+      "result": "two_evaluations_completed",
+      "creationStatus": 201,
+      "hangupStatus": 200,
+      "providerCloseConfirmed": true,
+      "transportSeconds": 1.385
+    },
+    {
+      "attempt": 2,
+      "events": [
+        {
+          "type": "decision.event",
+          "decision": {
+            "model": "gpt-6-luna",
+            "answers": [
+              {
+                "type": "predicate",
+                "name": "complete",
+                "probability": 1
+              },
+              {
+                "type": "predicate",
+                "name": "spokenConfirmation",
+                "probability": 0
+              },
+              {
+                "type": "choice",
+                "name": "action",
+                "choice": "palette",
+                "probabilities": [
+                  {
+                    "value": "select",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "palette",
+                    "probability": 0.94
+                  },
+                  {
+                    "value": "fill",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "outline",
+                    "probability": 0
+                  },
+                  {
+                    "value": "undo",
+                    "probability": 0
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.04
+                  }
+                ],
+                "confidence": 0.93
+              },
+              {
+                "type": "choice",
+                "name": "reference",
+                "choice": "candidate",
+                "probabilities": [
+                  {
+                    "value": "selection",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "previous",
+                    "probability": 0
+                  },
+                  {
+                    "value": "candidate",
+                    "probability": 0.99
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0
+                  }
+                ],
+                "confidence": 0.99
+              },
+              {
+                "type": "choice",
+                "name": "target",
+                "choice": "00000000-0000-4000-8000-000000000006",
+                "probabilities": [
+                  {
+                    "value": "00000000-0000-4000-8000-000000000006",
+                    "probability": 0.94
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.06
+                  }
+                ],
+                "confidence": 0.88
+              },
+              {
+                "type": "choice",
+                "name": "color",
+                "choice": "Blue",
+                "probabilities": [
+                  {
+                    "value": "Charcoal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Red",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Orange",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Amber",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Green",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Teal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Blue",
+                    "probability": 1
+                  },
+                  {
+                    "value": "Violet",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Pink",
+                    "probability": 0
+                  },
+                  {
+                    "value": "White",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light red",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light orange",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light amber",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light green",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light teal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light blue",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light violet",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light pink",
+                    "probability": 0
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0
+                  }
+                ],
+                "confidence": 1
+              }
+            ],
+            "usage": {
+              "input_tokens": 1369,
+              "input_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1369
+            }
+          }
+        },
+        {
+          "type": "decision.event",
+          "decision": {
+            "model": "gpt-6-luna",
+            "answers": [
+              {
+                "type": "predicate",
+                "name": "complete",
+                "probability": 1
+              },
+              {
+                "type": "predicate",
+                "name": "spokenConfirmation",
+                "probability": 0
+              },
+              {
+                "type": "choice",
+                "name": "action",
+                "choice": "palette",
+                "probabilities": [
+                  {
+                    "value": "select",
+                    "probability": 0.05
+                  },
+                  {
+                    "value": "palette",
+                    "probability": 0.69
+                  },
+                  {
+                    "value": "fill",
+                    "probability": 0.03
+                  },
+                  {
+                    "value": "outline",
+                    "probability": 0.03
+                  },
+                  {
+                    "value": "undo",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.19
+                  }
+                ],
+                "confidence": 0.63
+              },
+              {
+                "type": "choice",
+                "name": "reference",
+                "choice": "previous",
+                "probabilities": [
+                  {
+                    "value": "selection",
+                    "probability": 0.12
+                  },
+                  {
+                    "value": "previous",
+                    "probability": 0.63
+                  },
+                  {
+                    "value": "candidate",
+                    "probability": 0.13
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.12
+                  }
+                ],
+                "confidence": 0.51
+              },
+              {
+                "type": "choice",
+                "name": "target",
+                "choice": "none",
+                "probabilities": [
+                  {
+                    "value": "00000000-0000-4000-8000-000000000006",
+                    "probability": 0.42
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.58
+                  }
+                ],
+                "confidence": 0.16
+              },
+              {
+                "type": "choice",
+                "name": "color",
+                "choice": "Red",
+                "probabilities": [
+                  {
+                    "value": "Charcoal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Red",
+                    "probability": 0.97
+                  },
+                  {
+                    "value": "Orange",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Amber",
+                    "probability": 0.01
+                  },
+                  {
+                    "value": "Green",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Teal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Blue",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Violet",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Pink",
+                    "probability": 0
+                  },
+                  {
+                    "value": "White",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light gray",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light red",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light orange",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light amber",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light green",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light teal",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light blue",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light violet",
+                    "probability": 0
+                  },
+                  {
+                    "value": "Light pink",
+                    "probability": 0
+                  },
+                  {
+                    "value": "none",
+                    "probability": 0.02
+                  }
+                ],
+                "confidence": 0.97
+              }
+            ],
+            "usage": {
+              "input_tokens": 1464,
+              "input_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1464
+            }
+          }
+        }
+      ],
+      "evaluations": [
+        {
+          "wording": "Make Pine blue.",
+          "requestedAt": "2026-10-23T20:22:50.557Z"
+        },
+        {
+          "wording": "Make it red.",
+          "requestedAt": "2026-10-23T20:22:50.733Z"
+        }
+      ],
+      "result": "two_evaluations_completed",
+      "creationStatus": 201,
+      "hangupStatus": 200,
+      "providerCloseConfirmed": true,
+      "transportSeconds": 1.324
+    }
+  ]
+}

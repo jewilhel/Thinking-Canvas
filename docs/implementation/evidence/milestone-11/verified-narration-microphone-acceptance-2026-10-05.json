@@ -1,0 +1,13 @@
+{
+  "previewDeployId": "6ac483453eda8827d1df1ea6",
+  "source": "direct participant report in Codex",
+  "participantWording": "ok that worked flawlessly",
+  "requestedRetest": [
+    "Select Pine",
+    "Rotate 90 degrees",
+    "Undo",
+    "End session"
+  ],
+  "acceptance": "participant-reported pass for requested retest, including narration and ending",
+  "scopeLimit": "No new acoustic timing, provider attribution, repeated reliability or broad adoption qualification is inferred."
+}

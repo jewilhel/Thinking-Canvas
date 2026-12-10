@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-23",
+  "status": "ready_in_E56",
+  "approval": "Owner approved remembered single/group references with selection priority and full target verification",
+  "scope": [
+    "same current session only",
+    "current selection wins",
+    "literal it requires one selected or prior target",
+    "literal them requires nonempty selection or prior group of at least two",
+    "prior snapshot IDs must agree with verified conversation IDs",
+    "every target must remain projected; no partial group",
+    "strong semantic plural references can use the verified group",
+    "Responses guidance updated to same rules"
+  ],
+  "unchanged": [
+    "native action/color/complete gates",
+    "source/authority/permission and cancellation protections",
+    "canonical transaction and undo",
+    "fresh session empty history"
+  ],
+  "verification": {
+    "focusedPassed": 135,
+    "fullSuitePassed": 979,
+    "skipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "initialSuite": "978 pass, one existing large-checkpoint test timed out at5000ms while lint/typecheck concurrent",
+    "fullRetry": "979 pass/11 skipped without concurrent lint/typecheck; no test/code timeout changed"
+  },
+  "paidProbes": 0,
+  "hostedDatabaseWrites": false,
+  "liveAcceptance": "pending",
+  "rollout": {
+    "checkedAt": "2026-10-23T22:33:23.886Z",
+    "status": "deployed_preview",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "siteRegion": "us-west-1",
+    "preview": {
+      "id": "6adbe073b59b4e234578d632",
+      "state": "ready",
+      "region": "sfo",
+      "overrides": [],
+      "functions": [
+        {
+          "name": "voice-supervisor-background"
+        },
+        {
+          "name": "___netlify-server-handler"
+        }
+      ],
+      "context": "branch-deploy",
+      "commitRef": null,
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "build": "m11-e56-remembered-groups-m11-30-2026-10-23"
+    },
+    "production": {
+      "id": "6aba0c619ea4800008a55579",
+      "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+      "region": "sfo",
+      "changed": false
+    },
+    "databaseMoved": false,
+    "paidSyntheticChecks": 0,
+    "liveLatencyVerified": false
+  },
+  "browserVerification": {
+    "build": "m11-e56-remembered-groups-m11-30-2026-10-23",
+    "nativeMode": true,
+    "enabled": true,
+    "originalTabRefreshed": false
+  }
+}

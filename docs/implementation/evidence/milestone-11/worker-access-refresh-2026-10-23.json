@@ -1,0 +1,84 @@
+{
+  "datePacific": "2026-10-23",
+  "ownerDirection": "Fix access renewal without requiring manual renewal during conversation.",
+  "code": [
+    "Authenticated same-origin owner-checked view PATCH relays encrypted request cookies on existing private service channel.",
+    "AES-GCM session/time binding, freshness and replay/order checks; no browser response, database credential storage, logs or audio.",
+    "Current access used for canvas task, ending checks and successor invocation; encrypted checkpoints preserve newer state.",
+    "New manual renewal banner removed after owner steering."
+  ],
+  "verification": {
+    "fullTestsPassed": 870,
+    "skipped": 11,
+    "focusedTestsPassed": 36,
+    "typecheck": "passed",
+    "changedCodeLint": "passed",
+    "formatDiff": "passed"
+  },
+  "netlifyPolicy": {
+    "observedProduction": "Private",
+    "observedPreviews": "Private",
+    "proposal": "Public project visibility; applies to production and previews; application authorization remains.",
+    "saved": true,
+    "approval": "Owner explicitly answered Yes, remove the Netlify gate, approving production and preview visibility.",
+    "screenshot": "netlify-public-saved-2026-10-23.png",
+    "savedProduction": "Public",
+    "savedPreviews": "Public"
+  },
+  "acceptance": "Normal nine-minute cadence restored; >=25-minute uninterrupted owner microphone acceptance remains pending.",
+  "initialCodeDeploy": "6adba5216118a8204bc35752",
+  "initialBuildRef": "m11-e56-current-worker-access-m11-20d-2026-10-23",
+  "anonymousPreviewChecks": [
+    {
+      "path": "/auth/sign-in",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "json": false
+    },
+    {
+      "path": "/app/canvases/343948b3-9097-47c6-a8de-b101f03fbfcb",
+      "method": "GET",
+      "status": 307,
+      "location": "/auth/sign-in?reason=session-required",
+      "json": false
+    },
+    {
+      "path": "/api/canvases/343948b3-9097-47c6-a8de-b101f03fbfcb/voice",
+      "method": "GET",
+      "status": 401,
+      "location": null,
+      "json": true
+    },
+    {
+      "path": "/api/canvases/343948b3-9097-47c6-a8de-b101f03fbfcb/voice",
+      "method": "POST",
+      "status": 403,
+      "location": null,
+      "json": true
+    }
+  ],
+  "browserVerification": "Fresh Codex in-app canvas loaded Saved and Voice off after perimeter removal; original tabs/captions preserved.",
+  "productionDeployUnchanged": "6aba0c619ea4800008a55579",
+  "finalDeploy": "6adba59cdcbd957413a3c08a",
+  "finalBuildRef": "m11-e56-normal-renewal-access-m11-20e-2026-10-23",
+  "renewalSeconds": 540,
+  "anonymousProductionChecks": [
+    {
+      "path": "/auth/sign-in",
+      "status": 200,
+      "location": null
+    },
+    {
+      "path": "/app",
+      "status": 307,
+      "location": "/auth/sign-in?reason=session-required"
+    },
+    {
+      "path": "/api/canvases/343948b3-9097-47c6-a8de-b101f03fbfcb/voice",
+      "status": 401,
+      "location": null
+    }
+  ],
+  "finalRuntimeCheck": "Authenticated Codex browser voice availability enabled=true, renewable=true, usagePolicy=owner_managed; no microphone/provider session started."
+}

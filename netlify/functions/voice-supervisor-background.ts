@@ -1,3 +1,8 @@
+import { workerInvocationSignature } from "../../src/voice/worker-checkpoint";
+import { workerRenewalAfterMs } from "../../src/voice/live-worker-renewal";
+import { z } from "zod";
+import { sessionInstructionsSchema } from "../../src/voice/session-instructions";
+import { nativeCanvasSnapshotSchema } from "../../src/voice/native-decisions-contract";
 import {
   previousConversationSchema,
   supervisorSignatureInput,
@@ -15,6 +20,7 @@ import {
 
 declare const Netlify: { env: { get(key: string): string | undefined } };
 export default async function handler(request: Request) {
+  const invocationStartedAt = Date.now();
   const env = (key: string) => Netlify.env.get(key);
   const key = env("OPENAI_API_KEY");
   if (!key || request.method !== "POST")
@@ -30,10 +36,40 @@ export default async function handler(request: Request) {
     .optional()
     .safeParse(input.previousConversation);
   if (!previous.success) return new Response(null, { status: 400 });
-  const signature = request.headers.get("x-voice-signature") ?? "";
-  const expected = createHmac("sha256", key)
-    .update(supervisorSignatureInput(input.id, previous.data))
-    .digest("hex");
+  const instructions = sessionInstructionsSchema
+    .optional()
+    .safeParse(input.instructionState);
+  if (!instructions.success) return new Response(null, { status: 400 });
+  const native = nativeCanvasSnapshotSchema
+    .optional()
+    .safeParse(input.nativeSnapshot);
+  if (!native.success) return new Response(null, { status: 400 });
+  const renewal = z
+    .strictObject({ token: z.uuid(), previous: z.uuid() })
+    .optional()
+    .safeParse(input.renewal);
+  if (!renewal.success) return new Response(null, { status: 400 });
+  const signature =
+    request.headers.get(
+      renewal.data ? "x-voice-worker-signature" : "x-voice-signature",
+    ) ?? "";
+  const expected = renewal.data
+    ? workerInvocationSignature(
+        key,
+        input.id,
+        renewal.data.token,
+        renewal.data.previous,
+      )
+    : createHmac("sha256", key)
+        .update(
+          supervisorSignatureInput(
+            input.id,
+            previous.data,
+            instructions.data,
+            native.data,
+          ),
+        )
+        .digest("hex");
   if (
     signature.length !== expected.length ||
     !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))
@@ -44,21 +80,51 @@ export default async function handler(request: Request) {
     env("SUPABASE_SERVICE_ROLE_KEY")!,
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
-  // Atomic claim makes platform retries harmless. A failed worker never releases uncertain funds.
-  const { data: session, error } = await db
+  // The signed endpoint is server-only. Platform retries cannot claim an existing worker.
+  const record = await db
     .from("voice_test_sessions")
-    .update({ heartbeat_at: new Date().toISOString() })
+    .select("worker_protocol")
     .eq("id", input.id)
-    .is("heartbeat_at", null)
-    .is("ended_at", null)
-    .select()
     .maybeSingle();
+  if (record.error || !record.data) return;
+  if (renewal.data && record.data.worker_protocol !== 2) return;
+  const workerToken = renewal.data?.token ?? crypto.randomUUID();
+  const claim =
+    record.data.worker_protocol === 2
+      ? await db.rpc("claim_live_voice_worker", {
+          target_id: input.id,
+          target_worker: workerToken,
+          target_previous: renewal.data?.previous ?? null,
+        })
+      : await db
+          .from("voice_test_sessions")
+          .update({ heartbeat_at: new Date().toISOString() })
+          .eq("id", input.id)
+          .is("heartbeat_at", null)
+          .is("ended_at", null)
+          .select()
+          .maybeSingle();
+  const session = claim.data,
+    error = claim.error;
   if (error || !session?.call_id) return;
   if (session.api_kind === "live")
     return superviseLiveVoice(db, key, session, {
       origin: new URL(request.url).origin,
       cookie: request.headers.get("cookie") ?? "",
       previousConversation: previous.data,
+      instructionState: instructions.data,
+      nativeSnapshot: native.data,
+      worker:
+        session.worker_protocol === 2
+          ? {
+              token: workerToken,
+              previous: renewal.data?.previous,
+              startedAt: invocationStartedAt,
+              renewAfterMs: workerRenewalAfterMs(
+                env("THINKING_CANVAS_VOICE_WORKER_RENEW_AFTER_SECONDS"),
+              ),
+            }
+          : undefined,
     });
   const expires = Date.parse(session.expires_at);
   let charged = 50; // Conservative allowance for trailing/unreported input and transcription.

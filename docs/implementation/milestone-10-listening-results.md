@@ -1,6 +1,7 @@
 # Milestone 10 — Guided listening results
 
-Current disposition — 2026-09-27: the owner approved closing Milestone 10 with the current experience and deferring the nine remaining scenarios plus repeated formal evaluation and broader timing/failure hardening to [Milestone 12](milestone-12-voice-hardening-backlog.md). Prior cases and results below are historical evidence; blank outcomes are deferred, not passed.
+Roadmap update — 2026-09-29: deferred voice hardening now belongs to [Milestone 14](milestone-14-voice-hardening-backlog.md). Milestone 11 evaluates Jev and improves voice execution/ending; Milestone 12 is a UX polishing stub; starter structures/templates move to Milestone 13. Dated Milestone 11/12 references below retain their historical meaning and do not override the current release ledger.
+Current disposition — 2026-09-27: the owner approved closing Milestone 10 with the current experience and deferring the nine remaining scenarios plus repeated formal evaluation and broader timing/failure hardening to [Milestone 12](milestone-14-voice-hardening-backlog.md). Prior cases and results below are historical evidence; blank outcomes are deferred, not passed.
 
 Status: Owner spot checks retained; remaining formal evaluation deferred to Milestone 12. Date: 2026-09-27.
 

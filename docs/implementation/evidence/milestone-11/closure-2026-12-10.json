@@ -1,0 +1,37 @@
+{
+  "closedOnPacific": "2026-12-10",
+  "milestone": 11,
+  "status": "closed: accepted preview with explicitly deferred qualification",
+  "approval": "yes defer and close milestone 11",
+  "accepted": [
+    "Practical preview action/ending and conversational experience",
+    "Custom saved voice Mica",
+    "Successful owner-reported 19-minute continuity follow-up and timer",
+    "Credential replacement and owner-confirmed old-key retirement"
+  ],
+  "latestRecordedPreview": {
+    "deployId": "6b1a4094127b99a6ee84bbeb",
+    "build": "m11-e56-supabase-key-m11-42-2026-12-09"
+  },
+  "recordedChecks": {
+    "fullPassed": 1037,
+    "skipped": 11,
+    "finalTimerFocusedPassed": 49,
+    "rerunDuringClosure": false
+  },
+  "deferredToMilestone": 14,
+  "backlog": "docs/implementation/milestone-14-m11-qualification-backlog.md",
+  "originalUnprovenGatesRemainUnchecked": true,
+  "runtimeChangesDuringClosure": false,
+  "m11FeatureProductionReleased": false,
+  "mergeOrPushPerformed": false,
+  "evidence": [
+    "voice-continuity-owner-acceptance-2026-12-09.json",
+    "custom-voice-owner-acceptance-2026-12-09.json",
+    "voice-session-elapsed-2026-12-09.json",
+    "openai-key-replacement-2026-12-09.json",
+    "supabase-key-replacement-2026-12-09.json",
+    "typesafe-key-retirement-2026-12-10.json",
+    "production-credential-refresh-2026-12-09.json"
+  ]
+}

@@ -1,3 +1,6 @@
+import { nativeContextCommandId } from "./native-context-event";
+import { voiceSelectionSchema } from "./custom-voices";
+import type { VoiceCanvasView } from "./canvas-view";
 import { z } from "zod";
 import type { PreviousConversation } from "./previous-conversation";
 import { LIVE_MODEL, type LiveSettings } from "./live-protocol";
@@ -6,15 +9,25 @@ const sessionSchema = z.object({
   id: z.uuid(),
   sdp: z.string(),
   expiresAt: z.string().datetime({ offset: true }),
+  startedAt: z.string().datetime({ offset: true }).optional(),
+  renewable: z.boolean().optional(),
   wrapUpAt: z.string().datetime({ offset: true }).nullable().optional(),
   model: z.string(),
+  voice: voiceSelectionSchema.optional(),
+  voiceLabel: z.string().max(60).optional(),
+  voiceSource: z.enum(["script", "settings"]).optional(),
   reservedCents: z.number(),
 });
 export type SupervisedVoice = {
   id: string;
   expiresAt: string;
+  startedAt?: string;
   wrapUpAt?: string | null;
+  renewable?: boolean;
   model: string;
+  voice?: string;
+  voiceLabel?: string;
+  voiceSource?: "script" | "settings";
   send(event: Record<string, unknown>): void;
   mute(muted: boolean): void;
   close(): void;
@@ -35,6 +48,8 @@ export async function connectLiveVoice(
     createAudioElement: () => document.createElement("audio"),
   },
   previousConversation?: PreviousConversation,
+  selectedObjectIds: string[] = [],
+  canvasView?: VoiceCanvasView,
 ): Promise<SupervisedVoice> {
   signal.throwIfAborted();
   const peer = dependencies.createPeerConnection();
@@ -45,6 +60,8 @@ export async function connectLiveVoice(
   let closed = false;
   let activated = false;
   let started = false;
+  let outputAttached: (() => void) | undefined;
+  let cancelOutput: (() => void) | undefined;
   let drain: ReturnType<typeof setTimeout> | undefined;
   const offline = () => {
     if (activated && !closed) onState("disconnected");
@@ -68,6 +85,7 @@ export async function connectLiveVoice(
   const close = () => {
     if (closed) return;
     closed = true;
+    cancelOutput?.();
     window.removeEventListener("offline", offline);
     window.removeEventListener("online", online);
     signal.removeEventListener("abort", close);
@@ -114,8 +132,12 @@ export async function connectLiveVoice(
     audio.muted = true;
     audio.autoplay = true;
     peer.ontrack = (event) => {
-      audio.srcObject = event.streams[0] ?? null;
-      void audio.play().catch(() => onEvent({ type: "playback.blocked" }));
+      const remote = event.streams[0] ?? new MediaStream([event.track]);
+      if (audio.srcObject !== remote) {
+        audio.srcObject = remote;
+        onEvent({ type: "playback.remote_attached" });
+      }
+      outputAttached?.();
     };
     peer.onconnectionstatechange = () => {
       if (activated || peer.connectionState !== "connected")
@@ -131,6 +153,8 @@ export async function connectLiveVoice(
         return;
       }
       const type = (parsed as { type?: string })?.type;
+      // The supervisor retries these command failures; they do not end media.
+      if (type === "error" && nativeContextCommandId(parsed)) return;
       if (type === "session.started") {
         const session = (parsed as { session?: { model?: string } }).session;
         started = session?.model === LIVE_MODEL;
@@ -150,6 +174,8 @@ export async function connectLiveVoice(
         body: JSON.stringify({
           sdp: offer.sdp,
           settings,
+          selectedObjectIds,
+          canvasView,
           ...(previousConversation ? { previousConversation } : {}),
           ...(restartContext ? { restartContext } : {}),
           ...(restartOf ? { restartOf } : {}),
@@ -226,11 +252,59 @@ export async function connectLiveVoice(
     }
     signal.throwIfAborted();
     if (closed) throw new Error("Connection cancelled.");
+    // Data-channel and supervisor readiness do not prove the speaker is playing.
+    // Keep input disabled and withhold the greeting trigger until the remote
+    // stream is attached and the browser confirms unmuted playback has started.
+    await new Promise<void>((resolve, reject) => {
+      let requested = false;
+      const done = () => {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", cancelled);
+        outputAttached = undefined;
+        cancelOutput = undefined;
+      };
+      const cancelled = () => {
+        done();
+        reject(new Error("Voice connection ended before audio was ready."));
+      };
+      const timer = setTimeout(() => {
+        done();
+        reject(
+          new Error(
+            "Voice audio playback timed out. Try starting voice again.",
+          ),
+        );
+      }, 8000);
+      outputAttached = () => {
+        if (requested || !audio.srcObject || closed || signal.aborted) return;
+        requested = true;
+        audio.muted = false;
+        void audio.play().then(
+          () => {
+            done();
+            resolve();
+          },
+          () => {
+            done();
+            reject(
+              new Error(
+                "Audio playback was blocked by the browser. End and restart voice.",
+              ),
+            );
+          },
+        );
+      };
+      cancelOutput = cancelled;
+      signal.addEventListener("abort", cancelled, { once: true });
+      outputAttached();
+    });
+    signal.throwIfAborted();
+    if (closed) throw new Error("Connection cancelled.");
+    onEvent({ type: "playback.started" });
     activated = true;
     stream.getAudioTracks().forEach((track) => {
       track.enabled = true;
     });
-    audio.muted = false;
     onState("connected");
     // Signal audible readiness only after supervision and local playback are enabled.
     channel.send(
@@ -239,11 +313,17 @@ export async function connectLiveVoice(
         event_id: `voice-ready-${crypto.randomUUID()}`,
       }),
     );
+    onEvent({ type: "greeting.requested" });
     return {
       id,
       expiresAt: session.expiresAt,
+      startedAt: session.startedAt,
       wrapUpAt: session.wrapUpAt,
+      renewable: session.renewable,
       model: session.model,
+      voice: session.voice,
+      voiceSource: session.voiceSource,
+      voiceLabel: session.voiceLabel,
       close,
       mute(muted) {
         if (channel?.readyState === "open")

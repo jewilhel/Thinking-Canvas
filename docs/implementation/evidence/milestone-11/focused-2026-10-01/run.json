@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "freezeId": "m11-followup-2026-10-01-v2",
+  "sourceSha256": "d83a642f0f7ee0214b29e7b76a38a8400d086ac86c889508925708b7ce26f581",
+  "orderSeed": 11012026,
+  "concurrency": 1,
+  "startedJobs": 28,
+  "totalJobs": 28,
+  "stopped": false,
+  "finishedAt": "2026-10-02T04:53:37.257Z",
+  "outcomes": [
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-D-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-D-5.6-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-B-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-C-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-D-5.6-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-B-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 4
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-C-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-D-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "development",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-D-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "development",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-C-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "development",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-B-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "development",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/development-D-5.6-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-5.6-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-C-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 0,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-B-0.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 5
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-5.6-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-B-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 3
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 4,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-C-4.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 6
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-C-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-B-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-5.6-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 8,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-8.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 1
+    },
+    {
+      "job": {
+        "arm": "D",
+        "split": "held-out",
+        "offset": 12,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-12.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "C",
+        "split": "held-out",
+        "offset": 12,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-C-12.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "B",
+        "split": "held-out",
+        "offset": 12,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-B-12.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    },
+    {
+      "job": {
+        "arm": "D-5.6",
+        "split": "held-out",
+        "offset": 12,
+        "output": "docs/implementation/evidence/milestone-11/focused-2026-10-01/held-out-D-5.6-12.json"
+      },
+      "state": "settled",
+      "attempted": 12,
+      "failed": 0
+    }
+  ],
+  "unstarted": []
+}

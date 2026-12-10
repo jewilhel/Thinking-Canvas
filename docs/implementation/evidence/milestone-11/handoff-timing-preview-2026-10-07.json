@@ -1,0 +1,67 @@
+{
+  "buildRef": "m11-e56-handoff-timing-view-m11-15-2026-10-07",
+  "previewAlias": "https://m11-followup-e56--thinking-canvas.netlify.app",
+  "source": {
+    "src/ai/collaborator-run-service.ts": "5e556431ddcce33a89717fb6eb7921e9237d939b4fba36e1a7c30d993c43cc78",
+    "src/app/api/canvases/[canvasId]/voice/delegations/route.ts": "ebf804b436de61a49a4eb1087a1cc74ada4fe04ef500d2101b884d0850ac5e9f",
+    "src/ai/execution-trace.ts": "4bbd1f8037509f5d5f8eeef6474d022d2c27a3c5b7e5831f07a2058ddcabb924",
+    "src/voice/voice-timing.ts": "e7925da36bfd44de3c0dbf20aba0519b7b1ef2e947339123a1cd284b8a36858f",
+    "src/components/voice/live-conversation.tsx": "637f9a904a5f04fbd43e7df06444af7245337518a397844a5e6bd7478c12ece9",
+    "src/collaboration/use-canvas-recovery.ts": "31b6723e4e0a254fb1497e71b1f52c60e4d3da912b45fbdfea93d12b6137bec8",
+    "src/components/canvas/product-canvas.tsx": "ac0a139c28e00bc855945d07a56a7379f0512d13f8824bda04f8eb85aaead688"
+  },
+  "gitHead": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+  "dirtySource": true,
+  "qualification": false,
+  "changes": [
+    "Parallel authorized run admission and RLS context reads; both succeed before projection/provider.",
+    "Parallel final live-task eligibility check and durable reply read; both succeed before response.",
+    "Bounded local caption-arrival/sequence/render-opportunity timeline downloadable in Voice settings; no audio/caption text.",
+    "Closed server phase metadata includes session/task/run IDs and report eligibility."
+  ],
+  "verification": {
+    "testsPassed": 698,
+    "testsSkipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "diffCheck": "passed",
+    "build": "passed: CLI deploy exit 0 and deploy ready",
+    "microphone": "pending participant comparison",
+    "timingViewRegression": "passed",
+    "browser": "Saved sequence 61; voice off; timing view/download controls present and disabled without current session record",
+    "sourceQualification": "Dirty local source; null commitRef/publishedAt, no exact-head CI qualification",
+    "download": "In-app download event unverified; on-screen view available and tested"
+  },
+  "limits": [
+    "Caption arrival is a proxy for speech end.",
+    "Provider end_ms and browser elapsedMs have different clocks.",
+    "Two animation frames after commit indicate render opportunity, not painted-pixel proof.",
+    "Correlate durable sequence events to server transaction; other edits may share session timeline.",
+    "Local recorder stops at session end and clears at next session/reload.",
+    "No threshold/model/schema/production changes; no formal performance adoption."
+  ],
+  "firstPreviewDeployId": "6ac7329497cc2d5ebbc79511",
+  "browserLimit": "In-app download event timed out; metadata on-screen view added and locally verified to contain no caption text.",
+  "excludedAccidentalSession": {
+    "id": "c83ef515-ee2d-456f-8102-1ebb4c2f0cb2",
+    "endedAt": "2026-10-08T06:09:11.967145Z",
+    "providerClosed": true,
+    "backendUsageFinal": true,
+    "canvasRuns": 0,
+    "excludedFromPerformance": true
+  },
+  "deployment": {
+    "id": "6ac73411bf8140422c6578b8",
+    "state": "ready",
+    "context": "branch-deploy",
+    "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+    "publishedAt": null,
+    "commitRef": null
+  },
+  "production": {
+    "id": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "url": "https://thinking-canvas.netlify.app",
+    "publishedDeployId": "6aba0c619ea4800008a55579",
+    "productionCommit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36"
+  }
+}

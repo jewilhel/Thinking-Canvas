@@ -1,0 +1,66 @@
+{
+  "manifest": {
+    "version": 1,
+    "sourceSha256": "bed9e8236efdfb851374145fec2f563b090a5b17dd0a91dde3c456a99c088f87",
+    "arm": "C",
+    "split": "development",
+    "offset": 24,
+    "limit": 1,
+    "model": "gpt-6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-3",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "a07aabac67177dfa8fa89cf4ad9948f4ce822cd3cf66df8c1d9cab778db1ecaa",
+    "fixtureIds": ["action-d-0-0"],
+    "qualification": false,
+    "actionReasoningEffort": "low",
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo history and generated-content quality remain unmeasured",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "9a874dfe-03ec-4c68-aba7-0d60c4aa1fe4",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 19501,
+      "chargedUnits": 4300,
+      "settled": true,
+      "conservativeUnits": 4300
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "action-d-0-0",
+      "category": "action",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "fallback": false,
+      "toolNames": ["navigate_canvas"],
+      "latencyMs": 3154.065833
+    }
+  ],
+  "summary": {
+    "attempted": 1,
+    "passed": 1,
+    "failed": 0,
+    "unmeasured": 0,
+    "latency": {
+      "count": 1,
+      "p50": 3154.065833,
+      "p95": 3154.065833
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-09-29",
+  "environment": "hosted-preview",
+  "projectRef": "ffkwgtxboqievjnizfjg",
+  "projectName": "thinking-canvas-preview",
+  "region": "us-west-1",
+  "service": "connected Supabase plugin",
+  "approval": "Owner approved migration and metered synthetic evaluation writes on 2026-09-29",
+  "migration": {
+    "name": "milestone_11_decision_accounting",
+    "version": "20260929230539",
+    "applied": true
+  },
+  "checks": {
+    "tablesRlsEnabled": ["ai_evaluation_batches", "ai_evaluation_attempts"],
+    "serviceOnlyFunctions": [
+      "reserve_ai_evaluation_batch",
+      "reserve_ai_evaluation_attempt",
+      "finish_ai_evaluation_batch",
+      "finish_ai_evaluation_attempt",
+      "reconcile_expired_ai_evaluations",
+      "reserve_voice_classification"
+    ],
+    "classificationNoMutationRunConstraint": true,
+    "evaluationBatchCount": 0
+  },
+  "providerCalls": 0,
+  "runtimeFlagsEnabled": false,
+  "qualification": "pending",
+  "paidEvaluationBlocker": "Provider and Supabase service credentials unavailable to local evaluation process"
+}

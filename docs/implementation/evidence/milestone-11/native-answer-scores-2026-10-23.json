@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-23",
+  "status": "ready_in_E56",
+  "purpose": "Capture actual native answer scores without participant wording or candidate identity",
+  "contentFreeFields": [
+    "threshold",
+    "selectedCount",
+    "previousTargetCount",
+    "selectionMatches",
+    "question names",
+    "predicate probabilities",
+    "choice confidence and chosen probability",
+    "fixed action/reference categories and distribution"
+  ],
+  "excludedFields": [
+    "participant wording",
+    "candidate IDs",
+    "candidate labels",
+    "palette names",
+    "provider payload",
+    "snapshot contents",
+    "credentials"
+  ],
+  "behaviorChange": "Report action uncertainty before reference uncertainty; no execution thresholds or fallback behavior changed",
+  "verification": {
+    "testsPassed": 922,
+    "skipped": 11,
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "whitespace": "passed"
+  },
+  "paidProviderCalls": 0,
+  "hostedSchemaWrites": false,
+  "microphoneStarted": false,
+  "liveConfidenceCapture": "awaiting next owner test",
+  "rollout": {
+    "checkedAt": "2026-10-23T21:10:47.092Z",
+    "status": "deployed_preview",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "siteRegion": "us-west-1",
+    "preview": {
+      "id": "6adbcd0ce3946ca4be7c5874",
+      "state": "ready",
+      "region": "sfo",
+      "overrides": [],
+      "functions": [
+        {
+          "name": "voice-supervisor-background"
+        },
+        {
+          "name": "___netlify-server-handler"
+        }
+      ],
+      "context": "branch-deploy",
+      "commitRef": null,
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "build": "m11-e56-native-answer-scores-m11-26-2026-10-23"
+    },
+    "production": {
+      "id": "6aba0c619ea4800008a55579",
+      "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+      "region": "sfo",
+      "changed": false
+    },
+    "databaseMoved": false,
+    "paidSyntheticChecks": 0,
+    "liveLatencyVerified": false
+  },
+  "browserVerification": {
+    "build": "m11-e56-native-answer-scores-m11-26-2026-10-23",
+    "decisionsMode": "native",
+    "enabled": true,
+    "existingTabRefreshed": false,
+    "temporaryTabClosed": true
+  }
+}

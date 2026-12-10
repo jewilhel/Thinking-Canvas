@@ -1,0 +1,17 @@
+{
+  "datePacific": "2026-10-23",
+  "previewDeploy": "6adb17ce09615b7442a67d1a",
+  "sessionId": "a811d7ea-16a3-4b25-accd-a76ad628ba33",
+  "startedAt": "2026-10-23T08:18:57.140826Z",
+  "endedAt": "2026-10-23T08:22:54.359604Z",
+  "durationSecondsRounded": 237,
+  "workerGeneration": 3,
+  "completedTransfers": 2,
+  "endReason": "conversation_finished",
+  "providerClosed": true,
+  "verification": "Read-only session metadata from reverified thinking-canvas-preview project ffkwgtxboqievjnizfjg",
+  "ownerReport": "Ok I did another session and don't think I noticed any voice drop outs...",
+  "interpretation": "Positive short accelerated continuity check: two completed transfers with no dropouts noticed by the owner. No agent audio recording or listening.",
+  "renewAfterSeconds": 60,
+  "normalCadenceLongSessionAcceptance": "pending"
+}

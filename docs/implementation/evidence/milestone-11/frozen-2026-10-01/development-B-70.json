@@ -1,0 +1,1137 @@
+{
+  "manifest": {
+    "version": 2,
+    "createdAt": "2026-10-01T08:55:44.729Z",
+    "codeRevision": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+    "requestPreparation": "live-voice-instructions-and-document-context-v1",
+    "pricingVersion": "standard-cache-and-long-context-2026-10-01",
+    "sourceSha256": "f524d1aa5ccbdb3c36f6ce35e06eb67c871d97e33c656c52e1b90ac14a164139",
+    "arm": "B",
+    "split": "development",
+    "offset": 70,
+    "limit": 5,
+    "repetitions": 3,
+    "model": "gpt-5.6-luna",
+    "jevModel": "jev-1.13.0",
+    "promptVersion": "m11-4",
+    "thresholdVersion": "m11-development-1",
+    "corpusSha256": "3336bdc90fed105066552aed098502ee8aaafb66ca471a5854feea58f5096eff",
+    "fixtureIds": [
+      "negative-d-3-2",
+      "negative-d-3-3",
+      "generation-d-0-0",
+      "generation-d-0-1",
+      "generation-d-1-0"
+    ],
+    "qualification": true,
+    "freezeId": "m11-frozen-2026-10-01-v1",
+    "actionReasoningEffort": "low",
+    "actionPresentationWaitMs": 0,
+    "limits": {
+      "batchCents": 100,
+      "sharedDailyCents": 2000
+    },
+    "limitations": [
+      "Local canonical Yjs replay and reload, not hosted persistence or participant render evidence",
+      "Undo uses canonical local compensation; hosted transaction ownership/idempotency is checked separately",
+      "Generated output uses an authored structural/factual rubric; subjective design quality requires review",
+      "No microphone or speech-timing evidence"
+    ]
+  },
+  "batchId": "5364aec6-a6af-47f4-b788-9533314a23ef",
+  "settlement": "settled",
+  "accounting": [
+    {
+      "provider": "openai",
+      "reservedUnits": 84571,
+      "chargedUnits": 2061,
+      "settled": true,
+      "conservativeUnits": 2061
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 31023,
+      "chargedUnits": 910,
+      "settled": true,
+      "conservativeUnits": 910
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 51056,
+      "chargedUnits": 1329,
+      "settled": true,
+      "conservativeUnits": 1329
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 68226,
+      "chargedUnits": 1869,
+      "settled": true,
+      "conservativeUnits": 1869
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 51052,
+      "chargedUnits": 2438,
+      "settled": true,
+      "conservativeUnits": 2438
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 84571,
+      "chargedUnits": 2071,
+      "settled": true,
+      "conservativeUnits": 2071
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 31023,
+      "chargedUnits": 920,
+      "settled": true,
+      "conservativeUnits": 920
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 51056,
+      "chargedUnits": 1463,
+      "settled": true,
+      "conservativeUnits": 1463
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 68226,
+      "chargedUnits": 1936,
+      "settled": true,
+      "conservativeUnits": 1936
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 51052,
+      "chargedUnits": 2960,
+      "settled": true,
+      "conservativeUnits": 2960
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 84571,
+      "chargedUnits": 2115,
+      "settled": true,
+      "conservativeUnits": 2115
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 31023,
+      "chargedUnits": 860,
+      "settled": true,
+      "conservativeUnits": 860
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 51056,
+      "chargedUnits": 1483,
+      "settled": true,
+      "conservativeUnits": 1483
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 68226,
+      "chargedUnits": 1914,
+      "settled": true,
+      "conservativeUnits": 1914
+    },
+    {
+      "provider": "openai",
+      "reservedUnits": 51052,
+      "chargedUnits": 2780,
+      "settled": true,
+      "conservativeUnits": 2780
+    }
+  ],
+  "providerUsage": [
+    {
+      "provider": "openai",
+      "inputTokens": 75665,
+      "outputTokens": 150,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 75534,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 26276,
+      "outputTokens": 174,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 26145,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 36771,
+      "outputTokens": 290,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 36640,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 56829,
+      "outputTokens": 331,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 56698,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 36769,
+      "outputTokens": 1060,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 36638,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 75665,
+      "outputTokens": 157,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 75534,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 26276,
+      "outputTokens": 181,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 26145,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 36771,
+      "outputTokens": 383,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 36640,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 56829,
+      "outputTokens": 377,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 56698,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 36769,
+      "outputTokens": 1423,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 36638,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 75665,
+      "outputTokens": 188,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 75534,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 26276,
+      "outputTokens": 139,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 26145,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 36771,
+      "outputTokens": 397,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 36640,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 56829,
+      "outputTokens": 362,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 56698,
+      "cacheWriteInputTokens": 0
+    },
+    {
+      "provider": "openai",
+      "inputTokens": 36769,
+      "outputTokens": 1298,
+      "model": "gpt-5.6-luna",
+      "serviceTier": "default",
+      "cachedInputTokens": 36638,
+      "cacheWriteInputTokens": 0
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "negative-d-3-2",
+      "repetition": 0,
+      "category": "negative",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 4112.89425,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.05491600000004837
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.06508300000007239
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 242.8197500000001
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3902.321083
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 4046.740791
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 4080.1742080000004
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "negative-d-3-3",
+      "repetition": 0,
+      "category": "negative",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 3771.122874999999,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.00204200000007404
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.008624999999483407
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 64.82458299999962
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3645.415
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 3752.343
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 3763.181667
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-0-0",
+      "repetition": 0,
+      "category": "generation",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "generated-task-and-facts",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": true,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "create_conversation_document"
+      ],
+      "latencyMs": 4425.726624999999,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003291999999419204
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.009791999998924439
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 107.4541250000002
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 4202.576874999999
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 4404.756792
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 4421.443499999999
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 4422.639625
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-0-1",
+      "repetition": 0,
+      "category": "generation",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "generated-task-and-facts",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": true,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "create_conversation_document"
+      ],
+      "latencyMs": 5235.331292000001,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.002874999998311978
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0057079999987763586
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 161.1864579999983
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 4945.013166999997
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 5161.0425
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 5208.373707999999
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 5216.625292000001
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-1-0",
+      "repetition": 0,
+      "category": "generation",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": true,
+        "reason": "generated-outcome-mismatch",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": false,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "stage_new_shapes"
+      ],
+      "latencyMs": 9771.209959,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "failed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003333000000566244
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0057500000002619345
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 167.5464580000007
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 9493.961625
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 9748.347167
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 9759.875166999998
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 9763.41875
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "negative-d-3-2",
+      "repetition": 1,
+      "category": "negative",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 3185.512917,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003166000002238434
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.005625000001600711
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 103.36479099999997
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 2980.6908330000006
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 3110.1645830000016
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 3140.298541
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "negative-d-3-3",
+      "repetition": 1,
+      "category": "negative",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 3669.4944160000014,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0018339999987802003
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0036670000008598436
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 183.29341700000077
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3561.495541999997
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 3652.2286250000034
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 3660.899749999997
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-0-0",
+      "repetition": 1,
+      "category": "generation",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "generated-task-and-facts",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": true,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "create_conversation_document"
+      ],
+      "latencyMs": 4297.269582999994,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.00204200000007404
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0040829999998095445
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 111.50137499999983
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 4115.700250000002
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 4286.089583000001
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 4293.707417000005
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 4294.850000000006
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-0-1",
+      "repetition": 1,
+      "category": "generation",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "generated-task-and-facts",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": true,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "create_conversation_document"
+      ],
+      "latencyMs": 5677.289666000004,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0025000000023283064
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.004416000003402587
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 91.53491600000416
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 5300.952791000003
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 5596.452083000004
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 5651.047707999998
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 5659.518291
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-1-0",
+      "repetition": 1,
+      "category": "generation",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": true,
+        "reason": "generated-outcome-mismatch",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": false,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "stage_new_shapes"
+      ],
+      "latencyMs": 12504.380417,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "failed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0029169999979785644
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.006084000000555534
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 89.45491700000275
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 12236.124541999998
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 12492.347000000002
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 12498.643666999997
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 12500.477749999998
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "negative-d-3-2",
+      "repetition": 2,
+      "category": "negative",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 3737.216250000005,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003790999995544553
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.005415999999968335
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 107.65129100000195
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3523.764374999999
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 3668.234540999998
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 3697.892832999998
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "negative-d-3-3",
+      "repetition": 2,
+      "category": "negative",
+      "passed": null,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "canonical-replay"
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [],
+      "latencyMs": 3278.8574999999983,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.002250000005005859
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.0038750000021536835
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 205.26129200000287
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 3181.603667000003
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 3256.6867920000004
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 3265.5135840000003
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-0-0",
+      "repetition": 2,
+      "category": "generation",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "generated-task-and-facts",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": true,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "create_conversation_document"
+      ],
+      "latencyMs": 5155.171166999993,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0025000000023283064
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.004124999999476131
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 82.42637500000274
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 4929.487666000001
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 5129.198082999996
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 5148.467791000003
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 5151.442999999999
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-0-1",
+      "repetition": 2,
+      "category": "generation",
+      "passed": true,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": true,
+        "durableReplay": true,
+        "reason": "generated-task-and-facts",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": true,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "create_conversation_document"
+      ],
+      "latencyMs": 5765.936375000005,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "completed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.003708000003825873
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.004916999998386018
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 100.11691700000665
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 5526.790708
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 5698.551833000005
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 5748.607042000003
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 5753.320000000007
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "generation-d-1-0",
+      "repetition": 2,
+      "category": "generation",
+      "passed": false,
+      "fastPathDeclinedAsExpected": null,
+      "replay": {
+        "valid": false,
+        "durableReplay": true,
+        "reason": "generated-outcome-mismatch",
+        "quality": {
+          "documentOK": true,
+          "editOK": true,
+          "diagramOK": false,
+          "sourceFactsOK": true,
+          "answerOK": true,
+          "rubric": "synthetic-task-and-facts-v1"
+        }
+      },
+      "jevDiagnostics": null,
+      "fallback": false,
+      "toolNames": [
+        "stage_new_shapes"
+      ],
+      "latencyMs": 10957.072666000007,
+      "trace": {
+        "version": 1,
+        "arm": "B",
+        "outcome": "failed",
+        "events": [
+          {
+            "phase": "admission",
+            "elapsedMs": 0.0018340000096941367
+          },
+          {
+            "phase": "projection",
+            "elapsedMs": 0.003000000011525117
+          },
+          {
+            "phase": "decision_start",
+            "elapsedMs": 80.77975000000151
+          },
+          {
+            "phase": "decision_end",
+            "elapsedMs": 10663.161542000002
+          },
+          {
+            "phase": "validation",
+            "elapsedMs": 10940.684125
+          },
+          {
+            "phase": "mutation",
+            "elapsedMs": 10948.695042000007
+          },
+          {
+            "phase": "replay_reload",
+            "elapsedMs": 10952.034083999999
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "attempted": 15,
+    "distinctCases": 5,
+    "passed": 6,
+    "failed": 3,
+    "unmeasured": 6,
+    "latency": {
+      "count": 15,
+      "p50": 4425.726624999999,
+      "p95": 12504.380417
+    },
+    "successfulLatency": {
+      "count": 6,
+      "p50": 5155.171166999993,
+      "p95": 5765.936375000005
+    }
+  }
+}

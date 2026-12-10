@@ -1,0 +1,230 @@
+{
+  "eligibleAttempts": 32,
+  "correctDirect": 21,
+  "fastPathCoveragePercent": 65.62,
+  "wrongDirect": 0,
+  "negativeAttempts": 22,
+  "negativeFallbacks": 22,
+  "families": {
+    "named-select": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "named-select-override": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported"
+      ]
+    },
+    "named-blue": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "invalid_decision",
+        "invalid_color_or_shape"
+      ]
+    },
+    "named-overrides-selection": {
+      "attempts": 2,
+      "correctDirect": 1,
+      "fallback": 1,
+      "reasons": [
+        "direct_action",
+        "styling_disabled_or_target_unresolved"
+      ]
+    },
+    "selected-it": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "new-selection-overrides-referent": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "referent-it": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "styling_disabled_or_target_unresolved",
+        "invalid_decision"
+      ]
+    },
+    "two-selected-them": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "reversed-selection": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "one-selected-them": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "styling_disabled_or_target_unresolved"
+      ]
+    },
+    "explicit-fill": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "explicit-outline": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "correction": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported"
+      ]
+    },
+    "undo-1": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "undo-2": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "undo-3": {
+      "attempts": 2,
+      "correctDirect": 2,
+      "fallback": 0,
+      "reasons": [
+        "direct_action"
+      ]
+    },
+    "missing-name": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "styling_disabled_or_target_unresolved"
+      ]
+    },
+    "ambiguous-name": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "styling_disabled_or_target_unresolved"
+      ]
+    },
+    "singular-multiple": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "styling_disabled_or_target_unresolved"
+      ]
+    },
+    "singular-no-context": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "styling_disabled_or_target_unresolved"
+      ]
+    },
+    "plural-no-selection": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported",
+        "styling_disabled_or_target_unresolved"
+      ]
+    },
+    "negated": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported"
+      ]
+    },
+    "quoted": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported"
+      ]
+    },
+    "cancelled": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported"
+      ]
+    },
+    "multiple-actions": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported"
+      ]
+    },
+    "unsupported": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "request_not_atomic_or_supported"
+      ]
+    },
+    "comment-only": {
+      "attempts": 2,
+      "correctDirect": 0,
+      "fallback": 2,
+      "reasons": [
+        "tool_not_allowed"
+      ]
+    }
+  }
+}

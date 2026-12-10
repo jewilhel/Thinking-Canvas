@@ -1,0 +1,10 @@
+{
+  "reportedDatePacific": "2026-12-09",
+  "source": "Owner report in chat",
+  "testedAt": "Earlier; exact date not supplied",
+  "savedVoiceName": "Mica",
+  "result": "Owner created saved custom voice and reports it works as expected",
+  "acceptance": "Custom-voice creation and use accepted by owner",
+  "limits": "Script-override use was not separately described; this report does not assert every FR-095 case or replace existing ownership/validation tests",
+  "hostedInspectionPerformed": false
+}

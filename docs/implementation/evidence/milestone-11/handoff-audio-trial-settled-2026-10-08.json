@@ -1,0 +1,227 @@
+{
+  "deployId": "6ac73ec892e28fcaa7b7c09d",
+  "sessionId": "fa890da7-7372-4a89-b760-ba28408cb0b7",
+  "since": "2026-10-08T07:00:50Z",
+  "until": "2026-10-08T07:02:10Z",
+  "exitCode": 0,
+  "metadata": [
+    {
+      "version": 1,
+      "clock": "supervisor_monotonic",
+      "audioGapMs": 300,
+      "dropped": 0
+    }
+  ],
+  "events": [
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 3763.6717530000005
+    },
+    {
+      "phase": "output_audio_activity",
+      "elapsedMs": 3582.7157160000006,
+      "lastActivityElapsedMs": 5887.910345
+    },
+    {
+      "phase": "input_caption_arrival",
+      "elapsedMs": 34456.162729
+    },
+    {
+      "phase": "input_caption_arrival",
+      "elapsedMs": 34805.326154
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5271.717776
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 29037.248056
+    },
+    {
+      "phase": "output_audio_activity",
+      "elapsedMs": 28241.536285000002,
+      "lastActivityElapsedMs": 28432.456757
+    },
+    {
+      "phase": "input_audio_activity",
+      "elapsedMs": 8119.232421,
+      "lastActivityElapsedMs": 8319.72393
+    },
+    {
+      "phase": "input_caption_arrival",
+      "elapsedMs": 26417.82415
+    },
+    {
+      "phase": "output_audio_activity",
+      "elapsedMs": 27045.790057000002,
+      "lastActivityElapsedMs": 27806.107919000002
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5079.817821000001
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 27292.297599
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 28622.533275
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 29892.913517
+    },
+    {
+      "phase": "input_caption_arrival",
+      "elapsedMs": 35406.673638
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 4884.678656
+    },
+    {
+      "phase": "input_audio_activity",
+      "elapsedMs": 25195.168761,
+      "lastActivityElapsedMs": 25591.242249000003
+    },
+    {
+      "phase": "result_queued",
+      "elapsedMs": 27825.710404,
+      "handoffIndex": 1
+    },
+    {
+      "phase": "output_audio_activity",
+      "elapsedMs": 28843.422336,
+      "lastActivityElapsedMs": 30410.527164000003
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 27049.82203
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 36715.912596
+    },
+    {
+      "phase": "capture_ended",
+      "elapsedMs": 43589.704107
+    },
+    {
+      "phase": "input_audio_activity",
+      "elapsedMs": 33638.44094,
+      "lastActivityElapsedMs": 34470.978728
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 36168.158878
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5464.924631
+    },
+    {
+      "phase": "input_audio_activity",
+      "elapsedMs": 7333.341026000001,
+      "lastActivityElapsedMs": 7333.341026000001
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 4767.748733
+    },
+    {
+      "phase": "output_audio_activity",
+      "elapsedMs": 36473.555958000004,
+      "lastActivityElapsedMs": 36881.053347
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 4516.01576
+    },
+    {
+      "phase": "input_caption_arrival",
+      "elapsedMs": 9705.890018999999
+    },
+    {
+      "phase": "input_caption_arrival",
+      "elapsedMs": 26211.648359000003
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 29412.952091000003
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 35928.067341
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 37290.289036
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 5641.114175000001
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 27810.913055
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 29224.919845
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 29997.150096
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 3587.9561810000005
+    },
+    {
+      "phase": "input_audio_activity",
+      "elapsedMs": 8720.526420999999,
+      "lastActivityElapsedMs": 8720.965117
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 36274.212789000005
+    },
+    {
+      "phase": "input_caption_arrival",
+      "elapsedMs": 26626.996238
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 36885.062618
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 37094.212885
+    },
+    {
+      "phase": "output_audio_activity",
+      "elapsedMs": 37478.284733,
+      "lastActivityElapsedMs": 37811.009127
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 37482.567469
+    },
+    {
+      "phase": "execution_started",
+      "elapsedMs": 17320.50045,
+      "handoffIndex": 1
+    },
+    {
+      "phase": "output_caption_arrival",
+      "elapsedMs": 27403.26955
+    }
+  ],
+  "limits": [
+    "Server packet arrival and captions are proxies, not actual acoustic endpoints or speaker playback.",
+    "Do not subtract browser and supervisor clock values."
+  ],
+  "accessLimited": false
+}

@@ -1,3 +1,20 @@
+/** Renewal may overlap participant input, but should avoid changing model context during speech. */
+export class WorkerOutputGap {
+  private lastOutput = 0;
+  observe(direction: "input" | "output", at: number) {
+    if (direction === "output") this.lastOutput = Math.max(this.lastOutput, at);
+  }
+  quiet(now = Date.now()) {
+    return now - this.lastOutput >= 2000;
+  }
+  exportWorkerState() {
+    return this.lastOutput;
+  }
+  restoreWorkerState(at: number) {
+    this.lastOutput = at;
+  }
+}
+
 /** Inspect transient PCM only. Live output chunks use delta, not audio. */
 export function liveAudioActivity(event: {
   type?: string;

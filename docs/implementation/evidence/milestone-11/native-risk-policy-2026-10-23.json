@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-23",
+  "status": "ready_in_E56",
+  "approval": "Owner approved task-sensitive softer confidence for low-risk actions",
+  "policy": {
+    "version": "reversible_selected_palette_reference_v1",
+    "scope": "singular reference, exactly one matching currently selected shape, paired palette change, canonical undo available",
+    "referenceMinimum": 0.9,
+    "referenceRunnerUpMargin": 0.8,
+    "completeMinimum": 0.99,
+    "actionMinimum": 0.95,
+    "colorMinimum": 0.95,
+    "surfaceRestrictionPredicateMaximum": 0.05,
+    "supportMeanMinimum": 0.96,
+    "supportMeanDefinition": "mean(complete probability, min(action confidence/top probability), min(color confidence/top probability), min(reference confidence/top probability))",
+    "interpretation": "Admission heuristic, not calibrated accuracy or independent joint probability",
+    "otherActions": "Existing strict policy unchanged"
+  },
+  "verification": {
+    "testsPassed": 939,
+    "skipped": 11,
+    "types": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "whitespace": "passed"
+  },
+  "observedExampleReplay": {
+    "complete": 1,
+    "actionSupport": 0.96,
+    "colorSupport": 0.99,
+    "referenceSupport": 0.94,
+    "supportMean": 0.9725,
+    "eligibleWithVerifiedSingleSelection": true
+  },
+  "limitations": [
+    "No empirical threshold accuracy claim",
+    "Fresh live microphone policy acceptance pending"
+  ],
+  "paidProbes": 0,
+  "hostedDatabaseWrites": false,
+  "rollout": {
+    "checkedAt": "2026-10-23T22:08:41.268Z",
+    "status": "deployed_preview",
+    "siteId": "f9d33c05-2c29-4b38-8b39-d7e1c39bee72",
+    "siteRegion": "us-west-1",
+    "preview": {
+      "id": "6adbdab19147d79d961dc632",
+      "state": "ready",
+      "region": "sfo",
+      "overrides": [],
+      "functions": [
+        {
+          "name": "voice-supervisor-background"
+        },
+        {
+          "name": "___netlify-server-handler"
+        }
+      ],
+      "context": "branch-deploy",
+      "commitRef": null,
+      "url": "https://m11-followup-e56--thinking-canvas.netlify.app",
+      "build": "m11-e56-low-risk-reference-m11-28-2026-10-23"
+    },
+    "production": {
+      "id": "6aba0c619ea4800008a55579",
+      "commit": "ee3c1f5e88132a9643c4ad95e08bbbf3e6fb0e36",
+      "region": "sfo",
+      "changed": false
+    },
+    "databaseMoved": false,
+    "paidSyntheticChecks": 0,
+    "liveLatencyVerified": false
+  },
+  "browserVerification": {
+    "build": "m11-e56-low-risk-reference-m11-28-2026-10-23",
+    "decisionsMode": "native",
+    "enabled": true,
+    "microphoneStarted": false,
+    "originalTabRefreshed": false
+  }
+}

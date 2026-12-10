@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
     VOICE_DEPLOY_ENVIRONMENT: process.env.APP_ENV ?? "local",
     VOICE_DEPLOY_ORIGIN:
       process.env.DEPLOY_PRIME_URL ?? process.env.DEPLOY_URL ?? "",
-    VOICE_BUILD_REF: process.env.COMMIT_REF ?? "local",
+    VOICE_BUILD_REF:
+      process.env.VOICE_BUILD_REF ?? process.env.COMMIT_REF ?? "local",
   },
 };
 

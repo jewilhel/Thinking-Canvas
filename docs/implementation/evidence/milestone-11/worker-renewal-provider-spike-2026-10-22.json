@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Single no-audio synthetic sideband renewal feasibility check",
+  "microphone": false,
+  "participantData": false,
+  "events": [
+    {
+      "role": "primary",
+      "type": "session.started",
+      "client_event_id": "renewal-spike-start"
+    },
+    {
+      "role": "primary",
+      "type": "session.closed",
+      "client_event_id": "renewal-spike-close"
+    }
+  ],
+  "result": "overlap_not_confirmed",
+  "finalUsageSeconds": 0
+}

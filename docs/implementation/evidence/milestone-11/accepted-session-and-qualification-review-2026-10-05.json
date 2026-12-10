@@ -1,0 +1,340 @@
+{
+  "recordedOn": "2026-10-05",
+  "sourceDeployment": "6ac3402f05839cc9a6f2e934",
+  "sessionId": "9f610584-a431-487e-8250-6c2ea8bb5f25",
+  "sessionEndedReason": "conversation_finished",
+  "backendUsageFinal": true,
+  "participantAcceptance": "style and undo succeeded; no extra message; felt quicker",
+  "canvasRuns": [
+    {
+      "operation": "select Pine",
+      "model": "gpt-5.6-luna",
+      "providerLatencyMs": 3894
+    },
+    {
+      "operation": "style Pine blue",
+      "model": "gpt-5.6-luna",
+      "providerLatencyMs": 4224,
+      "sequence": 24
+    },
+    {
+      "operation": "undo",
+      "model": "jev-1.13.0",
+      "providerLatencyMs": 264,
+      "confirmed": true
+    }
+  ],
+  "sanitizedHandoffAndPhaseEvents": [
+    {
+      "timestamp": "2026-10-05T14:42:09.403Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EVeBFpqAFM6FCWvWBKySa"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:10.514Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EVeBFpqAFM6FCWvWBKySa"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:13.917Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "d0de6a0d-b522-461b-9996-c269d725d49e",
+      "durationMs": 425
+    },
+    {
+      "timestamp": "2026-10-05T14:42:17.059Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 1238.3561799999989
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 1480.754321000004
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 6047.052334000004
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:42:18.940Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 864.9991730000002
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 2321.717794
+        },
+        {
+          "phase": "fallback_start",
+          "elapsedMs": 3168.2074570000004
+        },
+        {
+          "phase": "fallback_end",
+          "elapsedMs": 6661.290067999998
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 6760.418264000004
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 6761.159122000001
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 7369.5534549999975
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:42:18.964Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EVeBFpqAFM6FCWvWBKySa"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:19.652Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EVeBFpqAFM6FCWvWBKySa"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:24.321Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 825.008477000003
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 1065.1866369999989
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 4343.184464999998
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:42:27.746Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EVeBX21Dwh6M4aORUr3OP"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:28.778Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EVeBX21Dwh6M4aORUr3OP"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:30.846Z",
+      "reason": "request_not_atomic_or_supported",
+      "taskId": "f6a85fc9-364f-485d-8e86-19081ebbea56",
+      "durationMs": 371
+    },
+    {
+      "timestamp": "2026-10-05T14:42:37.302Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 406.3480309999941
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1496.0218719999975
+        },
+        {
+          "phase": "fallback_start",
+          "elapsedMs": 2270.8594209999937
+        },
+        {
+          "phase": "fallback_end",
+          "elapsedMs": 6097.982573999994
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 6192.192886999997
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 6192.860905999994
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 8213.278773999999
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:42:37.328Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EVeBX21Dwh6M4aORUr3OP"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:38.043Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EVeBX21Dwh6M4aORUr3OP"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:41.581Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 405.6515359999976
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 507.31276100000105
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3607.914189000003
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:42:42.121Z",
+      "stage": "received",
+      "origin": "native",
+      "id": "item_EVeBmGdSOrOJZ51Y3rMCD"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:43.286Z",
+      "stage": "executing",
+      "origin": "native",
+      "id": "item_EVeBmGdSOrOJZ51Y3rMCD"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:45.588Z",
+      "reason": "direct_action",
+      "taskId": "63625dc7-d87b-4b82-8288-30da59d892fe",
+      "durationMs": 265
+    },
+    {
+      "timestamp": "2026-10-05T14:42:46.003Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 536.3906820000047
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 632.1953310000026
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3228.1403759999957
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:42:46.027Z",
+      "stage": "observed_canvas_request",
+      "origin": "recovery",
+      "id": "control:canvas-observer:82c619ae-f29f-4dcc-9646-609e995dcc1e"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:47.671Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 539.2057159999968
+        },
+        {
+          "phase": "projection",
+          "elapsedMs": 1643.2005310000022
+        },
+        {
+          "phase": "validation",
+          "elapsedMs": 2024.183094999993
+        },
+        {
+          "phase": "mutation",
+          "elapsedMs": 2024.9241830000028
+        },
+        {
+          "phase": "persistence_ack",
+          "elapsedMs": 3616.7076559999914
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:42:47.692Z",
+      "stage": "observed_request_invalidated",
+      "origin": "recovery",
+      "id": "control:canvas-observer:82c619ae-f29f-4dcc-9646-609e995dcc1e"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:47.692Z",
+      "stage": "result_queued",
+      "origin": "native",
+      "id": "item_EVeBmGdSOrOJZ51Y3rMCD"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:48.474Z",
+      "stage": "report_context_acknowledged",
+      "origin": "native",
+      "id": "item_EVeBmGdSOrOJZ51Y3rMCD"
+    },
+    {
+      "timestamp": "2026-10-05T14:42:51.563Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 534.9880750000011
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 760.5109729999967
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3412.3665369999944
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-10-05T14:43:00.285Z",
+      "phases": [
+        {
+          "phase": "admission",
+          "elapsedMs": 432.6425179999933
+        },
+        {
+          "phase": "decision_start",
+          "elapsedMs": 531.2163549999968
+        },
+        {
+          "phase": "decision_end",
+          "elapsedMs": 3394.494688999999
+        }
+      ]
+    }
+  ],
+  "timingLimits": [
+    "Function-relative clocks differ from provider telemetry boundaries.",
+    "Handoff reception is not acoustic utterance end; backend persistence receipt is not browser render or save acknowledgment.",
+    "No controlled paired comparison or population p50/p95 claim."
+  ],
+  "budgetAfter": {
+    "day": "2026-10-05",
+    "spentCents": 15,
+    "reservedCents": 0,
+    "remainingCents": 1985
+  },
+  "diagnostics": [
+    "development-routing-check-2026-10-05.json",
+    "development-action-routing-2026-10-05.json"
+  ],
+  "qualification": "pending; current evidence does not qualify broad Jev adoption"
+}
